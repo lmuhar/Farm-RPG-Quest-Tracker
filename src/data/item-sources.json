@@ -232,11 +232,11 @@
     },
     {
       "type": "npc",
-      "label": "Rosalie friendship Lv 20 (×50)"
+      "label": "Charles Horsington III friendship Lv 10 (×25)"
     },
     {
       "type": "npc",
-      "label": "Charles Horsington III friendship Lv 10 (×25)"
+      "label": "Rosalie friendship Lv 20 (×50)"
     },
     {
       "type": "npc",
@@ -276,10 +276,6 @@
     },
     {
       "type": "quiz",
-      "label": "Townsfolk 101 quiz (score 80, ×10)"
-    },
-    {
-      "type": "quiz",
       "label": "Getting Started quiz (score 100, ×30)"
     },
     {
@@ -293,6 +289,10 @@
     {
       "type": "quiz",
       "label": "Apple Facts quiz (score 90, ×200)"
+    },
+    {
+      "type": "quiz",
+      "label": "Townsfolk 101 quiz (score 80, ×10)"
     },
     {
       "type": "password",
@@ -378,10 +378,6 @@
     },
     {
       "type": "quiz",
-      "label": "Farm RPG History quiz (score 90, ×10)"
-    },
-    {
-      "type": "quiz",
       "label": "Shiny Badges quiz (score 80, ×50)"
     },
     {
@@ -395,6 +391,10 @@
     {
       "type": "quiz",
       "label": "Apple Facts quiz (score 100, ×25)"
+    },
+    {
+      "type": "quiz",
+      "label": "Farm RPG History quiz (score 90, ×10)"
     },
     {
       "type": "quest",
@@ -514,11 +514,11 @@
     },
     {
       "type": "quiz",
-      "label": "Farm RPG History quiz (score 80, ×5)"
+      "label": "T'rah Notary Public Exam quiz (score 90, ×5)"
     },
     {
       "type": "quiz",
-      "label": "T'rah Notary Public Exam quiz (score 90, ×5)"
+      "label": "Farm RPG History quiz (score 80, ×5)"
     },
     {
       "type": "cards",
@@ -860,6 +860,10 @@
   "Bomb": [
     {
       "type": "npc",
+      "label": "Cid friendship Lv 10 (×5)"
+    },
+    {
+      "type": "npc",
       "label": "Cid friendship Lv 20 (×5)"
     },
     {
@@ -873,10 +877,6 @@
     {
       "type": "npc",
       "label": "Cid friendship Lv 50 (×10)"
-    },
-    {
-      "type": "npc",
-      "label": "Cid friendship Lv 10 (×5)"
     },
     {
       "type": "temple",
@@ -904,6 +904,10 @@
     }
   ],
   "Bone": [
+    {
+      "type": "shop",
+      "label": "Flea Market: 1 gold"
+    },
     {
       "type": "npc",
       "label": "Geist friendship Lv 10 (×10)"
@@ -1290,11 +1294,11 @@
     },
     {
       "type": "wishing-well",
-      "label": "Wishing Well: throw Small Flute (20%)"
+      "label": "Wishing Well: throw Teapot (14.3%)"
     },
     {
       "type": "wishing-well",
-      "label": "Wishing Well: throw Teapot (14.3%)"
+      "label": "Wishing Well: throw Small Flute (20%)"
     },
     {
       "type": "quest",
@@ -1582,10 +1586,6 @@
     }
   ],
   "Caterpillar": [
-    {
-      "type": "shop",
-      "label": "Flea Market: 4 gold"
-    },
     {
       "type": "wishing-well",
       "label": "Wishing Well: throw Fire Ant (25%)"
@@ -1953,10 +1953,6 @@
   ],
   "Cogwheel": [
     {
-      "type": "shop",
-      "label": "Flea Market: 5 gold"
-    },
-    {
       "type": "wishing-well",
       "label": "Wishing Well: throw Ancient Coin (8.3%)"
     },
@@ -2094,11 +2090,11 @@
     },
     {
       "type": "password",
-      "label": "Password \"you\" (×1)"
+      "label": "Password \"up\" (×1)"
     },
     {
       "type": "password",
-      "label": "Password \"up\" (×1)"
+      "label": "Password \"you\" (×1)"
     },
     {
       "type": "password",
@@ -2376,11 +2372,11 @@
     },
     {
       "type": "wishing-well",
-      "label": "Wishing Well: throw Wooden Pipe (25%)"
+      "label": "Wishing Well: throw Small Flute (20%)"
     },
     {
       "type": "wishing-well",
-      "label": "Wishing Well: throw Small Flute (20%)"
+      "label": "Wishing Well: throw Wooden Pipe (25%)"
     },
     {
       "type": "password",
@@ -2639,10 +2635,6 @@
   ],
   "Eye Patch": [
     {
-      "type": "shop",
-      "label": "Flea Market: 5 gold"
-    },
-    {
       "type": "wishing-well",
       "label": "Wishing Well: throw Ancient Coin (8.3%)"
     },
@@ -2798,10 +2790,6 @@
     }
   ],
   "Fire Ant": [
-    {
-      "type": "shop",
-      "label": "Flea Market: 1 gold"
-    },
     {
       "type": "wishing-well",
       "label": "Wishing Well: throw Caterpillar (25%)"
@@ -3108,18 +3096,14 @@
     },
     {
       "type": "password",
-      "label": "Password \"double double\" (×5)"
+      "label": "Password \"rem\" (×5)"
     },
     {
       "type": "password",
-      "label": "Password \"rem\" (×5)"
+      "label": "Password \"double double\" (×5)"
     }
   ],
   "Giant Centipede": [
-    {
-      "type": "shop",
-      "label": "Flea Market: 3 gold"
-    },
     {
       "type": "wishing-well",
       "label": "Wishing Well: throw Ancient Coin (8.3%)"
@@ -3138,6 +3122,10 @@
     }
   ],
   "Giant Squid": [
+    {
+      "type": "shop",
+      "label": "Flea Market: 8 gold"
+    },
     {
       "type": "temple",
       "label": "Temple: offer 10,500 Watermelon (×3)"
@@ -3236,6 +3224,10 @@
     }
   ],
   "Gold Carrot": [
+    {
+      "type": "shop",
+      "label": "Flea Market: 2 gold"
+    },
     {
       "type": "farming",
       "label": "Grow from Carrot Seeds (0h)"
@@ -3341,10 +3333,6 @@
   ],
   "Gold Cucumber": [
     {
-      "type": "shop",
-      "label": "Flea Market: 4 gold"
-    },
-    {
       "type": "farming",
       "label": "Grow from Cucumber Seeds (0.1h)"
     },
@@ -3407,16 +3395,20 @@
   ],
   "Gold Feather": [
     {
+      "type": "shop",
+      "label": "Flea Market: 25 gold"
+    },
+    {
       "type": "npc",
       "label": "Lorn friendship Lv 30 (×25)"
     },
     {
       "type": "npc",
-      "label": "Gary Bearson V friendship Lv 30 (×10)"
+      "label": "Star Meerif friendship Lv 10 (×3)"
     },
     {
       "type": "npc",
-      "label": "Star Meerif friendship Lv 10 (×3)"
+      "label": "Gary Bearson V friendship Lv 30 (×10)"
     },
     {
       "type": "npc",
@@ -3481,10 +3473,6 @@
   ],
   "Gold Flier": [
     {
-      "type": "shop",
-      "label": "Flea Market: 10 gold"
-    },
-    {
       "type": "npc",
       "label": "Captain Thomas friendship Lv 40 (×5)"
     },
@@ -3532,10 +3520,6 @@
     }
   ],
   "Gold Leaf": [
-    {
-      "type": "shop",
-      "label": "Flea Market: 15 gold"
-    },
     {
       "type": "npc",
       "label": "Gary Bearson V friendship Lv 40 (×10)"
@@ -3599,6 +3583,10 @@
   ],
   "Gold Peas": [
     {
+      "type": "shop",
+      "label": "Flea Market: 3 gold"
+    },
+    {
       "type": "farming",
       "label": "Grow from Pea Seeds (0.1h)"
     },
@@ -3620,6 +3608,10 @@
     }
   ],
   "Gold Peppers": [
+    {
+      "type": "shop",
+      "label": "Flea Market: 1 gold"
+    },
     {
       "type": "farming",
       "label": "Grow from Pepper Seeds (0h)"
@@ -3808,6 +3800,10 @@
     }
   ],
   "Gouda": [
+    {
+      "type": "shop",
+      "label": "Flea Market: 20 gold"
+    },
     {
       "type": "npc",
       "label": "Jill friendship Lv 20 (×5)"
@@ -4014,6 +4010,10 @@
     }
   ],
   "Green Dye": [
+    {
+      "type": "shop",
+      "label": "Flea Market: 2 gold"
+    },
     {
       "type": "skill",
       "label": "Crafting Lv 30 reward (×25)"
@@ -4415,6 +4415,10 @@
   ],
   "Horned Beetle": [
     {
+      "type": "shop",
+      "label": "Flea Market: 5 gold"
+    },
+    {
       "type": "wishing-well",
       "label": "Wishing Well: throw Fire Ant (25%)"
     },
@@ -4784,11 +4788,11 @@
     },
     {
       "type": "quiz",
-      "label": "Farm RPG History quiz (score 100, ×15)"
+      "label": "T'rah Notary Public Exam quiz (score 80, ×5)"
     },
     {
       "type": "quiz",
-      "label": "T'rah Notary Public Exam quiz (score 80, ×5)"
+      "label": "Farm RPG History quiz (score 100, ×15)"
     },
     {
       "type": "cards",
@@ -5176,11 +5180,11 @@
     },
     {
       "type": "wishing-well",
-      "label": "Wishing Well: throw Runestone 05 (25%)"
+      "label": "Wishing Well: throw Gold Leaf (33.3%)"
     },
     {
       "type": "wishing-well",
-      "label": "Wishing Well: throw Gold Leaf (33.3%)"
+      "label": "Wishing Well: throw Runestone 05 (25%)"
     },
     {
       "type": "password",
@@ -5434,6 +5438,10 @@
     }
   ],
   "Moonstone": [
+    {
+      "type": "shop",
+      "label": "Flea Market: 10 gold"
+    },
     {
       "type": "npc",
       "label": "Beatrix friendship Lv 10 (×5)"
@@ -5871,10 +5879,6 @@
   ],
   "Orange Gecko": [
     {
-      "type": "shop",
-      "label": "Flea Market: 15 gold"
-    },
-    {
       "type": "npc",
       "label": "Holger friendship Lv 30 (×5)"
     },
@@ -5994,15 +5998,7 @@
     },
     {
       "type": "quiz",
-      "label": "Townsfolk 101 quiz (score 90, ×2)"
-    },
-    {
-      "type": "quiz",
-      "label": "Locations 101 quiz (score 100, ×25)"
-    },
-    {
-      "type": "quiz",
-      "label": "Halloween for everyone quiz (score 90, ×100)"
+      "label": "Runestones I quiz (score 90, ×100)"
     },
     {
       "type": "quiz",
@@ -6010,15 +6006,23 @@
     },
     {
       "type": "quiz",
-      "label": "Runestones I quiz (score 90, ×100)"
-    },
-    {
-      "type": "quiz",
       "label": "The 175k Players Quiz  quiz (score 90, ×100)"
     },
     {
       "type": "quiz",
+      "label": "Halloween for everyone quiz (score 90, ×100)"
+    },
+    {
+      "type": "quiz",
       "label": "Back-to-School Movies quiz (score 80, ×10)"
+    },
+    {
+      "type": "quiz",
+      "label": "Townsfolk 101 quiz (score 90, ×2)"
+    },
+    {
+      "type": "quiz",
+      "label": "Locations 101 quiz (score 100, ×25)"
     },
     {
       "type": "password",
@@ -6030,19 +6034,19 @@
     },
     {
       "type": "password",
-      "label": "Password \"joja\" (×10)"
-    },
-    {
-      "type": "password",
       "label": "Password \"que sera\" (×10)"
     },
     {
       "type": "password",
-      "label": "Password \"firestream\" (×1)"
+      "label": "Password \"joja\" (×10)"
     },
     {
       "type": "password",
       "label": "Password \"carpe diem\" (×1)"
+    },
+    {
+      "type": "password",
+      "label": "Password \"firestream\" (×1)"
     },
     {
       "type": "password",
@@ -6283,6 +6287,10 @@
   ],
   "Pine Tree": [
     {
+      "type": "shop",
+      "label": "Flea Market: 4 gold"
+    },
+    {
       "type": "farming",
       "label": "Grow from Pine Seeds (8h)"
     },
@@ -6296,10 +6304,6 @@
     }
   ],
   "Pirate Bandana": [
-    {
-      "type": "shop",
-      "label": "Flea Market: 5 gold"
-    },
     {
       "type": "npc",
       "label": "Buddy friendship Lv 10 (×1)"
@@ -6706,11 +6710,11 @@
     },
     {
       "type": "password",
-      "label": "Password \"rosalie rosalie rosalie\" (×100)"
+      "label": "Password \"thomas is scared of worms\" (×100)"
     },
     {
       "type": "password",
-      "label": "Password \"thomas is scared of worms\" (×100)"
+      "label": "Password \"rosalie rosalie rosalie\" (×100)"
     },
     {
       "type": "password",
@@ -6919,12 +6923,6 @@
       "label": "Quest reward: A Better Understanding II (×1)"
     }
   ],
-  "Ruby Fish": [
-    {
-      "type": "shop",
-      "label": "Flea Market: 5 gold"
-    }
-  ],
   "Ruby Ring": [
     {
       "type": "password",
@@ -7072,15 +7070,15 @@
     },
     {
       "type": "wishing-well",
-      "label": "Wishing Well: throw Runestone 07 (33.3%)"
-    },
-    {
-      "type": "wishing-well",
       "label": "Wishing Well: throw Runestone 09 (33.3%)"
     },
     {
       "type": "wishing-well",
       "label": "Wishing Well: throw Runestone 10 (33.3%)"
+    },
+    {
+      "type": "wishing-well",
+      "label": "Wishing Well: throw Runestone 07 (33.3%)"
     }
   ],
   "Runestone 09": [
@@ -7283,6 +7281,12 @@
       "label": "Quest reward: Bananas for Jimothy II (×1)"
     }
   ],
+  "Scrap Wire": [
+    {
+      "type": "shop",
+      "label": "Flea Market: 1 gold"
+    }
+  ],
   "Sea Dragon": [
     {
       "type": "npc",
@@ -7438,6 +7442,10 @@
     }
   ],
   "Shinefish": [
+    {
+      "type": "shop",
+      "label": "Flea Market: 25 gold"
+    },
     {
       "type": "exchange",
       "label": "Exchange Center: 1,000 Bone → 10 (last seen Oct 2025)"
@@ -7632,11 +7640,11 @@
     },
     {
       "type": "wishing-well",
-      "label": "Wishing Well: throw Ancient Coin (8.3%)"
+      "label": "Wishing Well: throw Wooden Pipe (25%)"
     },
     {
       "type": "wishing-well",
-      "label": "Wishing Well: throw Wooden Pipe (25%)"
+      "label": "Wishing Well: throw Ancient Coin (8.3%)"
     }
   ],
   "Small Key": [
@@ -7874,15 +7882,7 @@
     },
     {
       "type": "password",
-      "label": "Password \"spider-punk\" (×1)"
-    },
-    {
-      "type": "password",
       "label": "Password \"ghost-spider\" (×1)"
-    },
-    {
-      "type": "password",
-      "label": "Password \"2099\" (×1)"
     },
     {
       "type": "password",
@@ -7891,6 +7891,14 @@
     {
       "type": "password",
       "label": "Password \"miles\" (×1)"
+    },
+    {
+      "type": "password",
+      "label": "Password \"2099\" (×1)"
+    },
+    {
+      "type": "password",
+      "label": "Password \"spider-punk\" (×1)"
     },
     {
       "type": "quest",
@@ -8001,22 +8009,18 @@
   ],
   "Spool of Copper": [
     {
+      "type": "shop",
+      "label": "Flea Market: 4 gold"
+    },
+    {
       "type": "wishing-well",
       "label": "Wishing Well: throw Belt Drive (33.3%)"
     }
   ],
   "Square Key": [
     {
-      "type": "shop",
-      "label": "Flea Market: 25 gold"
-    },
-    {
       "type": "npc",
       "label": "Jill friendship Lv 30 (×5)"
-    },
-    {
-      "type": "wishing-well",
-      "label": "Wishing Well: throw Large Chest 01 (33.3%)"
     },
     {
       "type": "wishing-well",
@@ -8025,6 +8029,10 @@
     {
       "type": "wishing-well",
       "label": "Wishing Well: throw R.O.A.S. (33.3%)"
+    },
+    {
+      "type": "wishing-well",
+      "label": "Wishing Well: throw Large Chest 01 (33.3%)"
     },
     {
       "type": "wishing-well",
@@ -8668,15 +8676,15 @@
     },
     {
       "type": "wishing-well",
-      "label": "Wishing Well: throw Gouda (33.3%)"
-    },
-    {
-      "type": "wishing-well",
       "label": "Wishing Well: throw Small Gear (33.3%)"
     },
     {
       "type": "wishing-well",
       "label": "Wishing Well: throw Witch Hat (33.3%)"
+    },
+    {
+      "type": "wishing-well",
+      "label": "Wishing Well: throw Gouda (33.3%)"
     },
     {
       "type": "temple",
@@ -8950,11 +8958,11 @@
     },
     {
       "type": "quiz",
-      "label": "Ocarina of Time quiz (score 80, ×1)"
+      "label": "Zelda: Quiz of Power quiz (score 80, ×1)"
     },
     {
       "type": "quiz",
-      "label": "Zelda: Quiz of Power quiz (score 80, ×1)"
+      "label": "Ocarina of Time quiz (score 80, ×1)"
     },
     {
       "type": "quest",
