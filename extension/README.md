@@ -10,8 +10,11 @@ Farm RPG.
 - Tap a badge for which quests need it. Counting matches the tracker's
   STARMAPS & PAMRATS page (held items count the larger amount, not the sum,
   plus anything crafting would use up).
-- Opening the **Inventory** page replaces the tracker's inventory, like the
-  bookmarklet. An **item page** or **Craftworks** updates just those items.
+- The **Inventory** page, **item pages** and **Craftworks** send the counts
+  that changed in the game since the extension last saw them. A count you
+  type into the tracker yourself stays until that item's count changes in the
+  game. **Sync now** sends everything the page shows instead (on the
+  Inventory page that replaces the whole inventory, like the bookmarklet).
   The tracker app picks the change up when you switch back to it.
 - The **Mastery** page sends your mastery levels and progress counts, merged
   into what's saved the same way as the mastery bookmarklet (items not on the

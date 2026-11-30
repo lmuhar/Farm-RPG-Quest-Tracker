@@ -228,16 +228,12 @@ async function scan(force = false) {
   const key = `${read.source}:${Object.keys(read.counts).sort().join('|')}`;
   const sig = JSON.stringify(read.counts);
   if (!force && lastPushed.get(key) === sig) return;
-  if (!read.full && Object.entries(read.counts).every(([item, qty]) => (status!.inventory[item] ?? 0) === qty)) {
-    lastPushed.set(key, sig);
-    return;
-  }
   if (read.full && !Object.keys(read.counts).length) return;
   lastPushed.set(key, sig);
   busy = true;
   renderPanel();
   try {
-    setStatus(await send({ type: 'push', inventory: read.counts, full: read.full, source: read.source, allowRemovals: force, readAt: seenAt.get(page)! }));
+    setStatus(await send({ type: 'push', inventory: read.counts, full: read.full, source: read.source, syncNow: force, readAt: seenAt.get(page)! }));
   } catch (e) {
     if (status) setStatus({ ...status, error: (e as Error).message });
   } finally {

@@ -1,6 +1,6 @@
 // Service worker: signs in to the tracker's Supabase with Google, reads your
-// saved tracker data, and writes inventory counts back into it. Only the
-// `inventory` part of the saved state is ever changed.
+// saved tracker data, and writes inventory counts and mastery back into it.
+// Only the `inventory`, `masteryLevels` and `masteryProgress` keys are changed.
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { Change, InventorySource, Request, Status, UpdateInfo } from './messages';
 import type { QuestStatus } from '../../src/types';
@@ -151,31 +151,61 @@ async function signIn(): Promise<Status> {
 const STALE_PAGE = 'This page was open from before your tracker was last saved, so its counts weren\'t sent (they could undo newer changes). Reload the page to send fresh counts.';
 const pageIsStale = (readAt: number, updatedAt: string | null) => updatedAt !== null && readAt < Date.parse(updatedAt);
 
-async function push(inventory: Record<string, number>, full: boolean, source: InventorySource, allowRemovals: boolean, readAt: number): Promise<Status> {
+// What the game last showed for each item, per signed-in user. Only items
+// whose game count moved since then are written, so a count you typed into the
+// tracker stays until the game's own count for that item changes (or you press
+// Sync now). This also stops an old copy of a page (the game can reshow a page
+// it loaded minutes ago) putting back counts that have since been replaced.
+interface Seen { counts: Record<string, number>; full: boolean }  // full: an Inventory page was read, so missing items are 0
+const seenKey = (userId: string) => `seen:${userId}`;
+async function getSeen(userId: string): Promise<Seen> {
+  const v = (await chrome.storage.local.get(seenKey(userId)))[seenKey(userId)] as Seen | undefined;
+  return v && typeof v === 'object' && v.counts ? v : { counts: {}, full: false };
+}
+const setSeen = (userId: string, seen: Seen) => chrome.storage.local.set({ [seenKey(userId)]: seen });
+
+async function push(inventory: Record<string, number>, full: boolean, source: InventorySource, syncNow: boolean, readAt: number): Promise<Status> {
   const { data: { session } } = await supabase.auth.getSession();
   if (!session) return status();
+  const userId = session.user.id;
   await setMeta({ lastRead: { source, at: Date.now() } });
   try {
+    const seen = await getSeen(userId);
+    const lastSeen = (item: string) => (item in seen.counts ? seen.counts[item] : seen.full ? 0 : undefined);
+    const nextSeen: Seen = full
+      ? { counts: { ...inventory }, full: true }
+      : { counts: { ...seen.counts, ...inventory }, full: seen.full };
     for (let attempt = 0; attempt < 3; attempt++) {
       // Always write on top of the latest saved state, never a cached copy
-      const { state, updatedAt } = await loadRow(session.user.id, true);
+      const { state, updatedAt } = await loadRow(userId, true);
       const before = state.inventory ?? {};
-      const after = full ? { ...inventory } : { ...before, ...inventory };
+      const after = { ...before };
+      const onPage = full ? new Set([...Object.keys(inventory), ...Object.keys(before), ...Object.keys(seen.counts)]) : Object.keys(inventory);
+      for (const item of onPage) {
+        const game = inventory[item] ?? 0;
+        if (!syncNow && lastSeen(item) === game) continue; // unchanged in the game: keep the tracker's count
+        if (game > 0) after[item] = game;
+        else delete after[item];
+      }
       const changes: Change[] = [];
       for (const item of new Set([...Object.keys(before), ...Object.keys(after)])) {
         const delta = (after[item] ?? 0) - (before[item] ?? 0);
         if (delta !== 0) changes.push({ item, delta });
       }
-      if (!changes.length) return status();
+      if (!changes.length) {
+        await setSeen(userId, nextSeen);
+        return status();
+      }
       if (pageIsStale(readAt, updatedAt)) return status(false, STALE_PAGE);
-      if (full && !allowRemovals) {
+      if (full && !syncNow) {
         const had = Object.values(before).filter((q) => q > 0).length;
         const removed = Object.keys(before).filter((item) => (before[item] ?? 0) > 0 && !(item in after)).length;
         if (removed > MAX_REMOVED(had)) {
           return status(false, `Inventory read looked incomplete (it would remove ${removed} items), so it wasn't saved. If that's right, press Sync now on the Inventory page.`);
         }
       }
-      if (await saveRow(session.user.id, { ...state, inventory: after }, updatedAt)) {
+      if (await saveRow(userId, { ...state, inventory: after }, updatedAt)) {
+        await setSeen(userId, nextSeen);
         changes.sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta));
         await setMeta({ lastSync: Date.now(), lastChanges: changes });
         return status();
@@ -244,7 +274,7 @@ chrome.runtime.onMessage.addListener((req: Request, sender: { id?: string; url?:
         if (!validInventory(req.inventory) || typeof req.full !== 'boolean' || !SOURCES.includes(req.source) || !validTime(req.readAt)) {
           return status(false, 'Ignored counts that did not look valid.');
         }
-        return push(req.inventory, req.full, req.source, req.allowRemovals === true, req.readAt);
+        return push(req.inventory, req.full, req.source, req.syncNow === true, req.readAt);
       case 'pushMastery':
         if (!validLevels(req.levels) || !validInventory(req.progress) || !validTime(req.readAt)) {
           return status(false, 'Ignored mastery data that did not look valid.');
