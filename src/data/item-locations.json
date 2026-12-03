@@ -76,7 +76,7 @@
     {
       "name": "Small Spring",
       "type": "explore",
-      "rate": 11.5
+      "rate": 11.6
     },
     {
       "name": "Highland Hills",
@@ -119,7 +119,7 @@
     {
       "name": "Small Spring",
       "type": "explore",
-      "rate": 84.7
+      "rate": 85.6
     },
     {
       "name": "Whispering Creek",
@@ -146,7 +146,7 @@
     {
       "name": "Small Spring",
       "type": "explore",
-      "rate": 11.5
+      "rate": 11.6
     },
     {
       "name": "Highland Hills",
@@ -173,7 +173,7 @@
     {
       "name": "Small Spring",
       "type": "explore",
-      "rate": 1090.2
+      "rate": 1099.9
     }
   ],
   "Fish Bones": [
@@ -552,7 +552,7 @@
     {
       "name": "Small Spring",
       "type": "explore",
-      "rate": 507.4
+      "rate": 511
     }
   ],
   "Grab Bag 02": [
@@ -625,7 +625,7 @@
     {
       "name": "Small Spring",
       "type": "explore",
-      "rate": 7355.6
+      "rate": 7335.3
     }
   ],
   "Thorns": [
@@ -861,7 +861,7 @@
     {
       "name": "Small Spring",
       "type": "explore",
-      "rate": 26.4
+      "rate": 26.6
     },
     {
       "name": "Cane Pole Ridge",
@@ -1039,7 +1039,7 @@
     {
       "name": "Small Spring",
       "type": "explore",
-      "rate": 11.5
+      "rate": 11.6
     },
     {
       "name": "Highland Hills",
@@ -1096,7 +1096,7 @@
     {
       "name": "Small Spring",
       "type": "explore",
-      "rate": 72028.8
+      "rate": 72516.3
     }
   ],
   "Amber": [
@@ -1752,7 +1752,7 @@
     {
       "name": "Small Spring",
       "type": "explore",
-      "rate": 55.6
+      "rate": 56.1
     }
   ],
   "Slimestone": [
@@ -1923,7 +1923,7 @@
     {
       "name": "Small Spring",
       "type": "explore",
-      "rate": 1086.8
+      "rate": 1097
     }
   ],
   "Wooden Mask": [
@@ -2399,6 +2399,11 @@
       "name": "Lake Tempest",
       "type": "fishing",
       "rate": 5.5
+    },
+    {
+      "name": "Small Spring",
+      "type": "explore",
+      "rate": 291.2
     }
   ],
   "Stone Shell": [

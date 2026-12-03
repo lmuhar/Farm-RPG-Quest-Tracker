@@ -5184,5 +5184,147 @@
         "quantity": 1
       }
     ]
+  },
+  {
+    "id": "687",
+    "name": "Holiday Wreath",
+    "ingredients": [
+      {
+        "item": "Red Ornament",
+        "quantity": 3
+      },
+      {
+        "item": "Green Ornament",
+        "quantity": 3
+      },
+      {
+        "item": "Red Berries",
+        "quantity": 6
+      },
+      {
+        "item": "Pine Tree",
+        "quantity": 1
+      },
+      {
+        "item": "Pine Cone",
+        "quantity": 6
+      },
+      {
+        "item": "Blue Ornament",
+        "quantity": 3
+      },
+      {
+        "item": "Yellow Ornament",
+        "quantity": 3
+      },
+      {
+        "item": "Purple Ornament",
+        "quantity": 3
+      },
+      {
+        "item": "Orange Ornament",
+        "quantity": 3
+      },
+      {
+        "item": "Steel Wire",
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": "428",
+    "name": "Snow Globe",
+    "ingredients": [
+      {
+        "item": "Glass Orb",
+        "quantity": 1
+      },
+      {
+        "item": "Snowman",
+        "quantity": 1
+      },
+      {
+        "item": "Wood",
+        "quantity": 3
+      },
+      {
+        "item": "Mushroom Paste",
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": "411",
+    "name": "Snowman",
+    "ingredients": [
+      {
+        "item": "Snowball",
+        "quantity": 10
+      },
+      {
+        "item": "Carrot",
+        "quantity": 1
+      },
+      {
+        "item": "Stone",
+        "quantity": 5
+      },
+      {
+        "item": "Coal",
+        "quantity": 2
+      },
+      {
+        "item": "Green Scarf",
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": "1342",
+    "name": "Ugly Buddy Sweater",
+    "ingredients": [
+      {
+        "item": "Cotton",
+        "quantity": 1
+      },
+      {
+        "item": "Green Dye",
+        "quantity": 1
+      },
+      {
+        "item": "Red Dye",
+        "quantity": 1
+      },
+      {
+        "item": "Yarn",
+        "quantity": 12
+      },
+      {
+        "item": "Sewing Needle",
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": "1163",
+    "name": "Yule Goat",
+    "ingredients": [
+      {
+        "item": "Coal",
+        "quantity": 2
+      },
+      {
+        "item": "Red Dye",
+        "quantity": 5
+      },
+      {
+        "item": "Silk",
+        "quantity": 5
+      },
+      {
+        "item": "Straw",
+        "quantity": 50
+      }
+    ]
   }
 ]

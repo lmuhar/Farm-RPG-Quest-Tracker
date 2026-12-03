@@ -47336,5 +47336,40 @@
     "towerLv": 150,
     "prereqId": "7565087",
     "description": "Thanks for all your help!\r\n<br><br>\r\nWould you like to try Buddy’s pie? If you bring Buddy some milk, so Mariya can teach him how to make whipped cream, he will let you try his pie."
+  },
+  {
+    "id": "7565119",
+    "name": "Paws To Write A Letter I",
+    "npc": "Gary Bearson V",
+    "requiredNpcLevel": 0,
+    "itemsRequired": "1x Letter to North Pole",
+    "rewardItems": "100x Orange Juice; 10x Arnold Palmer; 10x Large Net; 10x Void Bag 01; 1x Diamonds; 1x Buddy Doll; 5x Festive Eggnog",
+    "questline": "Paws To Write A Letter",
+    "startDate": "12/01/2026",
+    "endDate": "12/31/2026",
+    "farmingLv": 25,
+    "fishingLv": 25,
+    "craftingLv": 25,
+    "exploringLv": 25,
+    "miningLv": 0,
+    "description": "Gary wants to write a letter to Santa, but his paws won’t seem to cooperate. He tried over and over again, but all he could scratch out was a mess of lines and swipes. Santa could probably decipher those scratches, but Gary doesn’t want to take any chances on a miscommunication. Will you help Gary write a letter to Santa? Gary will tell you everything to write, you just do the scribing."
+  },
+  {
+    "id": "7565126",
+    "name": "Paws To Write A Letter II",
+    "npc": "Gary Bearson V",
+    "requiredNpcLevel": 0,
+    "itemsRequired": "2x Warm Socks; 1x Leather Bag",
+    "rewardItems": "5x Fruit Punch; 1x Event Key; 1x Thank You Card; 1x Spades; 1x Cookie Jar 01; 3x Christmas Card; 1x Egg of Oddvocado",
+    "questline": "Paws To Write A Letter",
+    "startDate": "12/01/2026",
+    "endDate": "12/31/2026",
+    "farmingLv": 25,
+    "fishingLv": 25,
+    "craftingLv": 25,
+    "exploringLv": 25,
+    "miningLv": 0,
+    "prereqId": "7565119",
+    "description": "As Gary reached to put his letter to Santa in the mailbox, a rather blustery gust of icy wind snatched it from his paws. The letter blew in twists and turns as it rushed away and into the woods. Gary followed through the snow as quickly as he could and chased the letter for several kilometers. He finally caught it when the letter got stuck under the roots of an enormous maple tree. \r\n<br><br>\r\nNow, Gary is exhausted and half-frozen, but he doesn’t trust his paws or his own mailbox in this blizzard. This letter is too important. He needs to get into town to deliver his letter directly to the post office. Then, maybe he can rest easy. \r\n<br><br>\r\nTo get his letter through this blizzard and to the post office, Gary needs some help. Will you bring him a bag to keep his letter safe and some socks to keep his paws warm?"
   }
 ]
