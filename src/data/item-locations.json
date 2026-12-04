@@ -81,7 +81,7 @@
     {
       "name": "Highland Hills",
       "type": "explore",
-      "rate": 21
+      "rate": 21.2
     }
   ],
   "Yellow Ornament": [
@@ -151,7 +151,7 @@
     {
       "name": "Highland Hills",
       "type": "explore",
-      "rate": 21
+      "rate": 21.2
     },
     {
       "name": "Cane Pole Ridge",
@@ -216,7 +216,7 @@
     {
       "name": "Highland Hills",
       "type": "explore",
-      "rate": 21
+      "rate": 21.2
     },
     {
       "name": "Misty Forest",
@@ -249,7 +249,7 @@
     {
       "name": "Highland Hills",
       "type": "explore",
-      "rate": 96.6
+      "rate": 97.3
     }
   ],
   "Glass Orb": [
@@ -406,7 +406,7 @@
     {
       "name": "Highland Hills",
       "type": "explore",
-      "rate": 1871.5
+      "rate": 1884.6
     }
   ],
   "Scrap Wire": [
@@ -1022,7 +1022,7 @@
     {
       "name": "Highland Hills",
       "type": "explore",
-      "rate": 20978.7
+      "rate": 21174.1
     }
   ],
   "Wood": [
@@ -1044,7 +1044,7 @@
     {
       "name": "Highland Hills",
       "type": "explore",
-      "rate": 21
+      "rate": 21.2
     },
     {
       "name": "Cane Pole Ridge",
@@ -1426,7 +1426,7 @@
     {
       "name": "Highland Hills",
       "type": "explore",
-      "rate": 21
+      "rate": 21.2
     }
   ],
   "Green Chromis": [
@@ -1773,7 +1773,7 @@
     {
       "name": "Highland Hills",
       "type": "explore",
-      "rate": 872.5
+      "rate": 878
     }
   ],
   "Unpolished Shimmer Stone": [
@@ -2404,6 +2404,11 @@
       "name": "Small Spring",
       "type": "explore",
       "rate": 291.2
+    },
+    {
+      "name": "Highland Hills",
+      "type": "explore",
+      "rate": 498.9
     }
   ],
   "Stone Shell": [
