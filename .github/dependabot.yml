@@ -1,0 +1,32 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      timezone: "Australia/Melbourne"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+    # A dependency goes into the first group it matches, so specific groups come first
+    groups:
+      vite:
+        patterns: ["vite", "@vitejs/*"]
+      tailwind:
+        patterns: ["tailwindcss", "@tailwindcss/*"]
+      react:
+        patterns: ["react", "react-dom", "@types/react", "@types/react-dom"]
+      # Remaining minor and patch dev tooling in one PR: one review, not ten
+      dev-dependencies:
+        dependency-type: "development"
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      timezone: "Australia/Melbourne"
+    labels:
+      - "dependencies"
