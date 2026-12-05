@@ -2,6 +2,7 @@ node_modules/
 dist/
 .claude/*
 !.claude/skills/
+!.claude/agents/
 *.local
 .DS_Store
 dist-server/
