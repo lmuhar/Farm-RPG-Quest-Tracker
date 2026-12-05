@@ -54,7 +54,8 @@ app.get('/api/widget', async (req, res) => {
 
 app.use(express.static(path.join(__dirname, '../dist')));
 
-app.get('*', (_req, res) => {
+// A regex catch-all: express 5 no longer accepts '*' as a path
+app.get(/.*/, (_req, res) => {
   res.sendFile(path.join(__dirname, '../dist/index.html'));
 });
 
