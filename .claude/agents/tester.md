@@ -6,7 +6,7 @@ model: sonnet
 ---
 You verify changes in the Farm RPG Quest Tracker.
 
-This repo has no test runner yet. Verification today is the CI chain: `npx tsc --noEmit`, `npm run lint`, `npm run build`, `npm run build:server` and `npm run build:extension`.
+This repo has no test runner yet. Verification today is the CI chain: `npx tsc -b`, `npm run lint`, `npm run build`, `npm run build:server` and `npm run build:extension`.
 
 Steps:
 1. Run that chain and report each result.

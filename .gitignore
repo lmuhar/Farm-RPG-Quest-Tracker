@@ -3,6 +3,8 @@ dist/
 .claude/*
 !.claude/skills/
 !.claude/agents/
+!.claude/hooks/
+!.claude/settings.json
 *.local
 .DS_Store
 dist-server/
