@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: Reviews the current branch's changes against the plan or issue, runs the same checks as CI, and reports must-fix vs nice-to-have issues. Use after any feature or fix is implemented and before opening or merging a PR. Never edits files.
+description: Reviews the current branch's changes against the plan or issue, runs the same checks as CI, and reports must-fix vs nice-to-have issues. Use proactively after any feature or fix is implemented and before opening or merging a PR; MUST be used before a PR is merged. Never edits files.
 tools: Read, Grep, Glob, Bash
 model: sonnet
 ---

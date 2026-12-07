@@ -22,6 +22,17 @@ git push --force-with-lease origin <your-session-branch>
 
 Once a PR is merged, its branch is done. Delete merged branches (GitHub's "Automatically delete head branches" setting does this for you) so stale ones don't pile up.
 
+## Agents (.claude/agents)
+
+Delegate to these instead of doing the work inline:
+
+- **planner**: before implementing any change that touches more than one file, the data pipeline, Supabase, the extension or the widget server. It returns a plan and never edits files.
+- **reviewer**: after implementing any change and before opening or merging a PR. Don't skip it for "small" changes; CI fails on things like unused variables (TS6133).
+- **tester**: after a change to logic in `src/` or `server/`, alongside the reviewer.
+- **dependabot-manager**: whenever asked about Dependabot or dependency PRs. It recommends only; it never merges or closes without Lauren's go-ahead.
+
+If an agent doesn't seem to be picked up, run `/agents` to check it's loaded, or name it explicitly in the prompt.
+
 ## Code Quality
 
 ### Always run `tsc --noEmit` before committing

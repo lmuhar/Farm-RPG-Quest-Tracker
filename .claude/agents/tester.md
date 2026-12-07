@@ -1,6 +1,6 @@
 ---
 name: tester
-description: Verifies a change actually works by running builds and writing or running tests for the logic it touched. Use after implementation, alongside the reviewer, or when asked to add test coverage.
+description: Verifies a change actually works by running builds and writing or running tests for the logic it touched. Use proactively after implementation, alongside the reviewer, or when asked to add test coverage.
 tools: Read, Grep, Glob, Bash, Edit, Write
 model: sonnet
 ---

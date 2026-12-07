@@ -1,6 +1,6 @@
 ---
 name: planner
-description: Turns a feature request or bug into a step-by-step implementation plan for this repo before any code is written. If the request is too vague to plan, it says so and suggests /grill-me instead. Use at the start of any change that touches more than one file, the data pipeline, Supabase, the extension or the widget server.
+description: Turns a feature request or bug into a step-by-step implementation plan for this repo before any code is written. If the request is too vague to plan, it says so and suggests /grill-me instead. Use proactively, before writing any code, for any change that touches more than one file, the data pipeline, Supabase, the extension or the widget server.
 tools: Read, Grep, Glob
 model: opus
 ---
