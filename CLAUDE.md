@@ -2,25 +2,25 @@
 
 ## Git Workflow
 
+### Development branch
+
+Develop on the branch named in your session's task assignment (each Claude Code session gets its own `claude/...` branch). Never hard-code a branch name here — it changes every session.
+
+Always merge into `main`, always with a squash merge.
+
 ### After every squash-merge PR
 
-Always reset the feature branch to main immediately after a squash merge, without attempting a normal push first (it will always fail due to diverged history):
+Reset your session branch to main straight after the squash merge, without attempting a normal push first (it will always fail due to diverged history):
 
 ```bash
 git fetch origin main
-git checkout -B claude/confident-einstein-pkxyxv origin/main
-git push --force-with-lease origin claude/confident-einstein-pkxyxv
+git checkout -B <your-session-branch> origin/main
+git push --force-with-lease origin <your-session-branch>
 ```
 
-Do this as a single step right after `merge_pull_request` succeeds — never attempt `git push` without the force flag after a squash merge.
+### Cleaning up branches
 
-### Development branch
-
-Always develop on: `claude/confident-einstein-pkxyxv`
-Always merge into: `main`
-Always use squash merge.
-
-Note: this branch name comes from whatever session/task Claude Code was assigned when it started — it will differ across sessions. Update this file to match the branch actually named in your task assignment rather than assuming the name above is still current.
+Once a PR is merged, its branch is done. Delete merged branches (GitHub's "Automatically delete head branches" setting does this for you) so stale ones don't pile up.
 
 ## Code Quality
 
