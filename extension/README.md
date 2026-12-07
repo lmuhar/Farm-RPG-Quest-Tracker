@@ -16,6 +16,12 @@ Farm RPG.
   game. **Sync now** sends everything the page shows instead (on the
   Inventory page that replaces the whole inventory, like the bookmarklet).
   The tracker app picks the change up when you switch back to it.
+- On **Craftworks**, a slot whose Inventory line is red (the item is full)
+  gets a suggestion for what to craft instead: something your active quests
+  still need (directly or as a part of something they need), made in the
+  Workshop, that you have the ingredients to craft at least once and that
+  isn't already on the list. Each full slot gets a different item, furthest
+  from done first.
 - The **Mastery** page sends your mastery levels and progress counts, merged
   into what's saved the same way as the mastery bookmarklet (items not on the
   page are left alone). It gets no badges.

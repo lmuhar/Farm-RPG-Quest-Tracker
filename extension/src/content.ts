@@ -7,6 +7,7 @@ import { questIdResolver, readQuestLinks, type QuestLink } from '../../src/gameQ
 import questsData from '../../src/data/quests.json';
 import { send, type InventorySource, type Status } from './messages';
 import { addMasteryCount } from '../../src/masteryParse';
+import { craftItemId, craftworksSuggestions } from '../../src/craftworksSuggest';
 
 let status: Status | null = null;
 let needs = new Map<string, ItemNeed>();
@@ -48,6 +49,8 @@ style.textContent = `
 .qt-muted{color:#8a8f99}
 .qt-itemcard{margin:8px 12px;padding:8px 12px;border-radius:8px;background:rgba(0,0,0,.25);font:12px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;text-align:left}
 .qt-itemcard .qt-badge{margin-left:0;margin-bottom:4px}
+.qt-suggest{display:block;margin-top:3px;font:600 11px/1.5 -apple-system,Segoe UI,Roboto,sans-serif;color:#c9a2ff}
+.qt-suggest a{color:#e5d8ff;text-decoration:underline}
 `;
 document.documentElement.appendChild(style);
 
@@ -166,15 +169,34 @@ function readItem(page: Element): PageRead | null {
   };
 }
 
+// The game shows a slot's Inventory line in red when that item is full (the
+// ingredient named after "Out of:" is red on its own; that isn't full).
+const isRed = (e: HTMLElement) => e.style.color === 'red' || getComputedStyle(e).color === 'rgb(255, 0, 0)';
+function isFull(title: Element): boolean {
+  const line = [...title.querySelectorAll<HTMLElement>('span')].find((sp) => sp.textContent?.trim().startsWith('Inventory:'));
+  return !!line && isRed(line);
+}
+
+function suggestionLine(s: ReturnType<typeof craftworksSuggestions>[number]): HTMLElement {
+  const line = el('span', 'qt-suggest', 'Full · try ');
+  const id = craftItemId(s.item);
+  const name = id ? el('a', '', s.item) : el('b', '', s.item);
+  if (name instanceof HTMLAnchorElement) name.href = `item.php?id=${id}`;
+  line.append(name, document.createTextNode(` (short ${fmt(s.short)}${s.forItems.length ? ` for ${s.forItems.slice(0, 2).join(', ')}` : ''})`));
+  line.title = 'Needed for your active quests and craftable now. Add it in the Workshop.';
+  line.addEventListener('click', (e) => e.stopPropagation());
+  return line;
+}
+
 function readCraftworks(page: Element): PageRead | null {
-  const rows: { name: string; title: Element }[] = [];
+  const rows: { name: string; title: Element; full: boolean }[] = [];
   const counts: Record<string, number> = {};
   for (const li of page.querySelectorAll<HTMLElement>('.cwitems li[data-name]')) {
     const name = li.dataset.name?.trim();
     const title = li.querySelector('.item-title');
     const m = title?.textContent?.replace(/,/g, '').match(/Inventory:\s*(\d+)/);
     if (!name || !title) continue;
-    rows.push({ name, title });
+    rows.push({ name, title, full: isFull(title) });
     if (m) counts[name] = parseInt(m[1], 10);
   }
   if (!rows.length) return null;
@@ -187,6 +209,11 @@ function readCraftworks(page: Element): PageRead | null {
         const n = needFor(name);
         if (n) (title.querySelector('strong') ?? title).after(badge(name, n));
       }
+      // One different suggestion for each full slot
+      const full = rows.filter((r) => r.full);
+      if (!full.length || !status?.signedIn) return;
+      const picks = craftworksSuggestions(needs, { ...status.inventory, ...counts }, new Set(rows.map((r) => r.name)), full.length);
+      full.forEach((r, i) => { if (picks[i]) r.title.append(suggestionLine(picks[i])); });
     },
   };
 }
