@@ -1,7 +1,10 @@
 // Runs on farmrpg.com. Adds have/need badges to the Inventory page, item pages
 // and Craftworks, reads the counts those pages show and sends them to the
-// tracker. It only reads the page; it never clicks anything or talks to Farm RPG.
+// tracker. The Help Needed and Completed Requests pages update quest statuses.
+// It only reads the page; it never clicks anything or talks to Farm RPG.
 import { activeQuests, itemNeeds, type ItemNeed } from '../../src/itemNeeds';
+import { questIdResolver, readQuestLinks, type QuestLink } from '../../src/gameQuests';
+import questsData from '../../src/data/quests.json';
 import { send, type InventorySource, type Status } from './messages';
 import { addMasteryCount } from '../../src/masteryParse';
 
@@ -211,6 +214,7 @@ async function scan(force = false) {
   scanned = { page, version };
   if (!seenAt.has(page)) seenAt.set(page, Date.now());
   // Matched by page name, or by its "Mastery In-Progress" heading in case the name differs
+  if (QUEST_PAGES[pageName]) return syncQuests(page, QUEST_PAGES[pageName], force);
   if (MASTERY_PAGES.has(pageName) || (!READERS[pageName] && page.textContent?.includes('Mastery In-Progress'))) {
     return syncMastery(page as HTMLElement, force);
   }
@@ -264,6 +268,49 @@ async function syncMastery(page: HTMLElement, force: boolean) {
   renderPanel();
   try {
     setStatus(await send({ type: 'pushMastery', levels, progress, readAt: seenAt.get(page)! }));
+  } catch (e) {
+    setStatus({ ...status, error: (e as Error).message });
+  } finally {
+    busy = false;
+    renderPanel();
+  }
+}
+
+// Help Needed (quests.php) and Completed Requests (questscomp.php). Each list
+// sits under a .content-block-title heading; walking both in page order tells
+// which section a quest link is in.
+const QUEST_PAGES: Record<string, 'Help Needed page' | 'Completed requests'> = {
+  quests: 'Help Needed page',
+  questscomp: 'Completed requests',
+};
+const resolveQuest = questIdResolver(questsData as { id: string; name: string }[]);
+// A link's title with its line breaks as spaces
+function questTitle(link: Element): string | undefined {
+  const strong = link.querySelector('strong');
+  if (!strong) return undefined;
+  const copy = strong.cloneNode(true) as Element;
+  copy.querySelectorAll('br').forEach((br) => br.replaceWith(' '));
+  return copy.textContent?.trim() || undefined;
+}
+async function syncQuests(page: Element, source: 'Help Needed page' | 'Completed requests', force: boolean) {
+  if (!status?.signedIn || busy) return;
+  const links: QuestLink[] = [];
+  let heading = '';
+  for (const node of page.querySelectorAll<HTMLElement>('.content-block-title, a[href*="quest.php?"]')) {
+    if (node.classList.contains('content-block-title')) heading = node.textContent?.trim() ?? '';
+    else links.push({ href: node.getAttribute('href') ?? '', heading, name: questTitle(node) });
+  }
+  const read = readQuestLinks(links, resolveQuest);
+  // Only Completed Requests counts completions; the Help Needed page only marks active
+  const game = source === 'Completed requests' ? { completed: read.completed, active: [] } : { completed: [], active: read.active };
+  if (!game.completed.length && !game.active.length) return;
+  const sig = JSON.stringify(game);
+  if (!force && lastPushed.get(source) === sig) return;
+  lastPushed.set(source, sig);
+  busy = true;
+  renderPanel();
+  try {
+    setStatus(await send({ type: 'pushQuests', ...game, source }));
   } catch (e) {
     setStatus({ ...status, error: (e as Error).message });
   } finally {

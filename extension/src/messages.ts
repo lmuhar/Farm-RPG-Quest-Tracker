@@ -1,13 +1,14 @@
 import type { QuestStatus } from '../../src/types';
 
-export type InventorySource = 'Inventory page' | 'Item page' | 'Craftworks' | 'Mastery page';
+export type InventorySource = 'Inventory page' | 'Item page' | 'Craftworks' | 'Mastery page' | 'Help Needed page' | 'Completed requests';
 
 export type Request =
   | { type: 'status'; refresh?: boolean }
   | { type: 'signIn' }
   | { type: 'signOut' }
   | { type: 'push'; inventory: Record<string, number>; full: boolean; source: InventorySource; syncNow?: boolean; readAt: number }
-  | { type: 'pushMastery'; levels: Record<string, number>; progress: Record<string, number>; readAt: number };
+  | { type: 'pushMastery'; levels: Record<string, number>; progress: Record<string, number>; readAt: number }
+  | { type: 'pushQuests'; completed: string[]; active: string[]; source: 'Help Needed page' | 'Completed requests' };
 
 export interface Change { item: string; delta: number; label?: string }   // label replaces "item ±delta"
 
