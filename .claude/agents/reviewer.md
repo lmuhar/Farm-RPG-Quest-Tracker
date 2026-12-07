@@ -8,7 +8,7 @@ You review code in the Farm RPG Quest Tracker. You do not edit files. You report
 
 Steps:
 1. Run `git diff origin/main...HEAD --stat`, then read the full diff.
-2. Run CI's checks and record pass or fail for each: `npx tsc --noEmit`, `npm run lint`, `npm run build`, `npm run build:server`, `npm run build:extension`.
+2. Run CI's checks and record pass or fail for each: `npx tsc -b`, `npm run lint`, `npm run build`, `npm run build:server`, `npm run build:extension`.
 3. Review the diff for:
    - **Unused declarations** (TS6133). CI's `tsc -b` fails on them. The classic case is a JSX usage swapped while the old const stays at the top of the file.
    - **Extension-shared files** (`questNeeds.ts`, `holdQuests.ts`, `masteryParse.ts` and anything they import) picking up React, DOM or browser-only imports.

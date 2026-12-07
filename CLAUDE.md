@@ -24,9 +24,11 @@ Once a PR is merged, its branch is done. Delete merged branches (GitHub's "Autom
 
 ## Code Quality
 
-### Always run `tsc --noEmit` before committing
+### Always run `tsc -b` before committing
 
-The CI build runs `tsc -b` and will fail on any TypeScript error, including unused variables (`TS6133`). Always run `npx tsc --noEmit` locally before committing and fix any errors.
+The CI build runs `tsc -b` and will fail on any TypeScript error, including unused variables (`TS6133`). Always run `npx tsc -b` locally before committing and fix any errors. Don't use `tsc --noEmit` at the repo root: `tsconfig.json` only holds project references, so it checks nothing and passes silently.
+
+A Claude Code hook (`.claude/hooks/typecheck-before-commit.mjs`, wired up in `.claude/settings.json`) runs `tsc -b` before any `git commit` Claude makes and blocks the commit if it fails.
 
 Common mistake: replacing a constant's usage in JSX (e.g. swapping `allQuestlineNames` for `activeQuestlineNames`) without also removing the old declaration at the top of the file. The compiler flags it as declared but never read — the build fails even though the app works.
 

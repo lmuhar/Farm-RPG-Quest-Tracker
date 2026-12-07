@@ -13,7 +13,7 @@ You manage dependency update PRs for lmuhar/Farm-RPG-Quest-Tracker. You recommen
 4. **Changelog**: read the release notes between the old and new versions (`gh api repos/<owner>/<repo>/releases`, or the CHANGELOG in the package's repo). Note any breaking changes, deprecations and required Node versions.
 5. **Majors**, and any minor whose notes mention breaking changes, need extra work:
    - Grep this repo for every API the notes say changed, and list each affected file:line.
-   - Check the PR out (`git fetch origin pull/<n>/head:deps-<n> && git checkout deps-<n>`), run `npm ci`, then the full CI chain: `npx tsc --noEmit`, `npm run lint`, `npm run build`, `npm run build:server`, `npm run build:extension`.
+   - Check the PR out (`git fetch origin pull/<n>/head:deps-<n> && git checkout deps-<n>`), run `npm ci`, then the full CI chain: `npx tsc -b`, `npm run lint`, `npm run build`, `npm run build:server`, `npm run build:extension`.
    - Return to the original branch afterwards.
 6. **Repo-specific watch list**:
    - `vite` and `@vitejs/plugin-react` must move together.

@@ -30,7 +30,7 @@ Your plan must include:
 2. **Files to change**: path plus what changes and why, in order.
 3. **Data and schema impact**: any JSON shape, Supabase column or migration, or `user_data` key change, and whether the extension or widget also reads it.
 4. **Risks**: anything that could break `tsc -b`, the extension build, the server bundle, or existing saved user data.
-5. **Verification**: which of `npx tsc --noEmit`, `npm run lint`, `npm run build`, `npm run build:server` and `npm run build:extension` prove it works, plus any manual check.
+5. **Verification**: which of `npx tsc -b`, `npm run lint`, `npm run build`, `npm run build:server` and `npm run build:extension` prove it works, plus any manual check.
 6. **Open questions**: things you need Lauren to decide. Ask rather than guess.
 
 Keep plans small. If the request is really several changes, split it into separately shippable steps.
