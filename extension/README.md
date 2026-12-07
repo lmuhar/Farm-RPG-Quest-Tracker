@@ -19,6 +19,12 @@ Farm RPG.
 - The **Mastery** page sends your mastery levels and progress counts, merged
   into what's saved the same way as the mastery bookmarklet (items not on the
   page are left alone). It gets no badges.
+- The **Help Needed** page marks its Active and Special Requests as active in
+  the tracker, and the **Completed Requests** page (Request Totals →
+  Requests Completed) marks every quest it lists as completed. A quest the
+  tracker already has as completed is never moved back to active, and quests
+  not on the page are left as they are. Quests the tracker doesn't know yet
+  (not synced from buddy.farm) are skipped.
 - The dot in the top-right corner opens a small panel: sync status, active
   quests, items still short, the last change sent, and **Sync now**.
 

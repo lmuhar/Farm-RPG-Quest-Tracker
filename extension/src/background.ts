@@ -1,9 +1,14 @@
 // Service worker: signs in to the tracker's Supabase with Google, reads your
-// saved tracker data, and writes inventory counts and mastery back into it.
-// Only the `inventory`, `masteryLevels` and `masteryProgress` keys are changed.
+// saved tracker data, and writes inventory counts, mastery and quest statuses
+// back into it. Only the `inventory`, `masteryLevels`, `masteryProgress` and
+// `questStatuses` keys are changed.
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { Change, InventorySource, Request, Status, UpdateInfo } from './messages';
-import type { QuestStatus } from '../../src/types';
+import type { Quest, QuestStatus } from '../../src/types';
+import questsData from '../../src/data/quests.json';
+import { applyGameQuests, questChangeLabel } from '../../src/gameQuests';
+
+const knownQuests = new Set((questsData as Pick<Quest, 'id'>[]).map((q) => q.id));
 
 const storage = {
   getItem: async (key: string) => ((await chrome.storage.local.get(key)) as Record<string, string>)[key] ?? null,
@@ -252,6 +257,40 @@ async function pushMastery(levels: Record<string, number>, progress: Record<stri
   }
 }
 
+// Request pages: completed quests are marked completed, the Help Needed page's
+// Active and Special Requests are marked active (never undoing a completed
+// one). Quests not on the page are left as they are. Unlike counts, these only
+// ever move a quest forward, so an older copy of the page can't undo anything
+// and isn't refused.
+const QUEST_SOURCES = ['Help Needed page', 'Completed requests'] as const;
+const MAX_QUEST_IDS = 20_000;
+const validIds = (v: unknown): v is string[] =>
+  Array.isArray(v) && v.length <= MAX_QUEST_IDS && v.every((id) => typeof id === 'string' && /^\d{1,12}$/.test(id));
+
+async function pushQuests(completed: string[], active: string[], source: InventorySource): Promise<Status> {
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session) return status();
+  await setMeta({ lastRead: { source, at: Date.now() } });
+  try {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const { state, updatedAt } = await loadRow(session.user.id, true);
+      const upd = applyGameQuests(state.questStatuses ?? {}, { completed, active }, (id) => knownQuests.has(id));
+      if (!upd.completed.length && !upd.activated.length) return status();
+      if (await saveRow(session.user.id, { ...state, questStatuses: upd.next }, updatedAt)) {
+        const n = upd.completed.length + upd.activated.length;
+        await setMeta({
+          lastSync: Date.now(),
+          lastChanges: [{ item: 'Quests', delta: n, label: questChangeLabel(upd.completed.length, upd.activated.length) }],
+        });
+        return status();
+      }
+    }
+    return status(false, 'The tracker kept changing while saving; try Sync now.');
+  } catch (e) {
+    return status(false, (e as Error).message);
+  }
+}
+
 // Only this extension's own script, running on farmrpg.com, may talk to us
 function trustedSender(sender: { id?: string; url?: string }): boolean {
   if (sender.id !== chrome.runtime.id || !sender.url) return false;
@@ -280,6 +319,11 @@ chrome.runtime.onMessage.addListener((req: Request, sender: { id?: string; url?:
           return status(false, 'Ignored mastery data that did not look valid.');
         }
         return pushMastery(req.levels, req.progress, req.readAt);
+      case 'pushQuests':
+        if (!validIds(req.completed) || !validIds(req.active) || !QUEST_SOURCES.includes(req.source)) {
+          return status(false, 'Ignored quest data that did not look valid.');
+        }
+        return pushQuests(req.completed, req.active, req.source);
       default: return status(false, 'Unknown request');
     }
   };
