@@ -14,7 +14,7 @@ describe('isWorkshopCraft', () => {
 });
 
 describe('craftworksSuggestions', () => {
-  it('suggests short craftable quest items, furthest from done first', () => {
+  it('suggests short Workshop quest items, furthest from done first', () => {
     const needs = new Map([['Board', need(90, 100)], ['Twine', need(0, 50)], ['Wood', need(0, 10)]]);
     const out = craftworksSuggestions(needs, { ...lots, Board: 90 }, new Set());
     expect(out.map((s) => s.item)).toEqual(['Twine', 'Board']);
@@ -34,10 +34,14 @@ describe('craftworksSuggestions', () => {
     expect(out.map((s) => s.item)).toEqual(['Fancy Pipe']);
   });
 
-  it('skips items already on the list, done, or not craftable right now', () => {
+  it('skips items already on the list or done', () => {
     const needs = new Map([['Board', need(0, 10)], ['Twine', need(0, 10)], ['Iron Ring', need(20, 10)]]);
     expect(craftworksSuggestions(needs, { ...lots, 'Iron Ring': 20 }, new Set(['Board'])).map((s) => s.item)).toEqual(['Twine']);
-    expect(craftworksSuggestions(needs, { Wood: 1 }, new Set())).toEqual([]);
+  });
+
+  it('suggests items even without the ingredients to craft them yet', () => {
+    const needs = new Map([['Board', need(0, 10)], ['Twine', need(0, 20)]]);
+    expect(craftworksSuggestions(needs, {}, new Set()).map((s) => s.item)).toEqual(['Twine', 'Board']);
   });
 
   it('returns at most the limit', () => {

@@ -1,8 +1,8 @@
 // What to put in a Craftworks slot whose item is full (the game shows its
 // Inventory line in red). Suggests items crafted in the Workshop that
 // your active quests still need, directly or as a part of something they need,
-// that you have the ingredients to craft at least once, and that aren't
-// already on the Craftworks list. Furthest from done comes first.
+// and that aren't already on the Craftworks list, whether or not you hold the
+// ingredients yet (it's something to aim for). Furthest from done comes first.
 // Shared with the Chrome extension, so no React or DOM here.
 import recipesData from './data/recipes.json';
 import masteriesData from './data/masteries.json';
@@ -72,9 +72,8 @@ export function craftworksSuggestions(
     visit(item, short, item, 0);
   }
 
-  const canCraftOnce = (item: string) => recipes.get(item)!.every((i) => (inventory[i.item] ?? 0) >= i.quantity);
   return [...found.values()]
-    .filter((s) => isWorkshopCraft(s.item) && !onList.has(s.item) && canCraftOnce(s.item))
+    .filter((s) => isWorkshopCraft(s.item) && !onList.has(s.item))
     .sort((a, b) => b.short / b.need - a.short / a.need || b.short - a.short || a.item.localeCompare(b.item))
     .slice(0, limit);
 }
