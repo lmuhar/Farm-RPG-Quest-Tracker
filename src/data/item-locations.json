@@ -25,7 +25,7 @@
     {
       "name": "Cane Pole Ridge",
       "type": "explore",
-      "rate": 16.9
+      "rate": 17.1
     },
     {
       "name": "Mount Banon",
@@ -156,7 +156,7 @@
     {
       "name": "Cane Pole Ridge",
       "type": "explore",
-      "rate": 16.9
+      "rate": 17.1
     },
     {
       "name": "Mount Banon",
@@ -592,7 +592,7 @@
     {
       "name": "Cane Pole Ridge",
       "type": "explore",
-      "rate": 103001.8
+      "rate": 103275.3
     }
   ],
   "Seaweed": [
@@ -611,7 +611,7 @@
     {
       "name": "Santa's Workshop",
       "type": "explore",
-      "rate": 137
+      "rate": 137.1
     }
   ],
   "Red Berries": [
@@ -825,7 +825,7 @@
     {
       "name": "Santa's Workshop",
       "type": "explore",
-      "rate": 136932.7
+      "rate": 142973.9
     }
   ],
   "Square Key": [
@@ -866,7 +866,7 @@
     {
       "name": "Cane Pole Ridge",
       "type": "explore",
-      "rate": 37.8
+      "rate": 38.1
     },
     {
       "name": "Misty Forest",
@@ -883,7 +883,7 @@
     {
       "name": "Santa's Workshop",
       "type": "explore",
-      "rate": 69923.1
+      "rate": 68951.9
     }
   ],
   "Broken Pipe": [
@@ -1049,7 +1049,7 @@
     {
       "name": "Cane Pole Ridge",
       "type": "explore",
-      "rate": 16.9
+      "rate": 17.1
     },
     {
       "name": "Misty Forest",
@@ -1242,7 +1242,7 @@
     {
       "name": "Cane Pole Ridge",
       "type": "explore",
-      "rate": 120
+      "rate": 120.9
     }
   ],
   "Runestone 08": [
@@ -1270,7 +1270,7 @@
     {
       "name": "Cane Pole Ridge",
       "type": "explore",
-      "rate": 714.1
+      "rate": 719.8
     }
   ],
   "Sunfish": [
@@ -1324,7 +1324,7 @@
     {
       "name": "Santa's Workshop",
       "type": "explore",
-      "rate": 109.2
+      "rate": 109.1
     }
   ],
   "Onyx Scorpion": [
@@ -1780,7 +1780,7 @@
     {
       "name": "Cane Pole Ridge",
       "type": "explore",
-      "rate": 16.9
+      "rate": 17.1
     },
     {
       "name": "Mount Banon",
@@ -1806,7 +1806,7 @@
     {
       "name": "Cane Pole Ridge",
       "type": "explore",
-      "rate": 78.9
+      "rate": 79.5
     }
   ],
   "Striped Feather": [
@@ -1874,7 +1874,7 @@
     {
       "name": "Santa's Workshop",
       "type": "explore",
-      "rate": 53.5
+      "rate": 53.4
     }
   ],
   "Sea Dragon": [
@@ -1909,7 +1909,7 @@
     {
       "name": "Cane Pole Ridge",
       "type": "explore",
-      "rate": 1529.7
+      "rate": 1548.1
     }
   ],
   "Magic Conch Shell": [
@@ -2409,6 +2409,11 @@
       "name": "Highland Hills",
       "type": "explore",
       "rate": 498.9
+    },
+    {
+      "name": "Cane Pole Ridge",
+      "type": "explore",
+      "rate": 410.5
     }
   ],
   "Stone Shell": [

@@ -55,18 +55,6 @@
     {
       "type": "password",
       "label": "Password \"squirrel\" (×21)"
-    },
-    {
-      "type": "quest",
-      "label": "Quest reward: Monetarily Thankful (×50)"
-    },
-    {
-      "type": "quest",
-      "label": "Quest reward: Thankfully A Horse (×50)"
-    },
-    {
-      "type": "quest",
-      "label": "Quest reward: Thankfully In Love (×1000)"
     }
   ],
   "Acorn Butter": [
@@ -230,17 +218,21 @@
     },
     {
       "type": "quest",
-      "label": "Quest reward: Fire in the Forest (×20)"
+      "label": "Quest reward: A Lot Of Trees VI (×50)"
     }
   ],
   "Apple": [
+    {
+      "type": "shop",
+      "label": "Flea Market: 1 gold"
+    },
     {
       "type": "production",
       "label": "Orchard (daily)"
     },
     {
       "type": "npc",
-      "label": "Gary Bearson V friendship Lv 10 (×25)"
+      "label": "Rosalie friendship Lv 20 (×50)"
     },
     {
       "type": "npc",
@@ -248,7 +240,7 @@
     },
     {
       "type": "npc",
-      "label": "Rosalie friendship Lv 20 (×50)"
+      "label": "Gary Bearson V friendship Lv 10 (×25)"
     },
     {
       "type": "wishing-well",
@@ -284,14 +276,6 @@
     },
     {
       "type": "quiz",
-      "label": "Apple Facts quiz (score 90, ×200)"
-    },
-    {
-      "type": "quiz",
-      "label": "Townsfolk 101 quiz (score 80, ×10)"
-    },
-    {
-      "type": "quiz",
       "label": "Getting Started quiz (score 100, ×30)"
     },
     {
@@ -301,6 +285,14 @@
     {
       "type": "quiz",
       "label": "General Studies Trivia quiz (score 80, ×10)"
+    },
+    {
+      "type": "quiz",
+      "label": "Apple Facts quiz (score 90, ×200)"
+    },
+    {
+      "type": "quiz",
+      "label": "Townsfolk 101 quiz (score 80, ×10)"
     },
     {
       "type": "password",
@@ -342,15 +334,15 @@
     },
     {
       "type": "npc",
+      "label": "Charles Horsington III friendship Lv 40 (×50)"
+    },
+    {
+      "type": "npc",
       "label": "Gary Bearson V friendship Lv 20 (×10)"
     },
     {
       "type": "npc",
       "label": "Goostav friendship Lv 40 (×250)"
-    },
-    {
-      "type": "npc",
-      "label": "Charles Horsington III friendship Lv 40 (×50)"
     },
     {
       "type": "temple",
@@ -390,14 +382,6 @@
     },
     {
       "type": "quiz",
-      "label": "April Fools' Day quiz (score 90, ×10)"
-    },
-    {
-      "type": "quiz",
-      "label": "Apple Facts quiz (score 100, ×25)"
-    },
-    {
-      "type": "quiz",
       "label": "Farm RPG History quiz (score 90, ×10)"
     },
     {
@@ -409,8 +393,12 @@
       "label": "Runestones I quiz (score 100, ×50)"
     },
     {
-      "type": "quest",
-      "label": "Quest reward: 1,000,000 Farmers II (×50)"
+      "type": "quiz",
+      "label": "April Fools' Day quiz (score 90, ×10)"
+    },
+    {
+      "type": "quiz",
+      "label": "Apple Facts quiz (score 100, ×25)"
     },
     {
       "type": "quest",
@@ -419,6 +407,10 @@
     {
       "type": "quest",
       "label": "Quest reward: A Way Back XXIV (×25)"
+    },
+    {
+      "type": "quest",
+      "label": "Quest reward: Hard At Work VI (×5)"
     }
   ],
   "Apple Core": [
@@ -530,11 +522,11 @@
     },
     {
       "type": "quiz",
-      "label": "Farm RPG History quiz (score 80, ×5)"
+      "label": "T'rah Notary Public Exam quiz (score 90, ×5)"
     },
     {
       "type": "quiz",
-      "label": "T'rah Notary Public Exam quiz (score 90, ×5)"
+      "label": "Farm RPG History quiz (score 80, ×5)"
     },
     {
       "type": "cards",
@@ -610,6 +602,10 @@
     }
   ],
   "Bacon": [
+    {
+      "type": "shop",
+      "label": "Flea Market: 5 gold"
+    },
     {
       "type": "npc",
       "label": "Vincent friendship Lv 20 (×10)"
@@ -742,7 +738,7 @@
     },
     {
       "type": "quest",
-      "label": "Quest reward: 1,000,000 Farmers VIII (×200)"
+      "label": "Quest reward: The Leaf and Ladle VII (×25)"
     }
   ],
   "Blitzen": [
@@ -764,11 +760,11 @@
   "Blue Catfish": [
     {
       "type": "npc",
-      "label": "Charles Horsington III friendship Lv 20 (×10)"
+      "label": "Thomas friendship Lv 10 (×5)"
     },
     {
       "type": "npc",
-      "label": "Thomas friendship Lv 10 (×5)"
+      "label": "Charles Horsington III friendship Lv 20 (×10)"
     },
     {
       "type": "password",
@@ -880,14 +876,6 @@
   "Bomb": [
     {
       "type": "npc",
-      "label": "Cid friendship Lv 50 (×10)"
-    },
-    {
-      "type": "npc",
-      "label": "Cid friendship Lv 10 (×5)"
-    },
-    {
-      "type": "npc",
       "label": "Cid friendship Lv 20 (×5)"
     },
     {
@@ -897,6 +885,14 @@
     {
       "type": "npc",
       "label": "Cid friendship Lv 40 (×5)"
+    },
+    {
+      "type": "npc",
+      "label": "Cid friendship Lv 50 (×10)"
+    },
+    {
+      "type": "npc",
+      "label": "Cid friendship Lv 10 (×5)"
     },
     {
       "type": "temple",
@@ -1018,11 +1014,11 @@
     },
     {
       "type": "npc",
-      "label": "Gary Bearson V friendship Lv 10 (×5)"
+      "label": "Lorn friendship Lv 60 (×1)"
     },
     {
       "type": "npc",
-      "label": "Lorn friendship Lv 60 (×1)"
+      "label": "Gary Bearson V friendship Lv 10 (×5)"
     },
     {
       "type": "quest",
@@ -1044,11 +1040,11 @@
     },
     {
       "type": "npc",
-      "label": "Charles Horsington III friendship Lv 30 (×10)"
+      "label": "frank friendship Lv 10 (×5)"
     },
     {
       "type": "npc",
-      "label": "frank friendship Lv 10 (×5)"
+      "label": "Charles Horsington III friendship Lv 30 (×10)"
     },
     {
       "type": "wishing-well",
@@ -1126,7 +1122,7 @@
     },
     {
       "type": "quest",
-      "label": "Quest reward: 1,000,000 Farmers VIII (×1)"
+      "label": "Quest reward: Crates Unlocked for Buddy's Enrichment V (×1)"
     }
   ],
   "Buddystone": [
@@ -1150,11 +1146,11 @@
   "Butter": [
     {
       "type": "npc",
-      "label": "Lorn friendship Lv 40 (×10)"
+      "label": "Mariya friendship Lv 50 (×100)"
     },
     {
       "type": "npc",
-      "label": "Mariya friendship Lv 50 (×100)"
+      "label": "Lorn friendship Lv 40 (×10)"
     },
     {
       "type": "skill",
@@ -1172,11 +1168,11 @@
     },
     {
       "type": "npc",
-      "label": "frank friendship Lv 10 (×5)"
+      "label": "Baba Gec friendship Lv 20 (×20)"
     },
     {
       "type": "npc",
-      "label": "Baba Gec friendship Lv 20 (×20)"
+      "label": "frank friendship Lv 10 (×5)"
     },
     {
       "type": "npc",
@@ -1247,6 +1243,10 @@
     {
       "type": "password",
       "label": "Password \"rosalie has george\" (×5)"
+    },
+    {
+      "type": "quest",
+      "label": "Quest reward: A Lot Of Trees III (×10)"
     }
   ],
   "Candy Corn": [
@@ -1586,11 +1586,11 @@
     },
     {
       "type": "npc",
-      "label": "Gary Bearson V friendship Lv 20 (×5)"
+      "label": "Thomas friendship Lv 40 (×1)"
     },
     {
       "type": "npc",
-      "label": "Thomas friendship Lv 40 (×1)"
+      "label": "Gary Bearson V friendship Lv 20 (×5)"
     },
     {
       "type": "quest",
@@ -1631,10 +1631,6 @@
     {
       "type": "quest",
       "label": "Quest reward: There’s A Way V (×10)"
-    },
-    {
-      "type": "quest",
-      "label": "Quest reward: Fishing For Thanks (×10)"
     },
     {
       "type": "quest",
@@ -1846,6 +1842,10 @@
   "Christmas Card": [
     {
       "type": "quest",
+      "label": "Quest reward: A Little Cheer III (×5)"
+    },
+    {
+      "type": "quest",
       "label": "Quest reward: Paws To Write A Letter II (×3)"
     }
   ],
@@ -1857,6 +1857,18 @@
     {
       "type": "password",
       "label": "Password \"frank got charles horsington iii\" (×1)"
+    },
+    {
+      "type": "quest",
+      "label": "Quest reward: A Lot Of Trees XII (×5)"
+    },
+    {
+      "type": "quest",
+      "label": "Quest reward: Do You Want to Build A Snowman? I (×5)"
+    },
+    {
+      "type": "quest",
+      "label": "Quest reward: Do You Want to Build A Snowman? II (×10)"
     }
   ],
   "Christmas Tree": [
@@ -1870,15 +1882,15 @@
     },
     {
       "type": "password",
+      "label": "Password \"olaf\" (×1)"
+    },
+    {
+      "type": "password",
       "label": "Password \"anna\" (×1)"
     },
     {
       "type": "password",
       "label": "Password \"elsa\" (×1)"
-    },
-    {
-      "type": "password",
-      "label": "Password \"olaf\" (×1)"
     }
   ],
   "Chum": [
@@ -2057,28 +2069,16 @@
     {
       "type": "password",
       "label": "Password \"gobble gobble\" (×1)"
-    },
-    {
-      "type": "quest",
-      "label": "Quest reward: Remember To Be Thankful II (×2)"
-    },
-    {
-      "type": "quest",
-      "label": "Quest reward: Thankful For Fish (×10)"
-    },
-    {
-      "type": "quest",
-      "label": "Quest reward: Naturally Thankful (×100)"
     }
   ],
   "Cooking Pot": [
     {
       "type": "npc",
-      "label": "Mariya friendship Lv 20 (×25)"
+      "label": "Rosalie friendship Lv 10 (×10)"
     },
     {
       "type": "npc",
-      "label": "Rosalie friendship Lv 10 (×10)"
+      "label": "Mariya friendship Lv 20 (×25)"
     },
     {
       "type": "skill",
@@ -2126,11 +2126,11 @@
     },
     {
       "type": "password",
-      "label": "Password \"up\" (×1)"
+      "label": "Password \"you\" (×1)"
     },
     {
       "type": "password",
-      "label": "Password \"you\" (×1)"
+      "label": "Password \"up\" (×1)"
     },
     {
       "type": "password",
@@ -2150,11 +2150,11 @@
     },
     {
       "type": "quest",
-      "label": "Quest reward: Thankful For Fish (×50)"
+      "label": "Quest reward: Spirit of the Cards IV (×500)"
     },
     {
       "type": "quest",
-      "label": "Quest reward: Spirit of the Cards IV (×500)"
+      "label": "Quest reward: A Lot Of Trees XIV (×100)"
     },
     {
       "type": "quest",
@@ -2214,11 +2214,11 @@
     },
     {
       "type": "quest",
-      "label": "Quest reward: Remember To Be Thankful III (×100)"
+      "label": "Quest reward: Gossip Gelding IV (×100)"
     },
     {
       "type": "quest",
-      "label": "Quest reward: Gossip Gelding IV (×100)"
+      "label": "Quest reward: You Must Build A Stealth Boat III (×5000)"
     }
   ],
   "Crab": [
@@ -2548,11 +2548,11 @@
     },
     {
       "type": "password",
-      "label": "Password \"chicken\" (×3)"
+      "label": "Password \"eieio\" (×3)"
     },
     {
       "type": "password",
-      "label": "Password \"eieio\" (×3)"
+      "label": "Password \"chicken\" (×3)"
     },
     {
       "type": "quest",
@@ -2584,11 +2584,11 @@
   "Emberstone": [
     {
       "type": "npc",
-      "label": "Geist friendship Lv 20 (×50)"
+      "label": "Beatrix friendship Lv 10 (×25)"
     },
     {
       "type": "npc",
-      "label": "Beatrix friendship Lv 10 (×25)"
+      "label": "Geist friendship Lv 20 (×50)"
     },
     {
       "type": "wishing-well",
@@ -2669,28 +2669,16 @@
     {
       "type": "password",
       "label": "Password \"makehimcoal\" (×25)"
-    },
-    {
-      "type": "quest",
-      "label": "Quest reward: 1,000,000 Farmers VIII (×200)"
-    },
-    {
-      "type": "quest",
-      "label": "Quest reward: 1,000,000 Farmers IV (×100)"
-    },
-    {
-      "type": "quest",
-      "label": "Quest reward: 1,000,000 Farmers VII (×175)"
     }
   ],
   "Explosive": [
     {
       "type": "npc",
-      "label": "Ric Ryph friendship Lv 10 (×15)"
+      "label": "Beatrix friendship Lv 40 (×50)"
     },
     {
       "type": "npc",
-      "label": "Beatrix friendship Lv 40 (×50)"
+      "label": "Ric Ryph friendship Lv 10 (×15)"
     },
     {
       "type": "password",
@@ -2885,6 +2873,10 @@
   ],
   "Fire Ant": [
     {
+      "type": "shop",
+      "label": "Flea Market: 1 gold"
+    },
+    {
       "type": "wishing-well",
       "label": "Wishing Well: throw Caterpillar (25%)"
     },
@@ -2926,11 +2918,11 @@
   "Fish Bones": [
     {
       "type": "npc",
-      "label": "Geist friendship Lv 10 (×10)"
+      "label": "Thomas friendship Lv 40 (×250)"
     },
     {
       "type": "npc",
-      "label": "Thomas friendship Lv 40 (×250)"
+      "label": "Geist friendship Lv 10 (×10)"
     },
     {
       "type": "password",
@@ -3004,7 +2996,7 @@
     },
     {
       "type": "quest",
-      "label": "Quest reward: Find A Way VIII (×50)"
+      "label": "Quest reward: Shoveling Snow I - K (×20)"
     }
   ],
   "Flamejack": [
@@ -3036,11 +3028,11 @@
   "Flour": [
     {
       "type": "npc",
-      "label": "Lorn friendship Lv 60 (×50)"
+      "label": "Mariya friendship Lv 30 (×100)"
     },
     {
       "type": "npc",
-      "label": "Mariya friendship Lv 30 (×100)"
+      "label": "Lorn friendship Lv 60 (×50)"
     }
   ],
   "Fluorifish": [
@@ -3074,6 +3066,10 @@
     }
   ],
   "Frog": [
+    {
+      "type": "shop",
+      "label": "Flea Market: 10 gold"
+    },
     {
       "type": "npc",
       "label": "Vincent friendship Lv 20 (×10)"
@@ -3168,6 +3164,10 @@
   "Garnet": [
     {
       "type": "quest",
+      "label": "Quest reward: Blizzard Warning IV - H (×10)"
+    },
+    {
+      "type": "quest",
       "label": "Quest reward: Mane Hospital III (×350)"
     }
   ],
@@ -3190,21 +3190,25 @@
     },
     {
       "type": "password",
-      "label": "Password \"double double\" (×5)"
+      "label": "Password \"rem\" (×5)"
     },
     {
       "type": "password",
-      "label": "Password \"rem\" (×5)"
+      "label": "Password \"double double\" (×5)"
     }
   ],
   "Giant Centipede": [
     {
-      "type": "wishing-well",
-      "label": "Wishing Well: throw Fire Ant (25%)"
+      "type": "shop",
+      "label": "Flea Market: 3 gold"
     },
     {
       "type": "wishing-well",
       "label": "Wishing Well: throw Ancient Coin (8.3%)"
+    },
+    {
+      "type": "wishing-well",
+      "label": "Wishing Well: throw Fire Ant (25%)"
     },
     {
       "type": "wishing-well",
@@ -3229,13 +3233,21 @@
     {
       "type": "password",
       "label": "Password \"borgen dislikes ric ryph\" (×1)"
+    },
+    {
+      "type": "quest",
+      "label": "Quest reward: A Lot Of Trees V (×4)"
+    },
+    {
+      "type": "quest",
+      "label": "Quest reward: A Lot Of Trees IX (×5)"
+    },
+    {
+      "type": "quest",
+      "label": "Quest reward: A Lot Of Trees VI (×5)"
     }
   ],
   "Glacierstone": [
-    {
-      "type": "shop",
-      "label": "Flea Market: 75 gold"
-    },
     {
       "type": "quest",
       "label": "Quest reward: Breaking The Ice VI (×5)"
@@ -3312,10 +3324,6 @@
     }
   ],
   "Gold Boot": [
-    {
-      "type": "shop",
-      "label": "Flea Market: 50 gold"
-    },
     {
       "type": "temple",
       "label": "Temple: offer 1,000 Pair of Boots (×1)"
@@ -3489,10 +3497,6 @@
   ],
   "Gold Feather": [
     {
-      "type": "shop",
-      "label": "Flea Market: 25 gold"
-    },
-    {
       "type": "npc",
       "label": "Lorn friendship Lv 30 (×25)"
     },
@@ -3568,11 +3572,11 @@
   "Gold Flier": [
     {
       "type": "npc",
-      "label": "Borgen friendship Lv 10 (×5)"
+      "label": "Captain Thomas friendship Lv 40 (×5)"
     },
     {
       "type": "npc",
-      "label": "Captain Thomas friendship Lv 40 (×5)"
+      "label": "Borgen friendship Lv 10 (×5)"
     },
     {
       "type": "wishing-well",
@@ -3664,15 +3668,15 @@
     },
     {
       "type": "quest",
+      "label": "Quest reward: A Lot Of Trees XIII (×3)"
+    },
+    {
+      "type": "quest",
       "label": "Quest reward: Consequences and Defenses XVIII (×10)"
     },
     {
       "type": "quest",
-      "label": "Quest reward: Thankfully In Love (×60)"
-    },
-    {
-      "type": "quest",
-      "label": "Quest reward: Defenses and Consequences XIV (×1)"
+      "label": "Quest reward: Shoveling Snow I - C (×2)"
     }
   ],
   "Gold Peas": [
@@ -3749,10 +3753,6 @@
   ],
   "Gold Sea Crest": [
     {
-      "type": "shop",
-      "label": "Flea Market: 15 gold"
-    },
-    {
       "type": "npc",
       "label": "Borgen friendship Lv 40 (×5)"
     },
@@ -3768,11 +3768,11 @@
   "Gold Trout": [
     {
       "type": "npc",
-      "label": "Gary Bearson V friendship Lv 40 (×10)"
+      "label": "Captain Thomas friendship Lv 10 (×3)"
     },
     {
       "type": "npc",
-      "label": "Captain Thomas friendship Lv 10 (×3)"
+      "label": "Gary Bearson V friendship Lv 40 (×10)"
     },
     {
       "type": "wishing-well",
@@ -3834,11 +3834,11 @@
     },
     {
       "type": "wishing-well",
-      "label": "Wishing Well: throw Gold Trout (33.3%)"
+      "label": "Wishing Well: throw Goldjack (33.3%)"
     },
     {
       "type": "wishing-well",
-      "label": "Wishing Well: throw Goldjack (33.3%)"
+      "label": "Wishing Well: throw Gold Trout (33.3%)"
     },
     {
       "type": "temple",
@@ -3892,11 +3892,11 @@
   "Gouda": [
     {
       "type": "npc",
-      "label": "Vincent friendship Lv 30 (×5)"
+      "label": "Jill friendship Lv 20 (×5)"
     },
     {
       "type": "npc",
-      "label": "Jill friendship Lv 20 (×5)"
+      "label": "Vincent friendship Lv 30 (×5)"
     },
     {
       "type": "wishing-well",
@@ -3929,12 +3929,16 @@
   ],
   "Grab Bag 07": [
     {
-      "type": "npc",
-      "label": "Vincent friendship Lv 40 (×5)"
+      "type": "shop",
+      "label": "Flea Market: 7 gold"
     },
     {
       "type": "npc",
       "label": "frank friendship Lv 30 (×10)"
+    },
+    {
+      "type": "npc",
+      "label": "Vincent friendship Lv 40 (×5)"
     },
     {
       "type": "npc",
@@ -4008,7 +4012,7 @@
     },
     {
       "type": "quest",
-      "label": "Quest reward: Strange Companions XXXII (×50)"
+      "label": "Quest reward: A Lot Of Trees XIV (×10)"
     }
   ],
   "Grapes": [
@@ -4043,10 +4047,6 @@
     {
       "type": "quest",
       "label": "Quest reward: Fishing Tournament IV (×100)"
-    },
-    {
-      "type": "quest",
-      "label": "Quest reward: Thankfully In Love (×200)"
     },
     {
       "type": "quest",
@@ -4284,7 +4284,7 @@
     },
     {
       "type": "quest",
-      "label": "Quest reward: The Great Hunt IV (×1)"
+      "label": "Quest reward: Corn of Interest Part 19 (×1)"
     }
   ],
   "Heart Container": [
@@ -4408,11 +4408,11 @@
     },
     {
       "type": "npc",
-      "label": "Gary Bearson V friendship Lv 30 (×10)"
+      "label": "Ric Ryph friendship Lv 20 (×10)"
     },
     {
       "type": "npc",
-      "label": "Ric Ryph friendship Lv 20 (×10)"
+      "label": "Gary Bearson V friendship Lv 30 (×10)"
     },
     {
       "type": "wishing-well",
@@ -4456,7 +4456,7 @@
     },
     {
       "type": "quest",
-      "label": "Quest reward: Strange Companions XXVI (×500)"
+      "label": "Quest reward: Blizzard Warning IV - C (×5)"
     }
   ],
   "Honeycomb": [
@@ -4757,10 +4757,6 @@
     {
       "type": "quest",
       "label": "Quest reward: Far Away XXIV (×1)"
-    },
-    {
-      "type": "quest",
-      "label": "Quest reward: Remember To Be Thankful IV (×1)"
     }
   ],
   "Large Chest 01": [
@@ -4816,11 +4812,11 @@
     },
     {
       "type": "npc",
-      "label": "Buddy friendship Lv 30 (×5)"
+      "label": "Goostav friendship Lv 30 (×250)"
     },
     {
       "type": "npc",
-      "label": "Goostav friendship Lv 30 (×250)"
+      "label": "Buddy friendship Lv 30 (×5)"
     },
     {
       "type": "npc",
@@ -4872,11 +4868,11 @@
     },
     {
       "type": "quiz",
-      "label": "Farm RPG History quiz (score 100, ×15)"
+      "label": "T'rah Notary Public Exam quiz (score 80, ×5)"
     },
     {
       "type": "quiz",
-      "label": "T'rah Notary Public Exam quiz (score 80, ×5)"
+      "label": "Farm RPG History quiz (score 100, ×15)"
     },
     {
       "type": "cards",
@@ -4994,11 +4990,11 @@
     },
     {
       "type": "quest",
-      "label": "Quest reward: A Way Forward X (×180)"
+      "label": "Quest reward: Shoveling Snow I - E (×60)"
     },
     {
       "type": "quest",
-      "label": "Quest reward: Pirate's Cove V (×30)"
+      "label": "Quest reward: A Way Forward X (×180)"
     }
   ],
   "Lemon Cream Pie": [
@@ -5122,15 +5118,15 @@
     },
     {
       "type": "quest",
-      "label": "Quest reward: Explosively Thankful (×25)"
+      "label": "Quest reward: A Lot Of Trees XVI (×25)"
+    },
+    {
+      "type": "quest",
+      "label": "Quest reward: Shoveling Snow I - K (×20)"
     },
     {
       "type": "quest",
       "label": "Quest reward: Pirate's Cove IV (×20)"
-    },
-    {
-      "type": "quest",
-      "label": "Quest reward: Intruders Beware IV (×100)"
     }
   ],
   "Library Card": [
@@ -5268,11 +5264,11 @@
     },
     {
       "type": "wishing-well",
-      "label": "Wishing Well: throw Gold Leaf (33.3%)"
+      "label": "Wishing Well: throw Runestone 05 (25%)"
     },
     {
       "type": "wishing-well",
-      "label": "Wishing Well: throw Runestone 05 (25%)"
+      "label": "Wishing Well: throw Gold Leaf (33.3%)"
     },
     {
       "type": "password",
@@ -5332,7 +5328,7 @@
     },
     {
       "type": "quest",
-      "label": "Quest reward: Remember To Be Thankful II (×2)"
+      "label": "Quest reward: Shoveling Snow V - B (×10)"
     }
   ],
   "Magnifying Glass": [
@@ -5412,15 +5408,15 @@
   "Medium Chest 02": [
     {
       "type": "quest",
+      "label": "Quest reward: A Lot Of Trees VIII (×2)"
+    },
+    {
+      "type": "quest",
       "label": "Quest reward: Consequences and Defenses IX (×2)"
     },
     {
       "type": "quest",
       "label": "Quest reward: A Way Forward VIII (×2)"
-    },
-    {
-      "type": "quest",
-      "label": "Quest reward: Parts Unknown XVIII (×1)"
     }
   ],
   "Mermaid's Necklace": [
@@ -5441,6 +5437,10 @@
   ],
   "MIAB": [
     {
+      "type": "shop",
+      "label": "Flea Market: 3 gold"
+    },
+    {
       "type": "wishing-well",
       "label": "Wishing Well: throw 4-leaf Clover (33.3%)"
     },
@@ -5460,11 +5460,11 @@
     },
     {
       "type": "password",
-      "label": "Password \"words or phrases\" (×3)"
+      "label": "Password \"cow\" (×3)"
     },
     {
       "type": "password",
-      "label": "Password \"cow\" (×3)"
+      "label": "Password \"words or phrases\" (×3)"
     },
     {
       "type": "quest",
@@ -5517,6 +5517,14 @@
     {
       "type": "password",
       "label": "Password \"geist has vincent\" (×1)"
+    },
+    {
+      "type": "quest",
+      "label": "Quest reward: A Lot Of Trees XI (×10)"
+    },
+    {
+      "type": "quest",
+      "label": "Quest reward: Do You Want to Build A Snowman? IV (×1)"
     }
   ],
   "Monster Skull": [
@@ -5526,10 +5534,6 @@
     }
   ],
   "Moonstone": [
-    {
-      "type": "shop",
-      "label": "Flea Market: 10 gold"
-    },
     {
       "type": "npc",
       "label": "Beatrix friendship Lv 10 (×5)"
@@ -5595,10 +5599,6 @@
   ],
   "Mug of Beer": [
     {
-      "type": "shop",
-      "label": "Flea Market: 10 gold"
-    },
-    {
       "type": "npc",
       "label": "George friendship Lv 20 (×1)"
     },
@@ -5634,15 +5634,15 @@
     },
     {
       "type": "npc",
-      "label": "Buddy friendship Lv 20 (×100)"
-    },
-    {
-      "type": "npc",
       "label": "Holger friendship Lv 10 (×100)"
     },
     {
       "type": "npc",
       "label": "Holger friendship Lv 40 (×500)"
+    },
+    {
+      "type": "npc",
+      "label": "Buddy friendship Lv 20 (×100)"
     },
     {
       "type": "skill",
@@ -5654,15 +5654,15 @@
     },
     {
       "type": "quest",
+      "label": "Quest reward: Shoveling Snow I - D (×200)"
+    },
+    {
+      "type": "quest",
+      "label": "Quest reward: Shoveling Snow V - A (×100)"
+    },
+    {
+      "type": "quest",
       "label": "Quest reward: Hare Handler VI (×150)"
-    },
-    {
-      "type": "quest",
-      "label": "Quest reward: Sprung Forth I (×100)"
-    },
-    {
-      "type": "quest",
-      "label": "Quest reward: Sprung Forth III (×100)"
     }
   ],
   "Mushroom Paste": [
@@ -5819,6 +5819,10 @@
   ],
   "Octopus": [
     {
+      "type": "shop",
+      "label": "Flea Market: 1 gold"
+    },
+    {
       "type": "wishing-well",
       "label": "Wishing Well: throw Herbs (16.7%)"
     },
@@ -5918,14 +5922,10 @@
     },
     {
       "type": "quest",
-      "label": "Quest reward: 1,000,000 Farmers III (×2)"
+      "label": "Quest reward: Strange Companions XVII (×5)"
     }
   ],
   "Onyx Scorpion": [
-    {
-      "type": "shop",
-      "label": "Flea Market: 10 gold"
-    },
     {
       "type": "wishing-well",
       "label": "Wishing Well: throw Spoon (33.3%)"
@@ -5960,11 +5960,11 @@
     },
     {
       "type": "quest",
-      "label": "Quest reward: Naturally Thankful (×100)"
+      "label": "Quest reward: A Way Forward X (×180)"
     },
     {
       "type": "quest",
-      "label": "Quest reward: Thankfully In Love (×200)"
+      "label": "Quest reward: Shoveling Snow I - B (×36)"
     }
   ],
   "Orange Flowers": [
@@ -5980,15 +5980,15 @@
     },
     {
       "type": "wishing-well",
+      "label": "Wishing Well: throw Ancient Coin (8.3%)"
+    },
+    {
+      "type": "wishing-well",
       "label": "Wishing Well: throw Crab Claw (33.3%)"
     },
     {
       "type": "wishing-well",
       "label": "Wishing Well: throw Frog (33.3%)"
-    },
-    {
-      "type": "wishing-well",
-      "label": "Wishing Well: throw Ancient Coin (8.3%)"
     },
     {
       "type": "wishing-well",
@@ -6018,11 +6018,11 @@
     },
     {
       "type": "npc",
-      "label": "Buddy friendship Lv 40 (×50)"
+      "label": "Rosalie friendship Lv 30 (×50)"
     },
     {
       "type": "npc",
-      "label": "Rosalie friendship Lv 30 (×50)"
+      "label": "Buddy friendship Lv 40 (×50)"
     },
     {
       "type": "npc",
@@ -6102,7 +6102,7 @@
     },
     {
       "type": "quiz",
-      "label": "April Fools' Day quiz (score 100, ×100)"
+      "label": "Halloween for everyone quiz (score 90, ×100)"
     },
     {
       "type": "quiz",
@@ -6110,11 +6110,11 @@
     },
     {
       "type": "quiz",
-      "label": "Halloween for everyone quiz (score 90, ×100)"
+      "label": "Townsfolk 101 quiz (score 90, ×2)"
     },
     {
       "type": "quiz",
-      "label": "Townsfolk 101 quiz (score 90, ×2)"
+      "label": "April Fools' Day quiz (score 100, ×100)"
     },
     {
       "type": "quiz",
@@ -6146,7 +6146,7 @@
     },
     {
       "type": "password",
-      "label": "Password \"welcome to the library\" (×25)"
+      "label": "Password \"lagoon\" (×5)"
     },
     {
       "type": "password",
@@ -6154,7 +6154,7 @@
     },
     {
       "type": "password",
-      "label": "Password \"lagoon\" (×5)"
+      "label": "Password \"welcome to the library\" (×25)"
     },
     {
       "type": "quest",
@@ -6162,11 +6162,11 @@
     },
     {
       "type": "quest",
-      "label": "Quest reward: Parts Unknown XIV (×25)"
+      "label": "Quest reward: Shoveling Snow VII (×50)"
     },
     {
       "type": "quest",
-      "label": "Quest reward: Power Play II (×25)"
+      "label": "Quest reward: Do You Want to Build A Snowman? I (×100)"
     }
   ],
   "Over The Moon": [
@@ -6396,10 +6396,6 @@
     }
   ],
   "Pirate Bandana": [
-    {
-      "type": "shop",
-      "label": "Flea Market: 5 gold"
-    },
     {
       "type": "npc",
       "label": "Buddy friendship Lv 10 (×1)"
@@ -6726,15 +6722,7 @@
     },
     {
       "type": "quest",
-      "label": "Quest reward: Naturally Thankful (×10)"
-    },
-    {
-      "type": "quest",
-      "label": "Quest reward: Thankfully Treacherous (×1)"
-    },
-    {
-      "type": "quest",
-      "label": "Quest reward: Gourd Intentions I (×400)"
+      "label": "Quest reward: Secrets With Lorn I (×1)"
     }
   ],
   "Pumpkin Spiced Milk": [
@@ -6995,6 +6983,10 @@
   ],
   "Rubber Duckie": [
     {
+      "type": "shop",
+      "label": "Flea Market: 50 gold"
+    },
+    {
       "type": "wishing-well",
       "label": "Wishing Well: throw Cutlass (33.3%)"
     },
@@ -7162,11 +7154,11 @@
     },
     {
       "type": "wishing-well",
-      "label": "Wishing Well: throw Gold Leaf (33.3%)"
+      "label": "Wishing Well: throw Moonstone (25%)"
     },
     {
       "type": "wishing-well",
-      "label": "Wishing Well: throw Moonstone (25%)"
+      "label": "Wishing Well: throw Gold Leaf (33.3%)"
     },
     {
       "type": "wishing-well",
@@ -7393,6 +7385,10 @@
   ],
   "Sea Dragon": [
     {
+      "type": "shop",
+      "label": "Flea Market: 15 gold"
+    },
+    {
       "type": "npc",
       "label": "Lorn friendship Lv 30 (×10)"
     },
@@ -7415,10 +7411,6 @@
     {
       "type": "quest",
       "label": "Quest reward: A Way Back XIII (×25)"
-    },
-    {
-      "type": "quest",
-      "label": "Quest reward: Rapturous Thanksgiving I (×5)"
     }
   ],
   "Sea Pincher Special": [
@@ -7501,6 +7493,10 @@
   ],
   "Shark Tooth": [
     {
+      "type": "shop",
+      "label": "Flea Market: 25 gold"
+    },
+    {
       "type": "wishing-well",
       "label": "Wishing Well: throw Cutlass (33.3%)"
     },
@@ -7529,10 +7525,6 @@
     {
       "type": "quest",
       "label": "Quest reward: Strange Stones III (×20)"
-    },
-    {
-      "type": "quest",
-      "label": "Quest reward: Thankful and Hungry (×10)"
     }
   ],
   "Shimmer Stone": [
@@ -7680,22 +7672,18 @@
   "Small Chest 01": [
     {
       "type": "quest",
+      "label": "Quest reward: Blizzard Warning IV - B (×1)"
+    },
+    {
+      "type": "quest",
       "label": "Quest reward: Parts Unknown VIII (×1)"
     },
     {
       "type": "quest",
       "label": "Quest reward: A Way Forward VII (×1)"
-    },
-    {
-      "type": "quest",
-      "label": "Quest reward: Schoolhouse Rocks III (×2)"
     }
   ],
   "Small Flute": [
-    {
-      "type": "shop",
-      "label": "Flea Market: 5 gold"
-    },
     {
       "type": "wishing-well",
       "label": "Wishing Well: throw 4-leaf Clover (33.3%)"
@@ -7762,15 +7750,15 @@
     },
     {
       "type": "quest",
+      "label": "Quest reward: Blizzard Warning IV - B (×2)"
+    },
+    {
+      "type": "quest",
       "label": "Quest reward: A Way Forward VII (×2)"
     },
     {
       "type": "quest",
       "label": "Quest reward: There’s A Way II (×2)"
-    },
-    {
-      "type": "quest",
-      "label": "Quest reward: Parts Unknown XIX (×2)"
     }
   ],
   "Small Prawn": [
@@ -7835,10 +7823,6 @@
   ],
   "Small Spring": [
     {
-      "type": "shop",
-      "label": "Flea Market: 3 gold"
-    },
-    {
       "type": "production",
       "label": "Ironworks (rarely)"
     },
@@ -7893,6 +7877,12 @@
       "label": "Quest reward: When You Wish Upon A Well (×1)"
     }
   ],
+  "Snow Globe": [
+    {
+      "type": "quest",
+      "label": "Quest reward: Shoveling Snow IX (×1)"
+    }
+  ],
   "Snowball": [
     {
       "type": "exchange",
@@ -7905,6 +7895,18 @@
     {
       "type": "password",
       "label": "Password \"hoth\" (×3)"
+    },
+    {
+      "type": "quest",
+      "label": "Quest reward: Shoveling Snow I - G (×10)"
+    },
+    {
+      "type": "quest",
+      "label": "Quest reward: Shoveling Snow I - H (×10)"
+    },
+    {
+      "type": "quest",
+      "label": "Quest reward: Shoveling Snow II - A (×2)"
     }
   ],
   "Snowman": [
@@ -8002,11 +8004,11 @@
     },
     {
       "type": "password",
-      "label": "Password \"miles\" (×1)"
+      "label": "Password \"spider-punk\" (×1)"
     },
     {
       "type": "password",
-      "label": "Password \"spider-punk\" (×1)"
+      "label": "Password \"miles\" (×1)"
     },
     {
       "type": "quest",
@@ -8018,6 +8020,10 @@
     }
   ],
   "Spiked Shell": [
+    {
+      "type": "shop",
+      "label": "Flea Market: 10 gold"
+    },
     {
       "type": "npc",
       "label": "Holger friendship Lv 50 (×10)"
@@ -8132,10 +8138,6 @@
     },
     {
       "type": "wishing-well",
-      "label": "Wishing Well: throw Large Chest 01 (33.3%)"
-    },
-    {
-      "type": "wishing-well",
       "label": "Wishing Well: throw Large Chest 02 (33.3%)"
     },
     {
@@ -8144,7 +8146,15 @@
     },
     {
       "type": "wishing-well",
+      "label": "Wishing Well: throw Large Chest 01 (33.3%)"
+    },
+    {
+      "type": "wishing-well",
       "label": "Wishing Well: throw Treat Bag 02 (33.3%)"
+    },
+    {
+      "type": "quest",
+      "label": "Quest reward: Shoveling Snow I - B (×1)"
     },
     {
       "type": "quest",
@@ -8153,10 +8163,6 @@
     {
       "type": "quest",
       "label": "Quest reward: Defenses and Consequences X (×5)"
-    },
-    {
-      "type": "quest",
-      "label": "Quest reward: Hoptimistic VI (×7)"
     }
   ],
   "Starfish": [
@@ -8246,15 +8252,15 @@
     },
     {
       "type": "quest",
+      "label": "Quest reward: Shoveling Snow V - B (×8)"
+    },
+    {
+      "type": "quest",
       "label": "Quest reward: Daily Dairy I (×5000)"
     },
     {
       "type": "quest",
       "label": "Quest reward: Pie Inversion Experimentation II (×1000)"
-    },
-    {
-      "type": "quest",
-      "label": "Quest reward: Pie Inversion Experimentation III (×1000)"
     }
   ],
   "Stone": [
@@ -8431,18 +8437,6 @@
     {
       "type": "skill",
       "label": "Farming Lv 80 reward (×36)"
-    },
-    {
-      "type": "quest",
-      "label": "Quest reward: Fishing For Thanks (×2)"
-    },
-    {
-      "type": "quest",
-      "label": "Quest reward: Naturally Thankful (×10)"
-    },
-    {
-      "type": "quest",
-      "label": "Quest reward: Thankfully Treacherous (×1)"
     }
   ],
   "Sunflower Oil": [
@@ -8652,7 +8646,7 @@
     },
     {
       "type": "quest",
-      "label": "Quest reward: Breaking The Ice III (×12)"
+      "label": "Quest reward: Blizzard Warning IV - H (×2)"
     }
   ],
   "Tribal Staff": [
@@ -8715,6 +8709,10 @@
   ],
   "Unpolished Jade": [
     {
+      "type": "shop",
+      "label": "Flea Market: 1 gold"
+    },
+    {
       "type": "production",
       "label": "Quarry (rarely)"
     },
@@ -8767,6 +8765,10 @@
     {
       "type": "temple",
       "label": "Temple: offer 150 Rudolph (×50)"
+    },
+    {
+      "type": "quest",
+      "label": "Quest reward: A Lot Of Trees XIV (×1)"
     }
   ],
   "Wagon Wheel": [
@@ -8777,12 +8779,6 @@
     {
       "type": "quest",
       "label": "Quest reward: A Wall In The Way VI (×4)"
-    }
-  ],
-  "Water Lily": [
-    {
-      "type": "shop",
-      "label": "Flea Market: 8 gold"
     }
   ],
   "Watermelon": [
@@ -8802,15 +8798,15 @@
     },
     {
       "type": "wishing-well",
+      "label": "Wishing Well: throw Small Gear (33.3%)"
+    },
+    {
+      "type": "wishing-well",
       "label": "Wishing Well: throw Witch Hat (33.3%)"
     },
     {
       "type": "wishing-well",
       "label": "Wishing Well: throw Gouda (33.3%)"
-    },
-    {
-      "type": "wishing-well",
-      "label": "Wishing Well: throw Small Gear (33.3%)"
     },
     {
       "type": "temple",
@@ -8867,14 +8863,6 @@
     {
       "type": "quest",
       "label": "Quest reward: Spirit of the Cards IV (×500)"
-    },
-    {
-      "type": "quest",
-      "label": "Quest reward: Thankfully Friendly (×3)"
-    },
-    {
-      "type": "quest",
-      "label": "Quest reward: Monetarily Thankful (×3)"
     }
   ],
   "White Flowers": [
@@ -8992,11 +8980,11 @@
   "Wooden Barrel": [
     {
       "type": "npc",
-      "label": "Vincent friendship Lv 10 (×25)"
+      "label": "Beatrix friendship Lv 40 (×15)"
     },
     {
       "type": "npc",
-      "label": "Beatrix friendship Lv 40 (×15)"
+      "label": "Vincent friendship Lv 10 (×25)"
     }
   ],
   "Wooden Bow": [
@@ -9018,11 +9006,11 @@
   "Wooden Mask": [
     {
       "type": "wishing-well",
-      "label": "Wishing Well: throw Cogwheel (25%)"
+      "label": "Wishing Well: throw 4-leaf Clover (33.3%)"
     },
     {
       "type": "wishing-well",
-      "label": "Wishing Well: throw 4-leaf Clover (33.3%)"
+      "label": "Wishing Well: throw Cogwheel (25%)"
     },
     {
       "type": "wishing-well",
