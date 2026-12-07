@@ -19,8 +19,8 @@ Farm RPG.
 - On **Craftworks**, a slot whose Inventory line is red (the item is full)
   gets a suggestion for what to craft instead: something your active quests
   still need (directly or as a part of something they need), made in the
-  Workshop, that you have the ingredients to craft at least once and that
-  isn't already on the list. Each full slot gets a different item, furthest
+  Workshop, and not already on the list (even if you don't have the
+  ingredients yet, so you know what to farm for). Each full slot gets a different item, furthest
   from done first.
 - The **Mastery** page sends your mastery levels and progress counts, merged
   into what's saved the same way as the mastery bookmarklet (items not on the

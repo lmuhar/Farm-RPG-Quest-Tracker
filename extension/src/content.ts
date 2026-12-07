@@ -183,7 +183,7 @@ function suggestionLine(s: ReturnType<typeof craftworksSuggestions>[number]): HT
   const name = id ? el('a', '', s.item) : el('b', '', s.item);
   if (name instanceof HTMLAnchorElement) name.href = `item.php?id=${id}`;
   line.append(name, document.createTextNode(` (short ${fmt(s.short)}${s.forItems.length ? ` for ${s.forItems.slice(0, 2).join(', ')}` : ''})`));
-  line.title = 'Needed for your active quests and craftable now. Add it in the Workshop.';
+  line.title = 'Needed for your active quests. Add it in the Workshop.';
   line.addEventListener('click', (e) => e.stopPropagation());
   return line;
 }
