@@ -3,7 +3,8 @@
 // tracker. The Help Needed and Completed Requests pages update quest statuses.
 // It only reads the page; it never clicks anything or talks to Farm RPG.
 import { activeQuests, itemNeeds, type ItemNeed } from '../../src/itemNeeds';
-import { readQuestLinks, type QuestLink } from '../../src/gameQuests';
+import { questIdResolver, readQuestLinks, type QuestLink } from '../../src/gameQuests';
+import questsData from '../../src/data/quests.json';
 import { send, type InventorySource, type Status } from './messages';
 import { addMasteryCount } from '../../src/masteryParse';
 
@@ -282,15 +283,24 @@ const QUEST_PAGES: Record<string, 'Help Needed page' | 'Completed requests'> = {
   quests: 'Help Needed page',
   questscomp: 'Completed requests',
 };
+const resolveQuest = questIdResolver(questsData as { id: string; name: string }[]);
+// A link's title with its line breaks as spaces
+function questTitle(link: Element): string | undefined {
+  const strong = link.querySelector('strong');
+  if (!strong) return undefined;
+  const copy = strong.cloneNode(true) as Element;
+  copy.querySelectorAll('br').forEach((br) => br.replaceWith(' '));
+  return copy.textContent?.trim() || undefined;
+}
 async function syncQuests(page: Element, source: 'Help Needed page' | 'Completed requests', force: boolean) {
   if (!status?.signedIn || busy) return;
   const links: QuestLink[] = [];
   let heading = '';
   for (const node of page.querySelectorAll<HTMLElement>('.content-block-title, a[href*="quest.php?"]')) {
     if (node.classList.contains('content-block-title')) heading = node.textContent?.trim() ?? '';
-    else links.push({ href: node.getAttribute('href') ?? '', heading });
+    else links.push({ href: node.getAttribute('href') ?? '', heading, name: questTitle(node) });
   }
-  const read = readQuestLinks(links);
+  const read = readQuestLinks(links, resolveQuest);
   // Only Completed Requests counts completions; the Help Needed page only marks active
   const game = source === 'Completed requests' ? { completed: read.completed, active: [] } : { completed: [], active: read.active };
   if (!game.completed.length && !game.active.length) return;

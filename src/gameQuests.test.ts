@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { applyGameQuests, questIdFrom, readQuestLinks } from './gameQuests';
+import { applyGameQuests, questIdFrom, questIdResolver, readQuestLinks } from './gameQuests';
 
 const known = (id: string) => ['1', '2', '3', '4', '5', '635'].includes(id);
 
@@ -53,5 +53,31 @@ describe('applyGameQuests', () => {
     const r = applyGameQuests({ '5': 'active' }, { completed: ['999'], active: ['998'] }, known);
     expect(r.next).toEqual({ '5': 'active' });
     expect(r.completed).toEqual([]);
+  });
+});
+
+describe('questIdResolver', () => {
+  const resolve = questIdResolver([
+    { id: '7547089', name: 'Top Turkey' },
+    { id: '197', name: 'Make Life Take<br/>The Lemons Back!' },
+    { id: '300', name: 'Twin' },
+    { id: '301', name: 'twin' },
+  ]);
+  it('keeps ids the tracker knows', () => {
+    expect(resolve('197', 'Something else')).toBe('197');
+  });
+  it('matches an unknown id to the quest with the same name', () => {
+    expect(resolve('29162513', 'Top Turkey')).toBe('7547089');
+    expect(resolve('1', 'make life take  the lemons back!')).toBe('197');
+    expect(resolve('2', 'Make Life Take’s')).toBeNull();
+  });
+  it('skips unknown ids with no name, an unknown name or a shared name', () => {
+    expect(resolve('29162513')).toBeNull();
+    expect(resolve('9', 'Nope')).toBeNull();
+    expect(resolve('9', 'Twin')).toBeNull();
+  });
+  it('is used by readQuestLinks', () => {
+    const read = readQuestLinks([{ href: 'quest.php?id=29162513&from=qc', heading: 'Completed Requests (1)', name: 'Top Turkey' }], resolve);
+    expect(read.completed).toEqual(['7547089']);
   });
 });

@@ -6,11 +6,30 @@
 // - Help Needed (quests.php): links under "Active Requests" and "Special
 //   Requests" are quests you can turn in now.
 // Quest ids are the game's own `quest.php?id=` numbers, same as quests.json.
+// A quest the game lists under an id the tracker doesn't have (a re-release,
+// say) is matched to the tracker's quest of the same name instead.
 import type { QuestStatus } from './types';
 
 export interface QuestLink {
   href: string;     // the link's href
   heading: string;  // text of the section title above its list, e.g. "Active Requests (6)"
+  name?: string;    // the quest's title on the page
+}
+
+// Names compared without line breaks, case, extra spaces or curly apostrophes
+export const questNameKey = (name: string) =>
+  name.replace(/<br\s*\/?>/gi, ' ').replace(/[‘’]/g, "'").toLowerCase().split(/\s+/).filter(Boolean).join(' ');
+
+// Maps a game id (and title) to the tracker's quest id, or null when it has none.
+// A name shared by several tracker quests matches none of them.
+export function questIdResolver(quests: { id: string; name: string }[]): (id: string, name?: string) => string | null {
+  const ids = new Set(quests.map((q) => q.id));
+  const byName = new Map<string, string | null>();
+  for (const q of quests) {
+    const key = questNameKey(q.name);
+    byName.set(key, byName.has(key) ? null : q.id);
+  }
+  return (id, name) => (ids.has(id) ? id : name ? byName.get(questNameKey(name)) ?? null : null);
 }
 
 export interface GameQuests { completed: string[]; active: string[] }
@@ -22,11 +41,14 @@ export function questIdFrom(href: string): string | null {
   return m ? m[1] : null;
 }
 
-export function readQuestLinks(links: QuestLink[]): GameQuests {
+// `resolve` turns the game's id into the tracker's (see questIdResolver);
+// without it ids are kept as they are.
+export function readQuestLinks(links: QuestLink[], resolve?: (id: string, name?: string) => string | null): GameQuests {
   const completed = new Set<string>();
   const active = new Set<string>();
-  for (const { href, heading } of links) {
-    const id = questIdFrom(href);
+  for (const { href, heading, name } of links) {
+    const gameId = questIdFrom(href);
+    const id = gameId && (resolve ? resolve(gameId, name) : gameId);
     if (!id) continue;
     if (/[?&]from=qc(?:[&#]|$)/.test(href)) completed.add(id);
     else if (ACTIVE_SECTION.test(heading)) active.add(id);

@@ -23,8 +23,9 @@ Farm RPG.
   the tracker, and the **Completed Requests** page (Request Totals →
   Requests Completed) marks every quest it lists as completed. A quest the
   tracker already has as completed is never moved back to active, and quests
-  not on the page are left as they are. Quests the tracker doesn't know yet
-  (not synced from buddy.farm) are skipped.
+  not on the page are left as they are. A quest the game lists under an id
+  the tracker doesn't have (e.g. a re-release) counts as the tracker's quest
+  with the same name; one with no match is skipped.
 - The dot in the top-right corner opens a small panel: sync status, active
   quests, items still short, the last change sent, and **Sync now**.
 
