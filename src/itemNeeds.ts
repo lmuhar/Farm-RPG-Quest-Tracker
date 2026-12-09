@@ -1,5 +1,5 @@
-// How many of each item your active quests need, counted the same way as the
-// tracker's STARMAPS & PAMRATS page: quests that take their items add up,
+// How many of each item your active quests need, counted the same way
+// everywhere in the app: quests that take their items add up,
 // STARMAPS/PAMRATS only check you hold them (so the larger amount counts), and
 // crafting a held item from another held item comes on top.
 import questsData from './data/quests.json';
