@@ -60,6 +60,9 @@ export function useSync() {
   const localBaseRef = useRef<Json | null>(null);
   // The read under way, so overlapping loads (pullNow, tab switch, retry) share it.
   const loadingRef = useRef<{ userId: string; promise: Promise<void> } | null>(null);
+  // Bumped whenever the signed-in user changes or signs out, so a read that
+  // started before that can never be applied afterwards (even for the same user).
+  const genRef = useRef(0);
 
   const saveToCloud = useCallback(async (userId: string, state: AppState) => {
     setSyncStatus('syncing');
@@ -106,15 +109,15 @@ export function useSync() {
 
   const loadAndApply = useCallback((userId: string, migrateIfEmpty: boolean): Promise<void> => {
     if (loadingRef.current?.userId === userId) return loadingRef.current.promise;
-    let promise!: Promise<void>; // assigned below; the closure compares against it when it finishes
-    promise = (async () => {
+    const gen = genRef.current;
+    const promise: Promise<void> = (async () => {
       try {
         const { data, error } = await supabase
           .from('user_data')
           .select('state, updated_at')
           .eq('user_id', userId)
           .single();
-        if (userRef.current?.id !== userId) return; // signed out or switched user while reading
+        if (userRef.current?.id !== userId || genRef.current !== gen) return; // signed out or switched user while reading
 
         // Only PGRST116 means "no row". Any other error is a failed read, which
         // must not be mistaken for an empty account: write nothing, stay unloaded.
@@ -125,38 +128,43 @@ export function useSync() {
         }
 
         const wasLoaded = loadedRef.current;
-        loadedRef.current = true;
         if (!error && data?.state) {
           const remote = data.state as Json;
-          baseRef.current = { state: remote, updatedAt: data.updated_at as string };
           const local = snapshotState() as unknown as Json;
           const pre = localBaseRef.current;
           // Edits made before the first successful read go on top of the saved row
           const next = !wasLoaded && pre && !same(local, pre) ? mergeStates(pre, local, remote) : remote;
           useStore.getState().importState(next as unknown as AppState);
+          // Only now is this user's row known and applied, so saving may begin. If the
+          // merge or import above threw, saving stays off and the next read retries.
+          baseRef.current = { state: remote, updatedAt: data.updated_at as string };
+          loadedRef.current = true;
           setSyncStatus('synced');
           setLastSynced(new Date());
-        } else if (migrateIfEmpty || !wasLoaded) {
-          // First sign-in with no existing cloud row yet: seed it from whatever is
-          // currently in the in-memory store (this session only — never a browser
-          // storage read). Only runs when Supabase has nothing for this user, so
-          // it can't clobber real cloud data.
-          const local = snapshotState();
-          const hasData =
-            Object.keys(local.questStatuses).length > 0 ||
-            Object.keys(local.inventory).length > 0;
-          if (hasData) {
-            await saveToCloud(userId, local);
+        } else {
+          loadedRef.current = true;
+          if (migrateIfEmpty || !wasLoaded) {
+            // First sign-in with no existing cloud row yet: seed it from whatever is
+            // currently in the in-memory store (this session only — never a browser
+            // storage read). Only runs when Supabase has nothing for this user, so
+            // it can't clobber real cloud data.
+            const local = snapshotState();
+            const hasData =
+              Object.keys(local.questStatuses).length > 0 ||
+              Object.keys(local.inventory).length > 0;
+            if (hasData) {
+              await saveToCloud(userId, local);
+            }
           }
         }
       } catch (e) {
         console.error('[sync] load error:', (e as Error).message);
-        setSyncStatus('error');
-      } finally {
-        if (loadingRef.current?.promise === promise) loadingRef.current = null;
+        if (userRef.current?.id === userId && genRef.current === gen) setSyncStatus('error');
       }
     })();
     loadingRef.current = { userId, promise };
+    // Cleared after the entry is stored, so a throw before the first await can't leave it stuck
+    void promise.then(() => { if (loadingRef.current?.promise === promise) loadingRef.current = null; });
     return promise;
   }, [saveToCloud]);
 
@@ -171,6 +179,8 @@ export function useSync() {
     }
     initializedRef.current = true;
     userRef.current = signedInUser;
+    genRef.current++;
+    loadingRef.current = null;
     baseRef.current = null; // never filter a save on another user's row
     loadedRef.current = false;
     localBaseRef.current = snapshotState() as unknown as Json;
@@ -200,6 +210,7 @@ export function useSync() {
         setUser(null);
         userRef.current = null;
         baseRef.current = null;
+        genRef.current++;
         loadedRef.current = false;
         localBaseRef.current = null;
         loadingRef.current = null;
@@ -276,6 +287,7 @@ export function useSync() {
     setUser(null);
     userRef.current = null;
     baseRef.current = null;
+    genRef.current++;
     loadedRef.current = false;
     localBaseRef.current = null;
     loadingRef.current = null;
