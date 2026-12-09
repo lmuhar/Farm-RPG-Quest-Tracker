@@ -1,0 +1,581 @@
+// @vitest-environment happy-dom
+import { act, createElement } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { useStore } from '../store';
+import { useSync } from './useSync';
+
+
+// A fake Supabase backed by one in-memory row. The real module throws on import
+// without VITE_SUPABASE_URL, so it is always mocked.
+const h = vi.hoisted(() => {
+  const m = {
+    row: null as null | { state: Record<string, unknown> | null; updated_at: string },
+    session: null as null | { user: { id: string } },
+    failNext: null as null | { op: 'select' | 'update' | 'upsert'; message: string },
+    beforeUpdate: null as null | (() => void),
+    deferSelect: null as null | Promise<void>,
+    deferUpdate: null as null | Promise<void>,
+    authCb: null as null | ((event: string, session: { user: { id: string } } | null) => void),
+    log: [] as string[],
+    updatePayloads: [] as { state: Record<string, unknown>; updated_at: string }[],
+    updateFilters: [] as Record<string, unknown>[],
+    upsertPayloads: [] as { user_id: string; state: Record<string, unknown>; updated_at: string }[],
+    unsubscribe: vi.fn(),
+    from: vi.fn(),
+    signInWithOAuth: vi.fn(),
+    signOut: vi.fn(),
+    take(op: 'select' | 'update' | 'upsert'): string | null {
+      if (m.failNext?.op !== op) return null;
+      const message = m.failNext.message;
+      m.failNext = null;
+      return message;
+    },
+  };
+  return m;
+});
+
+vi.mock('../lib/supabase', () => {
+  const upsert = async (payload: { user_id: string; state: Record<string, unknown>; updated_at: string }) => {
+    h.log.push('upsert');
+    h.upsertPayloads.push(payload);
+    const fail = h.take('upsert');
+    if (fail) return { error: { message: fail } };
+    h.row = { state: payload.state, updated_at: payload.updated_at };
+    return { error: null };
+  };
+  const update = (payload: { state: Record<string, unknown>; updated_at: string }) => {
+    const filters: Record<string, unknown> = {};
+    h.updatePayloads.push(payload);
+    h.updateFilters.push(filters);
+    const q = {
+      eq(col: string, val: unknown) {
+        filters[col] = val;
+        return q;
+      },
+      async select() {
+        h.log.push('update');
+        await h.deferUpdate;
+        h.beforeUpdate?.();
+        const fail = h.take('update');
+        if (fail) return { data: null, error: { message: fail } };
+        if (h.row && filters.user_id === 'u1' && h.row.updated_at === filters.updated_at) {
+          h.row = { state: payload.state, updated_at: payload.updated_at };
+          return { data: [{ user_id: 'u1' }], error: null };
+        }
+        return { data: [], error: null };
+      },
+    };
+    return q;
+  };
+  const select = () => ({
+    eq: () => ({
+      async single() {
+        h.log.push('select');
+        await h.deferSelect;
+        const fail = h.take('select');
+        if (fail) return { data: null, error: { code: 'X', message: fail } };
+        if (!h.row) return { data: null, error: { code: 'PGRST116', message: 'no rows' } };
+        return { data: { ...h.row }, error: null };
+      },
+    }),
+  });
+  h.from.mockImplementation(() => ({ upsert, update, select }));
+  return {
+    supabase: {
+      from: h.from,
+      auth: {
+        getSession: async () => ({ data: { session: h.session } }),
+        onAuthStateChange: (cb: typeof h.authCb) => {
+          h.authCb = cb;
+          return { data: { subscription: { unsubscribe: h.unsubscribe } } };
+        },
+        signInWithOAuth: h.signInWithOAuth,
+        signOut: h.signOut,
+      },
+    },
+  };
+});
+
+const U1 = { id: 'u1' };
+const T0 = 'T0-initial-row';
+const NOW = new Date('2030-01-01T00:00:00.000Z');
+
+const full = () =>
+  Object.fromEntries(Object.entries(useStore.getState()).filter(([, v]) => typeof v !== 'function')) as Record<string, unknown>;
+const seedRow = (overrides: Record<string, unknown> = {}, updated_at = T0) => {
+  h.row = { state: { ...full(), ...overrides }, updated_at };
+};
+const inv = () => useStore.getState().inventory;
+const count = (op: string) => h.log.filter((l) => l === op).length;
+
+let root: Root | null = null;
+let current: ReturnType<typeof useSync> | null = null;
+const hook = () => {
+  if (!current) throw new Error('hook not mounted');
+  return current;
+};
+function Probe() {
+  current = useSync();
+  return null;
+}
+
+const settle = async () => {
+  for (let i = 0; i < 5; i++) await act(async () => {});
+};
+const mount = async () => {
+  root = createRoot(document.createElement('div'));
+  const r = root;
+  await act(async () => {
+    r.render(createElement(Probe));
+  });
+  await settle();
+};
+const unmount = async () => {
+  if (!root) return;
+  const r = root;
+  root = null;
+  await act(async () => r.unmount());
+};
+const edit = (fn: () => void) => act(async () => fn());
+const tick = async (ms: number) => {
+  await act(() => vi.advanceTimersByTimeAsync(ms));
+  await settle();
+};
+const clearCalls = () => {
+  h.log.length = 0;
+  h.updatePayloads.length = 0;
+  h.updateFilters.length = 0;
+  h.upsertPayloads.length = 0;
+  h.from.mockClear();
+};
+const setVisibility = (v: 'visible' | 'hidden') =>
+  Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => v });
+const fireVisibility = async () => {
+  await act(async () => {
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await settle();
+};
+const deferred = () => {
+  let release!: () => void;
+  const promise = new Promise<void>((r) => {
+    release = r;
+  });
+  return { promise, release };
+};
+// Signed in with an existing, in-sync row, and the post-load calls cleared.
+const mountSignedIn = async () => {
+  h.session = { user: U1 };
+  seedRow();
+  await mount();
+  clearCalls();
+};
+
+let errorSpy: ReturnType<typeof vi.spyOn>;
+
+beforeAll(() => {
+  Reflect.set(globalThis, 'IS_REACT_ACT_ENVIRONMENT', true);
+});
+
+beforeEach(() => {
+  useStore.getState().resetAll();
+  h.row = null;
+  h.session = null;
+  h.failNext = null;
+  h.beforeUpdate = null;
+  h.deferSelect = null;
+  h.deferUpdate = null;
+  h.authCb = null;
+  h.unsubscribe.mockClear();
+  h.signInWithOAuth.mockReset();
+  h.signOut.mockReset();
+  clearCalls();
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+  vi.setSystemTime(NOW);
+  setVisibility('visible');
+  errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+});
+
+afterEach(async () => {
+  await unmount();
+  useStore.getState().resetAll();
+  vi.useRealTimers();
+  Reflect.deleteProperty(document, 'visibilityState');
+  errorSpy.mockRestore();
+  current = null;
+});
+
+describe('useSync initial load', () => {
+  it('with no session: finishes loading signed out and never touches the database', async () => {
+    await mount();
+    expect(hook().initialLoadDone).toBe(true);
+    expect(hook().authLoading).toBe(false);
+    expect(hook().user).toBeNull();
+    expect(hook().syncStatus).toBe('idle');
+    expect(h.from).not.toHaveBeenCalled();
+  });
+
+  it('with a session and a saved row: applies the row to the store and reports synced', async () => {
+    h.session = { user: U1 };
+    seedRow({ inventory: { Wood: 5 }, towerLevel: 7 });
+    await mount();
+    expect(inv()).toEqual({ Wood: 5 });
+    expect(useStore.getState().towerLevel).toBe(7);
+    expect(hook().syncStatus).toBe('synced');
+    expect(hook().lastSynced?.getTime()).toBe(NOW.getTime());
+    expect(hook().user?.id).toBe('u1');
+    expect(hook().initialLoadDone).toBe(true);
+    expect(count('upsert')).toBe(0);
+  });
+
+  it('keeps initialLoadDone false until the cloud read has resolved', async () => {
+    h.session = { user: U1 };
+    seedRow({ inventory: { Wood: 5 } });
+    const d = deferred();
+    h.deferSelect = d.promise;
+    await mount();
+    expect(hook().initialLoadDone).toBe(false);
+    expect(hook().authLoading).toBe(true);
+    expect(inv()).toEqual({});
+    d.release();
+    await settle();
+    expect(hook().initialLoadDone).toBe(true);
+    expect(inv()).toEqual({ Wood: 5 });
+  });
+
+  it('does not load twice when onAuthStateChange reports the same user mid-load', async () => {
+    h.session = { user: U1 };
+    seedRow({ inventory: { Wood: 5 } });
+    const d = deferred();
+    h.deferSelect = d.promise;
+    await mount();
+    expect(h.authCb).not.toBeNull();
+    await act(async () => h.authCb!('SIGNED_IN', { user: U1 }));
+    d.release();
+    await settle();
+    expect(count('select')).toBe(1);
+    expect(hook().initialLoadDone).toBe(true);
+  });
+
+  it('with no row and an empty local store: writes nothing and stays idle', async () => {
+    h.session = { user: U1 };
+    await mount();
+    expect(count('upsert')).toBe(0);
+    expect(count('update')).toBe(0);
+    expect(hook().syncStatus).toBe('idle');
+    expect(h.row).toBeNull();
+  });
+
+  it('with no row but local data: uploads the local snapshot once, then reports synced', async () => {
+    useStore.getState().setInventoryItem('Egg', 2);
+    h.session = { user: U1 };
+    await mount();
+    expect(h.upsertPayloads).toHaveLength(1);
+    expect(h.upsertPayloads[0].user_id).toBe('u1');
+    expect(h.upsertPayloads[0].state.inventory).toEqual({ Egg: 2 });
+    expect(h.upsertPayloads[0].updated_at).toBe(NOW.toISOString());
+    expect(h.row?.state?.inventory).toEqual({ Egg: 2 });
+    expect(hook().syncStatus).toBe('synced');
+    expect(hook().lastSynced).not.toBeNull();
+  });
+
+  it('on a load error with an empty store: writes nothing and stays idle', async () => {
+    h.session = { user: U1 };
+    seedRow({ inventory: { Wood: 5 } });
+    h.failNext = { op: 'select', message: 'network down' };
+    await mount();
+    expect(count('upsert')).toBe(0);
+    expect(count('update')).toBe(0);
+    expect(h.row?.state?.inventory).toEqual({ Wood: 5 });
+    expect(hook().syncStatus).toBe('idle');
+    expect(hook().initialLoadDone).toBe(true);
+  });
+
+  it('BUG: a transient load error with local data upserts over the real cloud row', async () => {
+    // BUG: loadAndApply treats ANY select error as "no row", so base stays null and
+    // the local snapshot is upserted over the existing cloud data. Update this test
+    // when fixed (expected: no write, row keeps { Wood: 5 }).
+    useStore.getState().setInventoryItem('Egg', 2);
+    h.session = { user: U1 };
+    seedRow({ inventory: { Wood: 5 } });
+    h.failNext = { op: 'select', message: 'network down' };
+    await mount();
+    expect(count('upsert')).toBe(1);
+    expect(h.row?.state?.inventory).toEqual({ Egg: 2 });
+  });
+
+  it('treats a row whose state is null as missing', async () => {
+    h.session = { user: U1 };
+    h.row = { state: null, updated_at: T0 };
+    await mount();
+    expect(count('upsert')).toBe(0);
+    expect(hook().syncStatus).toBe('idle');
+    await unmount();
+
+    useStore.getState().setInventoryItem('Egg', 2);
+    h.row = { state: null, updated_at: T0 };
+    await mount();
+    expect(count('upsert')).toBe(1);
+    expect(h.row?.state?.inventory).toEqual({ Egg: 2 });
+  });
+});
+
+describe('useSync saving', () => {
+  it('debounces: coalesces rapid edits into one update with the final values', async () => {
+    await mountSignedIn();
+    await edit(() => useStore.getState().setInventoryItem('Apple', 1));
+    await tick(500);
+    await edit(() => useStore.getState().setInventoryItem('Apple', 2));
+    await tick(500);
+    await edit(() => useStore.getState().setInventoryItem('Apple', 3));
+    await tick(1999);
+    expect(count('update')).toBe(0);
+    await tick(1);
+    expect(count('update')).toBe(1);
+    expect(h.updatePayloads[0].state.inventory).toEqual({ Apple: 3 });
+    expect(h.updateFilters[0]).toEqual({ user_id: 'u1', updated_at: T0 });
+    expect(h.row?.state?.inventory).toEqual({ Apple: 3 });
+    expect(count('upsert')).toBe(0);
+  });
+
+  it('shows syncing while the write is pending, then synced, and chains the next save on the new timestamp', async () => {
+    await mountSignedIn();
+    const d = deferred();
+    h.deferUpdate = d.promise;
+    await edit(() => useStore.getState().setInventoryItem('Apple', 1));
+    await tick(2000);
+    expect(hook().syncStatus).toBe('syncing');
+    d.release();
+    await settle();
+    expect(hook().syncStatus).toBe('synced');
+    // the 2s debounce ran on the fake clock, so the save happened at NOW + 2000
+    expect(hook().lastSynced?.getTime()).toBe(NOW.getTime() + 2000);
+
+    const written = h.updatePayloads[0].updated_at;
+    h.deferUpdate = null;
+    await edit(() => useStore.getState().setInventoryItem('Apple', 2));
+    await tick(2000);
+    expect(h.updateFilters[1].updated_at).toBe(written);
+    expect(count('update')).toBe(2);
+  });
+
+  it('does not write when the edit was undone before the timer fired', async () => {
+    await mountSignedIn();
+    await edit(() => useStore.getState().setInventoryItem('Apple', 1));
+    await edit(() => useStore.getState().setInventoryItem('Apple', 0));
+    expect(inv()).toEqual({});
+    await tick(5000);
+    expect(count('update')).toBe(0);
+    expect(count('upsert')).toBe(0);
+  });
+
+  it('on a conflict: re-reads, merges base/local/remote, retries and keeps both sides', async () => {
+    await mountSignedIn();
+    const remoteState = { ...full(), inventory: { Remote: 9 } };
+    h.beforeUpdate = () => {
+      h.beforeUpdate = null;
+      h.row = { state: remoteState, updated_at: 'remote-1' };
+    };
+    await edit(() => useStore.getState().setInventoryItem('Apple', 3));
+    await tick(2000);
+    expect(count('update')).toBe(2);
+    expect(count('select')).toBe(1);
+    expect(h.updateFilters[1].updated_at).toBe('remote-1');
+    expect(h.row?.state?.inventory).toEqual({ Remote: 9, Apple: 3 });
+    expect(inv()).toEqual({ Remote: 9, Apple: 3 });
+    expect(hook().syncStatus).toBe('synced');
+  });
+
+  it('gives up with an error after three conflicts in a row', async () => {
+    await mountSignedIn();
+    let n = 0;
+    h.beforeUpdate = () => {
+      h.row = { state: { ...full(), inventory: { Remote: ++n } }, updated_at: `remote-${n}` };
+    };
+    await edit(() => useStore.getState().setInventoryItem('Apple', 3));
+    await tick(2000);
+    expect(count('update')).toBe(3);
+    expect(count('select')).toBe(3);
+    expect(hook().syncStatus).toBe('error');
+    expect(errorSpy).toHaveBeenCalledWith('[sync] save error:', 'Saved data kept changing while saving');
+  });
+
+  it('reports an error when the re-read after a conflict fails', async () => {
+    await mountSignedIn();
+    h.beforeUpdate = () => {
+      h.beforeUpdate = null;
+      h.row = { state: { ...full() }, updated_at: 'remote-1' };
+      h.failNext = { op: 'select', message: 'read failed' };
+    };
+    await edit(() => useStore.getState().setInventoryItem('Apple', 3));
+    await tick(2000);
+    expect(count('update')).toBe(1);
+    expect(hook().syncStatus).toBe('error');
+    expect(errorSpy).toHaveBeenCalledWith('[sync] save error:', 'read failed');
+  });
+
+  it('reports an error when the row disappears during a conflict', async () => {
+    await mountSignedIn();
+    h.beforeUpdate = () => {
+      h.row = null;
+    };
+    await edit(() => useStore.getState().setInventoryItem('Apple', 3));
+    await tick(2000);
+    expect(count('update')).toBe(1);
+    expect(hook().syncStatus).toBe('error');
+    expect(errorSpy).toHaveBeenCalledWith('[sync] save error:', 'no rows');
+  });
+
+  it('reports an error when the update itself fails, and leaves the row untouched', async () => {
+    await mountSignedIn();
+    h.failNext = { op: 'update', message: 'boom' };
+    await edit(() => useStore.getState().setInventoryItem('Apple', 3));
+    await tick(2000);
+    expect(hook().syncStatus).toBe('error');
+    expect(errorSpy).toHaveBeenCalledWith('[sync] save error:', 'boom');
+    expect(h.row?.updated_at).toBe(T0);
+  });
+
+  it('reports an error when the first-time upsert fails', async () => {
+    useStore.getState().setInventoryItem('Egg', 2);
+    h.session = { user: U1 };
+    h.failNext = { op: 'upsert', message: 'denied' };
+    await mount();
+    expect(hook().syncStatus).toBe('error');
+    expect(errorSpy).toHaveBeenCalledWith('[sync] save error:', 'denied');
+    expect(h.row).toBeNull();
+  });
+
+  it('does not write again after a conflict merge re-imports state', async () => {
+    await mountSignedIn();
+    h.beforeUpdate = () => {
+      h.beforeUpdate = null;
+      h.row = { state: { ...full(), inventory: { Remote: 9 } }, updated_at: 'remote-1' };
+    };
+    await edit(() => useStore.getState().setInventoryItem('Apple', 3));
+    await tick(2000);
+    expect(count('update')).toBe(2);
+    await tick(2000);
+    expect(count('update')).toBe(2);
+    expect(count('upsert')).toBe(0);
+  });
+
+  it('never saves while signed out', async () => {
+    await mount();
+    await edit(() => useStore.getState().setInventoryItem('Apple', 3));
+    await tick(10000);
+    expect(h.from).not.toHaveBeenCalled();
+  });
+});
+
+describe('useSync tab visibility', () => {
+  it('when visible with nothing pending: reloads once and applies a changed row', async () => {
+    await mountSignedIn();
+    h.row = { state: { ...full(), inventory: { Pulled: 4 } }, updated_at: 'remote-1' };
+    await fireVisibility();
+    expect(count('select')).toBe(1);
+    expect(count('update')).toBe(0);
+    expect(inv()).toEqual({ Pulled: 4 });
+  });
+
+  it('with a pending edit: saves first, then reloads, and the timer does not write again', async () => {
+    await mountSignedIn();
+    await edit(() => useStore.getState().setInventoryItem('Apple', 3));
+    await fireVisibility();
+    expect(h.log).toEqual(['update', 'select']);
+    expect(inv()).toEqual({ Apple: 3 });
+    await tick(5000);
+    expect(count('update')).toBe(1);
+  });
+
+  it('when hidden: flushes the pending edit but does not reload', async () => {
+    await mountSignedIn();
+    setVisibility('hidden');
+    await edit(() => useStore.getState().setInventoryItem('Apple', 3));
+    await fireVisibility();
+    expect(count('update')).toBe(1);
+    expect(h.row?.state?.inventory).toEqual({ Apple: 3 });
+    expect(count('select')).toBe(0);
+    await tick(5000);
+    expect(count('update')).toBe(1);
+  });
+});
+
+describe('useSync auth actions and cleanup', () => {
+  it('pullNow reloads once when signed in and does nothing when signed out', async () => {
+    await mount();
+    await act(async () => hook().pullNow());
+    await settle();
+    expect(h.from).not.toHaveBeenCalled();
+    await unmount();
+
+    await mountSignedIn();
+    h.row = { state: { ...full(), inventory: { Pulled: 1 } }, updated_at: 'remote-1' };
+    await act(async () => hook().pullNow());
+    await settle();
+    expect(count('select')).toBe(1);
+    expect(inv()).toEqual({ Pulled: 1 });
+  });
+
+  it('signIn starts Google OAuth redirecting back to this origin', async () => {
+    await mount();
+    await act(async () => {
+      await hook().signIn();
+    });
+    expect(h.signInWithOAuth).toHaveBeenCalledTimes(1);
+    expect(h.signInWithOAuth).toHaveBeenCalledWith({
+      provider: 'google',
+      options: { redirectTo: window.location.origin },
+    });
+  });
+
+  it('signOut clears the user, drops a pending edit, and stops saving later changes', async () => {
+    await mountSignedIn();
+    await edit(() => useStore.getState().setInventoryItem('Apple', 3));
+    await act(async () => hook().signOut());
+    await settle();
+    expect(h.signOut).toHaveBeenCalledTimes(1);
+    expect(hook().user).toBeNull();
+    expect(hook().syncStatus).toBe('idle');
+    await tick(2000);
+    await edit(() => useStore.getState().setInventoryItem('Apple', 4));
+    await tick(10000);
+    expect(h.from).not.toHaveBeenCalled();
+    expect(h.row?.updated_at).toBe(T0);
+  });
+
+  it('an auth change to no session cleans up like signOut, and signing back in reloads', async () => {
+    await mountSignedIn();
+    await edit(() => useStore.getState().setInventoryItem('Apple', 3));
+    await act(async () => h.authCb!('SIGNED_OUT', null));
+    await settle();
+    expect(hook().user).toBeNull();
+    expect(hook().syncStatus).toBe('idle');
+    await tick(10000);
+    expect(h.from).not.toHaveBeenCalled();
+
+    h.row = { state: { ...full(), inventory: { Again: 1 } }, updated_at: 'remote-1' };
+    await act(async () => h.authCb!('SIGNED_IN', { user: U1 }));
+    await settle();
+    expect(count('select')).toBe(1);
+    expect(hook().user?.id).toBe('u1');
+    expect(inv()).toEqual({ Again: 1 });
+  });
+
+  it('on unmount: unsubscribes once, drops the pending save, and ignores tab switches', async () => {
+    await mountSignedIn();
+    await edit(() => useStore.getState().setInventoryItem('Apple', 3));
+    await unmount();
+    expect(h.unsubscribe).toHaveBeenCalledTimes(1);
+    await tick(10000);
+    expect(h.from).not.toHaveBeenCalled();
+    await act(async () => {
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    await settle();
+    expect(h.from).not.toHaveBeenCalled();
+  });
+
+  it.todo('switching users via onAuthStateChange without a sign-out should reset baseRef (currently it keeps the previous user\'s base)');
+});
