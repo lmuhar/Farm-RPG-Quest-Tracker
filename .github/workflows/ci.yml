@@ -16,7 +16,17 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      - run: npm test
+      - run: npm run test:coverage
+      - name: Coverage summary
+        if: always()
+        run: |
+          if [ -f coverage/coverage-summary.json ]; then
+            node -e "const t=require('./coverage/coverage-summary.json').total;console.log('### Test coverage
+
+| Lines | Statements | Functions | Branches |
+|---|---|---|---|
+| '+['lines','statements','functions','branches'].map(k=>t[k].pct+'%').join(' | ')+' |')" >> "$GITHUB_STEP_SUMMARY"
+          fi
       - run: npm run build
       - run: npm run build:server
       - run: npm run build:extension
