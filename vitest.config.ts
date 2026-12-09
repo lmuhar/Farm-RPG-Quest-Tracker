@@ -13,9 +13,9 @@ export default defineConfig({
       include: ['src/**/*.ts', 'server/**/*.ts'],
       exclude: ['**/*.test.ts', '**/*.d.ts'],
       reporter: ['text', 'json-summary'],
-      // A ratchet, not a target: set just under the baseline (about 24% lines)
+      // A ratchet, not a target: set just under the baseline (about 88% lines)
       // so coverage can't quietly fall. Raise these as tests are added.
-      thresholds: { statements: 22, lines: 22, functions: 18, branches: 17 },
+      thresholds: { statements: 85, lines: 85, functions: 87, branches: 85 },
     },
   },
 });

@@ -8,7 +8,7 @@ export interface RateLimiter {
 }
 
 // 30 requests per IP per minute
-export function createRateLimiter(now: () => number = Date.now): RateLimiter {
+export function createRateLimiter(now: () => number = () => Date.now()): RateLimiter {
   const hits = new Map<string, { n: number; reset: number }>();
   return {
     hits,
