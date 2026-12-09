@@ -1,16 +1,18 @@
 // @vitest-environment happy-dom
-import { act, createElement } from 'react';
+import { act, createElement, useEffect } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useStore } from '../store';
 import { useSync } from './useSync';
-
 
 // A fake Supabase backed by one in-memory row. The real module throws on import
 // without VITE_SUPABASE_URL, so it is always mocked.
 const h = vi.hoisted(() => {
   const m = {
     row: null as null | { state: Record<string, unknown> | null; updated_at: string },
+    // The user who owns `row`; filters on any other user_id find nothing.
+    rowOwner: 'u1',
+    selectFilters: [] as Record<string, unknown>[],
     session: null as null | { user: { id: string } },
     failNext: null as null | { op: 'select' | 'update' | 'upsert'; message: string },
     beforeUpdate: null as null | (() => void),
@@ -41,7 +43,8 @@ vi.mock('../lib/supabase', () => {
     h.upsertPayloads.push(payload);
     const fail = h.take('upsert');
     if (fail) return { error: { message: fail } };
-    h.row = { state: payload.state, updated_at: payload.updated_at };
+    h.row = { state: structuredClone(payload.state), updated_at: payload.updated_at };
+    h.rowOwner = payload.user_id;
     return { error: null };
   };
   const update = (payload: { state: Record<string, unknown>; updated_at: string }) => {
@@ -59,9 +62,9 @@ vi.mock('../lib/supabase', () => {
         h.beforeUpdate?.();
         const fail = h.take('update');
         if (fail) return { data: null, error: { message: fail } };
-        if (h.row && filters.user_id === 'u1' && h.row.updated_at === filters.updated_at) {
-          h.row = { state: payload.state, updated_at: payload.updated_at };
-          return { data: [{ user_id: 'u1' }], error: null };
+        if (h.row && filters.user_id === h.rowOwner && h.row.updated_at === filters.updated_at) {
+          h.row = { state: structuredClone(payload.state), updated_at: payload.updated_at };
+          return { data: [{ user_id: h.rowOwner }], error: null };
         }
         return { data: [], error: null };
       },
@@ -69,14 +72,15 @@ vi.mock('../lib/supabase', () => {
     return q;
   };
   const select = () => ({
-    eq: () => ({
+    eq: (col: string, val: unknown) => ({
       async single() {
+        h.selectFilters.push({ [col]: val });
         h.log.push('select');
         await h.deferSelect;
         const fail = h.take('select');
         if (fail) return { data: null, error: { code: 'X', message: fail } };
-        if (!h.row) return { data: null, error: { code: 'PGRST116', message: 'no rows' } };
-        return { data: { ...h.row }, error: null };
+        if (!h.row || (col === 'user_id' && val !== h.rowOwner)) return { data: null, error: { code: 'PGRST116', message: 'no rows' } };
+        return { data: structuredClone(h.row), error: null };
       },
     }),
   });
@@ -116,10 +120,18 @@ const hook = () => {
   return current;
 };
 function Probe() {
-  current = useSync();
+  const r = useSync();
+  useEffect(() => {
+    current = r;
+  });
   return null;
 }
 
+const fireAuth = (event: string, session: { user: { id: string } } | null) => {
+  if (!h.authCb) throw new Error('onAuthStateChange callback was never registered');
+  const cb = h.authCb;
+  return act(async () => cb(event, session));
+};
 const settle = async () => {
   for (let i = 0; i < 5; i++) await act(async () => {});
 };
@@ -147,6 +159,7 @@ const clearCalls = () => {
   h.updatePayloads.length = 0;
   h.updateFilters.length = 0;
   h.upsertPayloads.length = 0;
+  h.selectFilters.length = 0;
   h.from.mockClear();
 };
 const setVisibility = (v: 'visible' | 'hidden') =>
@@ -183,7 +196,10 @@ beforeEach(() => {
   h.row = null;
   h.session = null;
   h.failNext = null;
+  h.rowOwner = 'u1';
   h.beforeUpdate = null;
+  h.rowOwner = 'u1';
+  h.selectFilters.length = 0;
   h.deferSelect = null;
   h.deferUpdate = null;
   h.authCb = null;
@@ -250,8 +266,7 @@ describe('useSync initial load', () => {
     const d = deferred();
     h.deferSelect = d.promise;
     await mount();
-    expect(h.authCb).not.toBeNull();
-    await act(async () => h.authCb!('SIGNED_IN', { user: U1 }));
+    await fireAuth('SIGNED_IN', { user: U1 });
     d.release();
     await settle();
     expect(count('select')).toBe(1);
@@ -277,7 +292,7 @@ describe('useSync initial load', () => {
     expect(h.upsertPayloads[0].updated_at).toBe(NOW.toISOString());
     expect(h.row?.state?.inventory).toEqual({ Egg: 2 });
     expect(hook().syncStatus).toBe('synced');
-    expect(hook().lastSynced).not.toBeNull();
+    expect(hook().lastSynced?.getTime()).toBe(NOW.getTime());
   });
 
   it('on a load error with an empty store: writes nothing and stays idle', async () => {
@@ -305,14 +320,34 @@ describe('useSync initial load', () => {
     expect(h.row?.state?.inventory).toEqual({ Egg: 2 });
   });
 
-  it('treats a row whose state is null as missing', async () => {
+  it('BUG: an edit made while the initial load is still slow upserts over the cloud row', async () => {
+    // BUG: the auto-save subscription starts as soon as the user is set, before the first
+    // read resolves. With baseRef still null the 2s save is an upsert that overwrites the
+    // real cloud row, and the late load then hits a row holding local data. Update this test
+    // when fixed (expected: no write before the load completes).
+    h.session = { user: U1 };
+    seedRow({ inventory: { Wood: 5 } });
+    const d = deferred();
+    h.deferSelect = d.promise;
+    await mount();
+    await edit(() => useStore.getState().setInventoryItem('Egg', 2));
+    await tick(2000);
+    expect(count('upsert')).toBe(1);
+    expect(h.row?.state?.inventory).toEqual({ Egg: 2 });
+    d.release();
+    await settle();
+  });
+
+  it('treats a row whose state is null as missing (empty store: no write)', async () => {
     h.session = { user: U1 };
     h.row = { state: null, updated_at: T0 };
     await mount();
     expect(count('upsert')).toBe(0);
     expect(hook().syncStatus).toBe('idle');
-    await unmount();
+  });
 
+  it('treats a row whose state is null as missing (local data: uploads it)', async () => {
+    h.session = { user: U1 };
     useStore.getState().setInventoryItem('Egg', 2);
     h.row = { state: null, updated_at: T0 };
     await mount();
@@ -503,18 +538,20 @@ describe('useSync tab visibility', () => {
 });
 
 describe('useSync auth actions and cleanup', () => {
-  it('pullNow reloads once when signed in and does nothing when signed out', async () => {
+  it('pullNow does nothing when signed out', async () => {
     await mount();
     await act(async () => hook().pullNow());
     await settle();
     expect(h.from).not.toHaveBeenCalled();
-    await unmount();
+  });
 
+  it('pullNow reloads once when signed in, filtering on the signed-in user', async () => {
     await mountSignedIn();
     h.row = { state: { ...full(), inventory: { Pulled: 1 } }, updated_at: 'remote-1' };
     await act(async () => hook().pullNow());
     await settle();
     expect(count('select')).toBe(1);
+    expect(h.selectFilters).toEqual([{ user_id: 'u1' }]);
     expect(inv()).toEqual({ Pulled: 1 });
   });
 
@@ -548,7 +585,7 @@ describe('useSync auth actions and cleanup', () => {
   it('an auth change to no session cleans up like signOut, and signing back in reloads', async () => {
     await mountSignedIn();
     await edit(() => useStore.getState().setInventoryItem('Apple', 3));
-    await act(async () => h.authCb!('SIGNED_OUT', null));
+    await fireAuth('SIGNED_OUT', null);
     await settle();
     expect(hook().user).toBeNull();
     expect(hook().syncStatus).toBe('idle');
@@ -556,7 +593,7 @@ describe('useSync auth actions and cleanup', () => {
     expect(h.from).not.toHaveBeenCalled();
 
     h.row = { state: { ...full(), inventory: { Again: 1 } }, updated_at: 'remote-1' };
-    await act(async () => h.authCb!('SIGNED_IN', { user: U1 }));
+    await fireAuth('SIGNED_IN', { user: U1 });
     await settle();
     expect(count('select')).toBe(1);
     expect(hook().user?.id).toBe('u1');
@@ -577,5 +614,8 @@ describe('useSync auth actions and cleanup', () => {
     expect(h.from).not.toHaveBeenCalled();
   });
 
+  // BUG: baseRef is not reset when onAuthStateChange reports a different user without a
+  // sign-out, so the new user's first save is filtered on the previous user's base. Turn this
+  // into a real test when fixed.
   it.todo('switching users via onAuthStateChange without a sign-out should reset baseRef (currently it keeps the previous user\'s base)');
 });

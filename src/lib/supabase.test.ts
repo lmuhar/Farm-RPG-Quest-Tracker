@@ -22,6 +22,8 @@ describe('supabase client module', () => {
     expect(mod.supabase).toEqual({ marker: 'client' });
   });
 
+  // This only documents that the module has no validation of its own. The real createClient
+  // throws on an empty URL, so adding a guard later is not a regression.
   it('passes the values through untouched when the env vars are missing (no validation of its own)', async () => {
     vi.stubEnv('VITE_SUPABASE_URL', '');
     vi.stubEnv('VITE_SUPABASE_ANON_KEY', '');
