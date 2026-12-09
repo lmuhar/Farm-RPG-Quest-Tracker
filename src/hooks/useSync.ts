@@ -249,30 +249,37 @@ export function useSync() {
     };
   }, [user, saveToCloud, loadAndApply]);
 
+  // Reload from the cloud without losing local edits: an edit still waiting for
+  // its 2s save goes out first (the save merges with whatever changed elsewhere),
+  // and a save already under way finishes, or the reload could put the old
+  // counts back in the app and the next save would write them out again.
+  // Used by the tab-switch reload and the Pull latest button.
+  const flushAndReload = useCallback(async (onlyIfVisible: boolean) => {
+    const userId = userRef.current?.id;
+    if (!userId) return;
+    const gen = genRef.current;
+    if (saveTimerRef.current) {
+      clearTimeout(saveTimerRef.current);
+      saveTimerRef.current = null;
+      if (loadedRef.current) {
+        const snap = snapshotState();
+        if (!baseRef.current || !same(snap, baseRef.current.state)) savingRef.current = saveToCloud(userId, snap);
+      }
+    }
+    if (savingRef.current) await savingRef.current;
+    // Signed out or switched user while waiting: nothing to reload for
+    if (userRef.current?.id !== userId || genRef.current !== gen) return;
+    if (onlyIfVisible && document.visibilityState !== 'visible') return;
+    await loadAndApply(userId, false);
+  }, [loadAndApply, saveToCloud]);
+
   // Pull latest when switching back to this tab (handles switching devices)
   useEffect(() => {
     if (!user) return;
-    const onVisible = async () => {
-      if (!userRef.current) return;
-      const userId = userRef.current.id;
-      // An edit still waiting for its 2s save goes out now, before anything is
-      // reloaded over it (the save merges with whatever changed elsewhere).
-      if (saveTimerRef.current) {
-        clearTimeout(saveTimerRef.current);
-        saveTimerRef.current = null;
-        if (loadedRef.current) {
-          const snap = snapshotState();
-          if (!baseRef.current || !same(snap, baseRef.current.state)) savingRef.current = saveToCloud(userId, snap);
-        }
-      }
-      // Let a save that's under way finish first, or the reload could put the
-      // old counts back in the app and the next save would write them out again
-      if (savingRef.current) await savingRef.current;
-      if (document.visibilityState === 'visible') loadAndApply(userId, false);
-    };
+    const onVisible = () => { void flushAndReload(true); };
     document.addEventListener('visibilitychange', onVisible);
     return () => document.removeEventListener('visibilitychange', onVisible);
-  }, [user, loadAndApply, saveToCloud]);
+  }, [user, flushAndReload]);
 
   const signIn = useCallback(
     () => supabase.auth.signInWithOAuth({
@@ -296,8 +303,8 @@ export function useSync() {
   }, []);
 
   const pullNow = useCallback(() => {
-    if (userRef.current) loadAndApply(userRef.current.id, false);
-  }, [loadAndApply]);
+    void flushAndReload(false);
+  }, [flushAndReload]);
 
   return { user, authLoading, initialLoadDone, syncStatus, lastSynced, signIn, signOut, pullNow };
 }
