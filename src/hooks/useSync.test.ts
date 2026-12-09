@@ -77,11 +77,14 @@ vi.mock('../lib/supabase', () => {
       async single() {
         h.selectFilters.push({ [col]: val });
         h.log.push('select');
+        // The server answers with the row as it was when the request was made, even if
+        // the response is delayed (so a slow read can be stale by the time it lands).
+        const rowAtCall = h.row ? structuredClone(h.row) : null;
         await h.deferSelect;
         const fail = h.take('select');
         if (fail) return { data: null, error: { code: 'X', message: fail } };
-        if (!h.row || (col === 'user_id' && val !== h.rowOwner)) return { data: null, error: { code: 'PGRST116', message: 'no rows' } };
-        return { data: structuredClone(h.row), error: null };
+        if (!rowAtCall || (col === 'user_id' && val !== h.rowOwner)) return { data: null, error: { code: 'PGRST116', message: 'no rows' } };
+        return { data: rowAtCall, error: null };
       },
     }),
   });
@@ -775,6 +778,88 @@ describe('useSync auth actions and cleanup', () => {
     expect(h.from).not.toHaveBeenCalled();
   });
 
+  it('a synchronous throw from the client during load is reported, and a later pullNow retries', async () => {
+    h.session = { user: U1 };
+    seedRow({ inventory: { Wood: 5 } });
+    h.from.mockImplementationOnce(() => {
+      throw new Error('client broke');
+    });
+    await mount();
+    expect(errorSpy).toHaveBeenCalledWith('[sync] load error:', 'client broke');
+    expect(hook().syncStatus).toBe('error');
+    expect(hook().initialLoadDone).toBe(true);
+    expect(count('upsert') + count('update')).toBe(0);
+    expect(count('select')).toBe(0);
+
+    await act(async () => hook().pullNow());
+    await settle();
+    expect(count('select')).toBe(1);
+    expect(inv()).toEqual({ Wood: 5 });
+    expect(hook().syncStatus).toBe('synced');
+  });
+
+  it('if applying the loaded row throws, saving stays off until a later read succeeds', async () => {
+    useStore.getState().setInventoryItem('Egg', 2);
+    h.session = { user: U1 };
+    seedRow({ inventory: { Wood: 5 } });
+    let failImport = true;
+    const realGetState = useStore.getState;
+    const spy = vi.spyOn(useStore, 'getState').mockImplementation(() => {
+      const st = realGetState();
+      return failImport
+        ? {
+            ...st,
+            importState: () => {
+              throw new Error('import broke');
+            },
+          }
+        : st;
+    });
+    try {
+      await mount();
+      expect(hook().syncStatus).toBe('error');
+      expect(errorSpy).toHaveBeenCalledWith('[sync] load error:', 'import broke');
+      await edit(() => useStore.getState().setInventoryItem('Apple', 1));
+      await tick(5000);
+      expect(count('update') + count('upsert')).toBe(0);
+      expect(h.row?.state?.inventory).toEqual({ Wood: 5 });
+      expect(count('select')).toBeGreaterThan(1);
+
+      failImport = false;
+      spy.mockRestore();
+      await act(async () => hook().pullNow());
+      await settle();
+    } finally {
+      spy.mockRestore();
+    }
+    expect(inv()).toEqual({ Wood: 5, Apple: 1 });
+    expect(hook().syncStatus).toBe('synced');
+  });
+
+  it('a read started before a sign-out cannot be applied after signing back in as the same user', async () => {
+    h.session = { user: U1 };
+    seedRow({ inventory: { Old: 1 } }, 'T-old');
+    const d = deferred();
+    h.deferSelect = d.promise;
+    await mount();
+    // The first read was asked while the row was Old; meanwhile the row moved on.
+    h.row = { state: { ...full(), inventory: { New: 1 } }, updated_at: 'T-new' };
+    h.deferSelect = null;
+    await fireAuth('SIGNED_OUT', null);
+    await fireAuth('SIGNED_IN', { user: U1 });
+    await settle();
+    expect(inv()).toEqual({ New: 1 });
+    await edit(() => useStore.getState().setInventoryItem('Apple', 1));
+
+    d.release();
+    await settle();
+    expect(inv()).toEqual({ New: 1, Apple: 1 });
+    await tick(2000);
+    expect(count('update')).toBe(1);
+    expect(h.updateFilters[0]).toEqual({ user_id: 'u1', updated_at: 'T-new' });
+    expect(h.row?.state?.inventory).toEqual({ New: 1, Apple: 1 });
+  });
+
   it('switching users without a sign-out starts fresh: no write filtered on the old user, first save is an upsert for the new one', async () => {
     await mountSignedIn();
     await fireAuth('SIGNED_IN', { user: { id: 'u2' } });
@@ -785,5 +870,21 @@ describe('useSync auth actions and cleanup', () => {
     expect(count('update')).toBe(0);
     expect(count('upsert')).toBe(1);
     expect(h.upsertPayloads[0].user_id).toBe('u2');
+  });
+
+  it('KNOWN LIMITATION: switching users without a sign-out seeds the new user\'s row from the previous user\'s in-memory data', async () => {
+    // KNOWN LIMITATION: the store is not cleared on a user change (follow-up decision
+    // pending), so u2 with no row gets u1's inventory uploaded as their first row. When
+    // that is changed, update this test to expect an empty/no upload instead.
+    h.session = { user: U1 };
+    seedRow({ inventory: { Wood: 5 } });
+    await mount();
+    clearCalls();
+    await fireAuth('SIGNED_IN', { user: { id: 'u2' } });
+    await settle();
+    expect(count('update')).toBe(0);
+    expect(count('upsert')).toBe(1);
+    expect(h.upsertPayloads[0].user_id).toBe('u2');
+    expect(h.upsertPayloads[0].state.inventory).toEqual({ Wood: 5 });
   });
 });
