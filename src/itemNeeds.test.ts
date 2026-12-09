@@ -43,6 +43,7 @@ describe('itemNeeds', () => {
   it('is ok when the inventory covers the need exactly', () => {
     const [{ item }] = parseItems(qa.itemsRequired);
     const need = itemNeeds(active(qa), {}).get(item)!.need;
+    expect(need, 'need must be at least 1 for the need - 1 check to mean anything').toBeGreaterThanOrEqual(1);
     expect(itemNeeds(active(qa), { [item]: need }).get(item)!.state).toBe('ok');
     expect(itemNeeds(active(qa), { [item]: need - 1 }).get(item)!.state).toBe('short');
   });
@@ -55,10 +56,11 @@ describe('itemNeeds', () => {
         const common = parseItems(a.itemsRequired).find((x) => parseItems(b.itemsRequired).some((y) => y.item === x.item));
         if (common) return { a, b, item: common.item };
       }
-    })()!;
-    const qtyOf = (q: Quest) => parseItems(q.itemsRequired).find((i) => i.item === pair.item)!.quantity;
-    const n = itemNeeds(active(pair.a, pair.b), {}).get(pair.item)!;
-    expect(n.need).toBe(qtyOf(pair.a) + qtyOf(pair.b));
+    })();
+    expect(pair, 'expected two non-hold quests that need the same item').toBeDefined();
+    const qtyOf = (q: Quest) => parseItems(q.itemsRequired).find((i) => i.item === pair!.item)!.quantity;
+    const n = itemNeeds(active(pair!.a, pair!.b), {}).get(pair!.item)!;
+    expect(n.need).toBe(qtyOf(pair!.a) + qtyOf(pair!.b));
     expect(n.lines.filter((l) => l.kind === 'quest')).toHaveLength(2);
   });
 

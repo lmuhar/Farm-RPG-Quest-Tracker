@@ -116,22 +116,31 @@ describe('nextTowerUnlock', () => {
     const first = nextTowerUnlock(ctx())!;
     const statuses = Object.fromEntries(first.quests.map((q) => [q.id, 'completed' as QuestStatus]));
     const after = nextTowerUnlock(ctx({ questStatuses: statuses }));
-    // Whatever is suggested next (or nothing) must not include the quests just completed
-    expect(after === undefined || after.quests.every((q) => !first.quests.includes(q))).toBe(true);
-    expect(after === undefined || after.level >= first.level).toBe(true);
+    expect(first.quests.length).toBeGreaterThan(0);
+    // Completing every quest at the first unlock must move the suggestion on (or exhaust it)
+    if (after === undefined) {
+      expect(after).toBeUndefined();
+    } else {
+      expect(after.quests.length).toBeGreaterThan(0);
+      expect(after.quests.every((q) => !first.quests.includes(q))).toBe(true);
+      expect(after.level).toBeGreaterThanOrEqual(first.level);
+    }
   });
 
   it('ignores a quest when a skill is also short', () => {
-    const result = nextTowerUnlock(ctx({ player: novice, towerLevel: 0 }));
-    // Every quest it does promise has no skill or NPC blocker for this player
-    for (const q of result?.quests ?? []) {
-      expect(getQuestBlockers(q, ctx({ player: novice })).skills).toEqual([]);
+    // A maxed player is promised quests with no skill blocker or prerequisite
+    const maxedResult = nextTowerUnlock(ctx({ towerLevel: 0 }));
+    expect(maxedResult).toBeDefined();
+    expect(maxedResult!.quests.length).toBeGreaterThan(0);
+    for (const q of maxedResult!.quests) {
+      const b = getQuestBlockers(q, ctx());
+      expect(b.skills).toEqual([]);
+      expect(b.prereq).toBeFalsy();
     }
-    // And the skill-blocked quests that a maxed player would get are not promised
-    const maxedQuests = nextTowerUnlock(ctx({ towerLevel: 0 }))!.quests;
-    const blocked = maxedQuests.filter((q) => getQuestBlockers(q, ctx({ player: novice })).skills.length > 0);
+    // A novice is blocked by skills on every Tower-gated quest, so nothing is promised
+    const blocked = maxedResult!.quests.filter((q) => getQuestBlockers(q, ctx({ player: novice })).skills.length > 0);
     expect(blocked.length).toBeGreaterThan(0);
-    for (const q of blocked) expect(result?.quests ?? []).not.toContain(q);
+    expect(nextTowerUnlock(ctx({ player: novice, towerLevel: 0 }))).toBeUndefined();
   });
 
   it('returns undefined when the player is above every Tower requirement', () => {

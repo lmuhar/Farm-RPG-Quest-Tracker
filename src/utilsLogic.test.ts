@@ -147,11 +147,11 @@ describe('formatDuration', () => {
     expect(formatDuration(120)).toBe('2h');
     expect(formatDuration(150)).toBe('2h 30m');
   });
-  it('does not roll seconds over into 60s', () => {
+  it('currently rolls seconds over to "59m 60s" (known bug)', () => {
     // BUG: 59.999 minutes renders as "59m 60s" because the seconds are rounded without carrying. Update this test when fixed.
     expect(formatDuration(59.999)).toBe('59m 60s');
   });
-  it('does not roll minutes over into 60m', () => {
+  it('currently rolls minutes over to "1h 60m" (known bug)', () => {
     // BUG: 119.6 minutes renders as "1h 60m" because the minutes are rounded without carrying. Update this test when fixed.
     expect(formatDuration(119.6)).toBe('1h 60m');
   });

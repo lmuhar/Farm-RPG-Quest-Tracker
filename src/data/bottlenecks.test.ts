@@ -19,15 +19,25 @@ describe('findTowerLevel', () => {
   });
 
   it('ignores the current level and anything already passed', () => {
+    const later = rows.some((r) => r.level > row.level && r.level <= row.level + 10 && r.items.some((i) => i.item === item));
     const found = findTowerLevel(item, row.level);
-    if (found) expect(found.level).toBeGreaterThan(row.level);
+    if (later) {
+      expect(found).toBeDefined();
+      expect(found!.level).toBeGreaterThan(row.level);
+    } else {
+      expect(found).toBeUndefined();
+    }
   });
 
   it('respects the look-ahead window (inclusive)', () => {
     const first = rows.find((r) => r.level > 1 && r.items.some((i) => i.item === item))!;
     const current = first.level - 5;
     expect(findTowerLevel(item, current, 5)).toMatchObject({ level: first.level, levelsAway: 5 });
-    expect(findTowerLevel(item, current, 4)?.level ?? Infinity).toBeGreaterThan(first.level);
+    const narrower = findTowerLevel(item, current, 4);
+    const other = rows.find((r) => r.level > current && r.level <= current + 4 && r.items.some((i) => i.item === item));
+    // Only a different, nearer row could be found inside the narrower window
+    expect(narrower?.level).toBe(other?.level);
+    expect(narrower?.level).not.toBe(first.level);
   });
 
   it('returns undefined for an unknown item or a zero window', () => {

@@ -131,8 +131,16 @@ describe('buildMilestonePlan', () => {
       const c = fresh.crafts.find((x) => x.chain.some((s) => s.pts > 0 && s.how === 'craft'))!;
       const step = c.chain.find((s) => s.pts > 0 && s.how === 'craft')!;
       expect(step.added + step.progress.count).toBeGreaterThanOrEqual(10_000);
-      const idle = c.chain.find((s) => s.pts === 0);
-      if (idle) expect(idle.added + idle.progress.count).toBeLessThan(10_000);
+    });
+
+    it('gives no AP to a chain step whose added units stay short of the milestone', () => {
+      const root = fresh.crafts.find((x) => x.chain.some((s) => s.how === 'craft'))!;
+      // Nearly done with the root, so the chain only needs to craft a few units of each ingredient
+      const near = buildMilestonePlan(input({ masteryProgress: { [root.item]: 9_950 } })).crafts.find((x) => x.item === root.item)!;
+      const idleSteps = near.chain.filter((s) => s.how === 'craft' && s.added + s.progress.count < 10_000);
+      expect(idleSteps.length).toBeGreaterThan(0);
+      for (const s of idleSteps) expect(s.pts).toBe(0);
+      expect(near.totalPts).toBe(near.pts + near.chain.reduce((n, s) => n + s.pts, 0));
     });
 
     it('turns stock into have, and needs no attempts when stock covers every material', () => {
@@ -231,12 +239,15 @@ describe('buildFarmLadder', () => {
   it('is greedy: the first step has the best AP per extra attempt among what fits', () => {
     const first = busy.steps[0];
     const cost = Math.max(1, first.attempts + first.crops);
+    let compared = 0;
     for (const s of busy.steps.slice(1)) {
       // Later steps were affordable earlier too, so none can beat the first on its own cost
       if (s.plan.kind === 'gather' && first.plan.kind === 'gather') {
         expect(first.pts / cost).toBeGreaterThanOrEqual(s.pts / Math.max(1, s.attempts) - 1e-9);
+        compared++;
       }
     }
+    expect(compared, 'busiest ladder should have a gather first step and later gather steps').toBeGreaterThan(0);
   });
 
   it('treats stock as a head start: stocking every short drop never needs more attempts', () => {

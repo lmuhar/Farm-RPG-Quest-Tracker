@@ -94,14 +94,17 @@ describe('buildHoldPlan', () => {
     const idx = 4;
     const plan = buildHoldPlan(done(starmaps, idx), {});
     const remaining = starmaps.quests.slice(idx);
+    let compared = 0;
     for (const r of plan.rows) {
       const l = r.lines.starmaps;
       if (!l) continue;
+      compared++;
       const peak = Math.max(...remaining.map((q) => parseItems(q.itemsRequired).find((i) => i.item === r.item)?.quantity ?? 0));
       expect(l.peak).toBe(peak);
       expect(l.next).toBeGreaterThanOrEqual(l.now);
       expect(l.peak).toBeGreaterThanOrEqual(l.next);
     }
+    expect(compared).toBeGreaterThan(0);
   });
 
   it('counts held stock, never negative shortage, and flags nothing short when stocked', () => {
