@@ -1078,19 +1078,112 @@ describe('useSync auth actions and cleanup', () => {
     expect(h.upsertPayloads[0].user_id).toBe('u2');
   });
 
-  it('KNOWN LIMITATION: switching users without a sign-out seeds the new user\'s row from the previous user\'s in-memory data', async () => {
-    // KNOWN LIMITATION: the store is not cleared on a user change (follow-up decision
-    // pending), so u2 with no row gets u1's inventory uploaded as their first row. When
-    // that is changed, update this test to expect an empty/no upload instead.
+  it('switching users without a sign-out does not seed the new user\'s empty account from the previous user\'s data', async () => {
     h.session = { user: U1 };
+    h.rowOwner = 'u1';
     seedRow({ inventory: { Wood: 5 } });
     await mount();
+    expect(inv()).toEqual({ Wood: 5 });
     clearCalls();
     await fireAuth('SIGNED_IN', { user: { id: 'u2' } });
     await settle();
-    expect(count('update')).toBe(0);
+    expect(count('upsert') + count('update')).toBe(0);
+    expect(inv()).toEqual({});
+    expect(hook().syncStatus).toBe('idle');
+  });
+
+  it('switching users without a sign-out shows only the new user\'s saved data, none of the previous user\'s', async () => {
+    h.session = { user: U1 };
+    h.rowOwner = 'u1';
+    seedRow({ inventory: { Wood: 5 }, questStatuses: { Q1: 'active' } });
+    await mount();
+    const u2State = { ...full(), inventory: { Iron: 2 }, questStatuses: {} };
+    h.row = { state: u2State, updated_at: 'T-u2' };
+    h.rowOwner = 'u2';
+    clearCalls();
+    await fireAuth('SIGNED_IN', { user: { id: 'u2' } });
+    await settle();
+    expect(inv()).toEqual({ Iron: 2 });
+    expect(useStore.getState().questStatuses).toEqual({});
+    await tick(2000);
+    expect(count('update') + count('upsert')).toBe(0);
+    expect(h.row?.state?.inventory).toEqual({ Iron: 2 });
+  });
+
+  it('a different user signing in after a sign-out also starts from an empty store', async () => {
+    h.session = { user: U1 };
+    h.rowOwner = 'u1';
+    seedRow({ inventory: { Wood: 5 } });
+    await mount();
+    await fireAuth('SIGNED_OUT', null);
+    clearCalls();
+    await fireAuth('SIGNED_IN', { user: { id: 'u2' } });
+    await settle();
+    expect(count('upsert') + count('update')).toBe(0);
+    expect(inv()).toEqual({});
+  });
+
+  it('the same user signing out and back in keeps their data', async () => {
+    h.session = { user: U1 };
+    h.rowOwner = 'u1';
+    seedRow({ inventory: { Wood: 5 } });
+    await mount();
+    await fireAuth('SIGNED_OUT', null);
+    expect(inv()).toEqual({ Wood: 5 });
+    await fireAuth('SIGNED_IN', { user: U1 });
+    await settle();
+    expect(inv()).toEqual({ Wood: 5 });
+  });
+
+  it('a first sign-in still seeds an empty account from data already in memory', async () => {
+    h.session = null;
+    await mount();
+    await edit(() => useStore.getState().setInventoryItem('Apple', 2));
+    clearCalls();
+    await fireAuth('SIGNED_IN', { user: { id: 'u2' } });
+    await settle();
     expect(count('upsert')).toBe(1);
-    expect(h.upsertPayloads[0].user_id).toBe('u2');
-    expect(h.upsertPayloads[0].state.inventory).toEqual({ Wood: 5 });
+    expect(h.upsertPayloads[0].state.inventory).toEqual({ Apple: 2 });
+  });
+
+  it('a save cut off by a user switch does not leave the status on syncing when the new user has no row', async () => {
+    h.session = { user: U1 };
+    h.rowOwner = 'u1';
+    seedRow();
+    await mount();
+    const d = deferred();
+    h.deferUpdate = d.promise;
+    await edit(() => useStore.getState().setInventoryItem('Wood', 9));
+    await tick(2000);
+    expect(hook().syncStatus).toBe('syncing');
+    h.deferUpdate = null;
+    await fireAuth('SIGNED_IN', { user: { id: 'u2' } });
+    await settle();
+    d.release();
+    await settle();
+    expect(hook().syncStatus).toBe('idle');
+    expect(inv()).toEqual({});
+  });
+
+  it('a save still in flight for the previous user cannot change the new user\'s data or status', async () => {
+    h.session = { user: U1 };
+    h.rowOwner = 'u1';
+    seedRow();
+    await mount();
+    const d = deferred();
+    h.deferUpdate = d.promise;
+    await edit(() => useStore.getState().setInventoryItem('Wood', 9));
+    await tick(2000);
+    h.deferUpdate = null;
+    h.row = { state: { ...full(), inventory: { Iron: 2 } }, updated_at: 'T-u2' };
+    h.rowOwner = 'u2';
+    await fireAuth('SIGNED_IN', { user: { id: 'u2' } });
+    await settle();
+    expect(inv()).toEqual({ Iron: 2 });
+    d.release();
+    await settle();
+    expect(inv()).toEqual({ Iron: 2 });
+    expect(hook().syncStatus).toBe('synced');
+    expect(h.row?.state?.inventory).toEqual({ Iron: 2 });
   });
 });
