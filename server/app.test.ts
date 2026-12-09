@@ -202,3 +202,54 @@ describe('server', () => {
     });
   });
 });
+
+describe('createApp defaults', () => {
+  const servers: Server[] = [];
+  const realFetch = globalThis.fetch;
+
+  async function listen(opts: Partial<Parameters<typeof createApp>[0]> = {}) {
+    const app = createApp({ supabaseUrl: SUPABASE_URL, supabaseAnonKey: ANON, distDir, ...opts });
+    const server = await new Promise<Server>((resolve) => {
+      const s = app.listen(0, '127.0.0.1', () => resolve(s));
+    });
+    servers.push(server);
+    return `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+  }
+
+  afterEach(async () => {
+    vi.unstubAllGlobals();
+    for (const s of servers.splice(0)) {
+      s.closeAllConnections();
+      await new Promise<void>((resolve) => s.close(() => resolve()));
+    }
+  });
+
+  it('uses the global fetch, looked up when the request arrives', async () => {
+    const base = await listen(); // no fetch option
+    const supabase = vi.fn(async () => new Response(JSON.stringify({ state: {}, updated_at: 'now' }), { status: 200 }));
+    // Installed after createApp, so it only works if the lookup happens per call.
+    // Requests to the test server itself still go to the real fetch.
+    vi.stubGlobal('fetch', (input: Parameters<typeof fetch>[0], init?: RequestInit) =>
+      String(input).startsWith(SUPABASE_URL) ? supabase() : realFetch(input, init),
+    );
+    const res = await fetch(`${base}/api/widget`, { headers: { 'x-widget-key': KEY } });
+    expect(res.status).toBe(200);
+    expect(supabase).toHaveBeenCalledTimes(1);
+  });
+
+  it('gives each app its own rate limiter when none is passed in', async () => {
+    const a = await listen();
+    const b = await listen();
+    for (let i = 0; i < 30; i++) expect((await fetch(`${a}/api/widget`)).status).toBe(401);
+    expect((await fetch(`${a}/api/widget`)).status).toBe(429);
+    expect((await fetch(`${b}/api/widget`)).status).toBe(401);
+  });
+
+  it('uses a limiter passed in, so two apps can share one', async () => {
+    const limiter = createRateLimiter();
+    const a = await listen({ rateLimiter: limiter });
+    const b = await listen({ rateLimiter: limiter });
+    for (let i = 0; i < 30; i++) expect((await fetch(`${a}/api/widget`)).status).toBe(401);
+    expect((await fetch(`${b}/api/widget`)).status).toBe(429);
+  });
+});
