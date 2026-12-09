@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { applyGameQuests, questIdFrom, questIdResolver, readQuestLinks } from './gameQuests';
+import { applyGameQuests, questChangeLabel, questIdFrom, questIdResolver, questNameKey, readQuestLinks } from './gameQuests';
 
 const known = (id: string) => ['1', '2', '3', '4', '5', '635'].includes(id);
 
@@ -8,6 +8,16 @@ describe('questIdFrom', () => {
     expect(questIdFrom('https://farmrpg.com/quest.php?id=4133735&from=qc')).toBe('4133735');
     expect(questIdFrom('quest.php?id=635')).toBe('635');
     expect(questIdFrom('quest.php?from=qc&id=12')).toBe('12');
+  });
+  it('stops the id at a fragment', () => {
+    expect(questIdFrom('quest.php?id=44#top')).toBe('44');
+  });
+  it('accepts a 12-digit id but not a 13-digit one', () => {
+    expect(questIdFrom('quest.php?id=123456789012')).toBe('123456789012');
+    expect(questIdFrom('quest.php?id=1234567890123')).toBeNull();
+  });
+  it('does not mistake another parameter ending in id for the id', () => {
+    expect(questIdFrom('quest.php?xid=5')).toBeNull();
   });
   it('ignores other links', () => {
     expect(questIdFrom('questscomp.php')).toBeNull();
@@ -79,5 +89,34 @@ describe('questIdResolver', () => {
   it('is used by readQuestLinks', () => {
     const read = readQuestLinks([{ href: 'quest.php?id=29162513&from=qc', heading: 'Completed Requests (1)', name: 'Top Turkey' }], resolve);
     expect(read.completed).toEqual(['7547089']);
+  });
+});
+
+describe('questNameKey', () => {
+  it('ignores line breaks, case, extra spaces and curly apostrophes', () => {
+    expect(questNameKey("  The Baker’s<br/>Dozen  ")).toBe("the baker's dozen");
+    expect(questNameKey('A<BR>B<br />C')).toBe('a b c');
+    expect(questNameKey('‘Quoted’')).toBe("'quoted'");
+  });
+  it('makes names that differ only in those ways equal, but not different names', () => {
+    expect(questNameKey('Top  Turkey')).toBe(questNameKey('top turkey'));
+    expect(questNameKey('Top Turkey')).not.toBe(questNameKey('Top Turkeys'));
+  });
+  it('gives an empty key for blank text', () => {
+    expect(questNameKey('  <br/> ')).toBe('');
+  });
+});
+
+describe('questChangeLabel', () => {
+  it('lists both counts when both changed', () => {
+    expect(questChangeLabel(3, 2)).toBe('Quests: 3 completed, 2 active');
+  });
+  it('lists only the count that changed', () => {
+    expect(questChangeLabel(4, 0)).toBe('Quests: 4 completed');
+    expect(questChangeLabel(0, 1)).toBe('Quests: 1 active');
+  });
+  // Pins current output; callers should not show this label when both counts are 0.
+  it('has no counts when nothing changed', () => {
+    expect(questChangeLabel(0, 0)).toBe('Quests: ');
   });
 });
