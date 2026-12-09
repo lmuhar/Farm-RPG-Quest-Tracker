@@ -223,31 +223,34 @@ export function useSync() {
     return () => subscription.unsubscribe();
   }, [initUser]);
 
+  // Runs 2s after an edit (and after a reload was skipped because a save failed)
+  const autoSave = useCallback(() => {
+    saveTimerRef.current = null;
+    const u = userRef.current;
+    if (!u) return;
+    if (!loadedRef.current) {
+      // No successful read yet: never write. Join or retry the read; it merges these edits in.
+      void loadAndApply(u.id, false);
+      return;
+    }
+    const snap = snapshotState();
+    // Nothing changed since the last read or save: don't write
+    if (baseRef.current && same(snap, baseRef.current.state)) return;
+    savingRef.current = saveToCloud(u.id, snap);
+  }, [saveToCloud, loadAndApply]);
+
   // Debounced auto-save on every store change
   useEffect(() => {
     if (!user) return;
     const unsub = useStore.subscribe(() => {
       if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
-      saveTimerRef.current = setTimeout(() => {
-        saveTimerRef.current = null;
-        const u = userRef.current;
-        if (!u) return;
-        if (!loadedRef.current) {
-          // No successful read yet: never write. Join or retry the read; it merges these edits in.
-          void loadAndApply(u.id, false);
-          return;
-        }
-        const snap = snapshotState();
-        // Nothing changed since the last read or save: don't write
-        if (baseRef.current && same(snap, baseRef.current.state)) return;
-        savingRef.current = saveToCloud(u.id, snap);
-      }, 2000);
+      saveTimerRef.current = setTimeout(autoSave, 2000);
     });
     return () => {
       unsub();
       if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
     };
-  }, [user, saveToCloud, loadAndApply]);
+  }, [user, autoSave]);
 
   // Reload from the cloud without losing local edits: an edit still waiting for
   // its 2s save goes out first (the save merges with whatever changed elsewhere),
@@ -270,8 +273,23 @@ export function useSync() {
     // Signed out or switched user while waiting: nothing to reload for
     if (userRef.current?.id !== userId || genRef.current !== gen) return;
     if (onlyIfVisible && document.visibilityState !== 'visible') return;
+    // The save failed, or an edit was made while waiting for it: the app still has
+    // changes the cloud doesn't, and reloading now would replace them. Try once
+    // more to send them (the save merges with whatever changed elsewhere); if they
+    // still aren't saved, keep them and skip the reload.
+    const unsaved = () => loadedRef.current && baseRef.current !== null && !same(snapshotState(), baseRef.current.state);
+    if (unsaved()) {
+      savingRef.current = saveToCloud(userId, snapshotState());
+      await savingRef.current;
+      if (userRef.current?.id !== userId || genRef.current !== gen) return;
+      if (unsaved()) {
+        // Keep the edit and try again later without waiting for another edit
+        if (!saveTimerRef.current) saveTimerRef.current = setTimeout(autoSave, 2000);
+        return;
+      }
+    }
     await loadAndApply(userId, false);
-  }, [loadAndApply, saveToCloud]);
+  }, [loadAndApply, saveToCloud, autoSave]);
 
   // Pull latest when switching back to this tab (handles switching devices)
   useEffect(() => {
