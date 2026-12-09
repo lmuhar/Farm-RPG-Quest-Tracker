@@ -12,6 +12,7 @@ const h = vi.hoisted(() => {
     row: null as null | { state: Record<string, unknown> | null; updated_at: string },
     // The user who owns `row`; filters on any other user_id find nothing.
     rowOwner: 'u1',
+    sessionError: null as null | string,
     selectFilters: [] as Record<string, unknown>[],
     session: null as null | { user: { id: string } },
     failNext: null as null | { op: 'select' | 'update' | 'upsert'; message: string },
@@ -89,7 +90,10 @@ vi.mock('../lib/supabase', () => {
     supabase: {
       from: h.from,
       auth: {
-        getSession: async () => ({ data: { session: h.session } }),
+        getSession: async () => {
+          if (h.sessionError) throw new Error(h.sessionError);
+          return { data: { session: h.session } };
+        },
         onAuthStateChange: (cb: typeof h.authCb) => {
           h.authCb = cb;
           return { data: { subscription: { unsubscribe: h.unsubscribe } } };
@@ -197,8 +201,8 @@ beforeEach(() => {
   h.session = null;
   h.failNext = null;
   h.rowOwner = 'u1';
+  h.sessionError = null;
   h.beforeUpdate = null;
-  h.rowOwner = 'u1';
   h.selectFilters.length = 0;
   h.deferSelect = null;
   h.deferUpdate = null;
@@ -295,7 +299,7 @@ describe('useSync initial load', () => {
     expect(hook().lastSynced?.getTime()).toBe(NOW.getTime());
   });
 
-  it('on a load error with an empty store: writes nothing and stays idle', async () => {
+  it('on a load error with an empty store: shows an error, writes nothing and still finishes loading', async () => {
     h.session = { user: U1 };
     seedRow({ inventory: { Wood: 5 } });
     h.failNext = { op: 'select', message: 'network down' };
@@ -303,28 +307,36 @@ describe('useSync initial load', () => {
     expect(count('upsert')).toBe(0);
     expect(count('update')).toBe(0);
     expect(h.row?.state?.inventory).toEqual({ Wood: 5 });
-    expect(hook().syncStatus).toBe('idle');
+    expect(hook().syncStatus).toBe('error');
+    expect(errorSpy).toHaveBeenCalledWith('[sync] load error:', 'network down');
     expect(hook().initialLoadDone).toBe(true);
   });
 
-  it('BUG: a transient load error with local data upserts over the real cloud row', async () => {
-    // BUG: loadAndApply treats ANY select error as "no row", so base stays null and
-    // the local snapshot is upserted over the existing cloud data. Update this test
-    // when fixed (expected: no write, row keeps { Wood: 5 }).
+  it('a transient load error with local data never writes and keeps the local data on screen', async () => {
     useStore.getState().setInventoryItem('Egg', 2);
     h.session = { user: U1 };
     seedRow({ inventory: { Wood: 5 } });
     h.failNext = { op: 'select', message: 'network down' };
     await mount();
-    expect(count('upsert')).toBe(1);
-    expect(h.row?.state?.inventory).toEqual({ Egg: 2 });
+    expect(count('upsert')).toBe(0);
+    expect(count('update')).toBe(0);
+    expect(h.row?.state?.inventory).toEqual({ Wood: 5 });
+    expect(inv()).toEqual({ Egg: 2 });
+    expect(hook().syncStatus).toBe('error');
+    expect(hook().initialLoadDone).toBe(true);
   });
 
-  it('BUG: an edit made while the initial load is still slow upserts over the cloud row', async () => {
-    // BUG: the auto-save subscription starts as soon as the user is set, before the first
-    // read resolves. With baseRef still null the 2s save is an upsert that overwrites the
-    // real cloud row, and the late load then hits a row holding local data. Update this test
-    // when fixed (expected: no write before the load completes).
+  it('a non-"no rows" load error with no row at all still does not seed the cloud', async () => {
+    useStore.getState().setInventoryItem('Egg', 2);
+    h.session = { user: U1 };
+    h.failNext = { op: 'select', message: 'network down' };
+    await mount();
+    expect(count('upsert')).toBe(0);
+    expect(h.row).toBeNull();
+    expect(hook().syncStatus).toBe('error');
+  });
+
+  it('an edit made during a slow initial load is merged onto the saved row, then saved as an update', async () => {
     h.session = { user: U1 };
     seedRow({ inventory: { Wood: 5 } });
     const d = deferred();
@@ -332,10 +344,159 @@ describe('useSync initial load', () => {
     await mount();
     await edit(() => useStore.getState().setInventoryItem('Egg', 2));
     await tick(2000);
-    expect(count('upsert')).toBe(1);
-    expect(h.row?.state?.inventory).toEqual({ Egg: 2 });
+    expect(count('upsert')).toBe(0);
+    expect(count('update')).toBe(0);
+    expect(count('select')).toBe(1);
     d.release();
     await settle();
+    expect(inv()).toEqual({ Wood: 5, Egg: 2 });
+    await tick(2000);
+    expect(count('update')).toBe(1);
+    expect(count('upsert')).toBe(0);
+    expect(h.updateFilters[0]).toEqual({ user_id: 'u1', updated_at: T0 });
+    expect(h.row?.state?.inventory).toEqual({ Wood: 5, Egg: 2 });
+  });
+
+  it('recovers via pullNow after a failed first read: cloud wins over pre-sign-in data, then saves normally', async () => {
+    useStore.getState().setInventoryItem('Egg', 2);
+    h.session = { user: U1 };
+    seedRow({ inventory: { Wood: 5 } });
+    h.failNext = { op: 'select', message: 'network down' };
+    await mount();
+    await act(async () => hook().pullNow());
+    await settle();
+    expect(inv()).toEqual({ Wood: 5 });
+    expect(hook().syncStatus).toBe('synced');
+    await tick(5000);
+    expect(count('update')).toBe(0);
+    expect(count('upsert')).toBe(0);
+    await edit(() => useStore.getState().setInventoryItem('Apple', 1));
+    await tick(2000);
+    expect(count('update')).toBe(1);
+    expect(h.updateFilters[0]).toEqual({ user_id: 'u1', updated_at: T0 });
+    expect(h.row?.state?.inventory).toEqual({ Wood: 5, Apple: 1 });
+  });
+
+  it('keeps edits made during a failed load and merges them in when pullNow recovers', async () => {
+    h.session = { user: U1 };
+    seedRow({ inventory: { Wood: 5 } });
+    h.failNext = { op: 'select', message: 'network down' };
+    await mount();
+    await edit(() => useStore.getState().setInventoryItem('Apple', 1));
+    h.failNext = { op: 'select', message: 'still down' };
+    await tick(2000);
+    expect(count('select')).toBe(2);
+    expect(count('update') + count('upsert')).toBe(0);
+    expect(hook().syncStatus).toBe('error');
+    await act(async () => hook().pullNow());
+    await settle();
+    expect(inv()).toEqual({ Wood: 5, Apple: 1 });
+    await tick(2000);
+    expect(count('update')).toBe(1);
+    expect(h.row?.state?.inventory).toEqual({ Wood: 5, Apple: 1 });
+  });
+
+  it('the next edit retries the failed read by itself, then saves the merged result', async () => {
+    h.session = { user: U1 };
+    seedRow({ inventory: { Wood: 5 } });
+    h.failNext = { op: 'select', message: 'network down' };
+    await mount();
+    await edit(() => useStore.getState().setInventoryItem('Apple', 1));
+    await tick(2000);
+    expect(count('select')).toBe(2);
+    expect(count('update') + count('upsert')).toBe(0);
+    expect(inv()).toEqual({ Wood: 5, Apple: 1 });
+    await tick(2000);
+    expect(count('update')).toBe(1);
+    expect(h.row?.state?.inventory).toEqual({ Wood: 5, Apple: 1 });
+  });
+
+  it('recovers via a tab switch after a failed first read: applies the row and writes nothing', async () => {
+    h.session = { user: U1 };
+    seedRow({ inventory: { Wood: 5 } });
+    h.failNext = { op: 'select', message: 'network down' };
+    await mount();
+    await fireVisibility();
+    expect(inv()).toEqual({ Wood: 5 });
+    expect(hook().syncStatus).toBe('synced');
+    await tick(5000);
+    expect(count('update') + count('upsert')).toBe(0);
+  });
+
+  it('after a failed read that turns out to have no row, a later pullNow seeds the cloud', async () => {
+    useStore.getState().setInventoryItem('Egg', 2);
+    h.session = { user: U1 };
+    h.failNext = { op: 'select', message: 'network down' };
+    await mount();
+    expect(count('upsert')).toBe(0);
+    await act(async () => hook().pullNow());
+    await settle();
+    expect(count('upsert')).toBe(1);
+    expect(h.upsertPayloads[0].user_id).toBe('u1');
+    expect(h.upsertPayloads[0].state.inventory).toEqual({ Egg: 2 });
+    expect(hook().syncStatus).toBe('synced');
+  });
+
+  it('skips the hidden-tab flush before the first successful read', async () => {
+    h.session = { user: U1 };
+    seedRow({ inventory: { Wood: 5 } });
+    h.failNext = { op: 'select', message: 'network down' };
+    await mount();
+    await edit(() => useStore.getState().setInventoryItem('Apple', 1));
+    setVisibility('hidden');
+    await fireVisibility();
+    expect(count('update') + count('upsert')).toBe(0);
+    expect(count('select')).toBe(1);
+  });
+
+  it('signing out during a slow load: the late read writes nothing (no row)', async () => {
+    useStore.getState().setInventoryItem('Egg', 2);
+    h.session = { user: U1 };
+    const d = deferred();
+    h.deferSelect = d.promise;
+    await mount();
+    await fireAuth('SIGNED_OUT', null);
+    d.release();
+    await settle();
+    expect(count('upsert') + count('update')).toBe(0);
+    expect(h.row).toBeNull();
+  });
+
+  it('signing out during a slow load: the late read is not applied (row exists)', async () => {
+    useStore.getState().setInventoryItem('Egg', 2);
+    h.session = { user: U1 };
+    seedRow({ inventory: { Wood: 5 } });
+    const d = deferred();
+    h.deferSelect = d.promise;
+    await mount();
+    await fireAuth('SIGNED_OUT', null);
+    d.release();
+    await settle();
+    expect(inv()).toEqual({ Egg: 2 });
+    expect(count('upsert') + count('update')).toBe(0);
+  });
+
+  it('pullNow during a slow initial load shares the read', async () => {
+    h.session = { user: U1 };
+    seedRow({ inventory: { Wood: 5 } });
+    const d = deferred();
+    h.deferSelect = d.promise;
+    await mount();
+    await act(async () => hook().pullNow());
+    d.release();
+    await settle();
+    expect(count('select')).toBe(1);
+    expect(inv()).toEqual({ Wood: 5 });
+  });
+
+  it('a rejected getSession finishes loading signed out and logs a session error', async () => {
+    h.sessionError = 'boom';
+    await mount();
+    expect(hook().initialLoadDone).toBe(true);
+    expect(hook().authLoading).toBe(false);
+    expect(hook().user).toBeNull();
+    expect(errorSpy).toHaveBeenCalledWith('[sync] session error:', 'boom');
+    expect(h.from).not.toHaveBeenCalled();
   });
 
   it('treats a row whose state is null as missing (empty store: no write)', async () => {
@@ -614,8 +775,15 @@ describe('useSync auth actions and cleanup', () => {
     expect(h.from).not.toHaveBeenCalled();
   });
 
-  // BUG: baseRef is not reset when onAuthStateChange reports a different user without a
-  // sign-out, so the new user's first save is filtered on the previous user's base. Turn this
-  // into a real test when fixed.
-  it.todo('switching users via onAuthStateChange without a sign-out should reset baseRef (currently it keeps the previous user\'s base)');
+  it('switching users without a sign-out starts fresh: no write filtered on the old user, first save is an upsert for the new one', async () => {
+    await mountSignedIn();
+    await fireAuth('SIGNED_IN', { user: { id: 'u2' } });
+    await settle();
+    expect(count('upsert') + count('update')).toBe(0);
+    await edit(() => useStore.getState().setInventoryItem('Apple', 1));
+    await tick(2000);
+    expect(count('update')).toBe(0);
+    expect(count('upsert')).toBe(1);
+    expect(h.upsertPayloads[0].user_id).toBe('u2');
+  });
 });
