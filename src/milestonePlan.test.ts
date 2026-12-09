@@ -585,14 +585,6 @@ describe('buildLocationGuide at locations with drops', () => {
     expect(again!.source).not.toBe('mastery');
   });
 
-  it('gives items with no mastery a null difficulty, progress and zero target', () => {
-    const noMastery = guides.flatMap(({ guide }) => guide.slots).find((s) => !masteries.some((m) => m.name === s.item));
-    if (!noMastery) return; // none today: the guide only ever lists masteries in the current data
-    expect(noMastery.difficulty).toBeNull();
-    expect(noMastery.progress).toBeNull();
-    expect(noMastery.target).toBe(0);
-  });
-
   it('never repeats an item, and puts a sub-line ahead of the line it feeds when that line has a slot', () => {
     for (const { guide } of feedable) {
       const items = guide.slots.map((s) => s.item);
