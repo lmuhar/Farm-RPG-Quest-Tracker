@@ -51,6 +51,18 @@ export function useSync() {
   // Saves only go through if the row still has that timestamp.
   const baseRef = useRef<{ state: Json; updatedAt: string } | null>(null);
   const savingRef = useRef<Promise<void> | null>(null);
+  // True once a read of this user's row has succeeded (a row found, or genuinely
+  // none). Nothing is written to the cloud before that, so a failed or slow read
+  // can never lead to the local state overwriting saved data.
+  const loadedRef = useRef(false);
+  // The store as it was when loading for this user began: the base for edits made
+  // before the first successful read, so they can be merged onto the saved row.
+  const localBaseRef = useRef<Json | null>(null);
+  // The read under way, so overlapping loads (pullNow, tab switch, retry) share it.
+  const loadingRef = useRef<{ userId: string; promise: Promise<void> } | null>(null);
+  // Bumped whenever the signed-in user changes or signs out, so a read that
+  // started before that can never be applied afterwards (even for the same user).
+  const genRef = useRef(0);
 
   const saveToCloud = useCallback(async (userId: string, state: AppState) => {
     setSyncStatus('syncing');
@@ -95,31 +107,65 @@ export function useSync() {
     }
   }, []);
 
-  const loadAndApply = useCallback(async (userId: string, migrateIfEmpty: boolean) => {
-    const { data, error } = await supabase
-      .from('user_data')
-      .select('state, updated_at')
-      .eq('user_id', userId)
-      .single();
+  const loadAndApply = useCallback((userId: string, migrateIfEmpty: boolean): Promise<void> => {
+    if (loadingRef.current?.userId === userId) return loadingRef.current.promise;
+    const gen = genRef.current;
+    const promise: Promise<void> = (async () => {
+      try {
+        const { data, error } = await supabase
+          .from('user_data')
+          .select('state, updated_at')
+          .eq('user_id', userId)
+          .single();
+        if (userRef.current?.id !== userId || genRef.current !== gen) return; // signed out or switched user while reading
 
-    if (!error && data?.state) {
-      baseRef.current = { state: data.state as Json, updatedAt: data.updated_at as string };
-      useStore.getState().importState(data.state as AppState);
-      setSyncStatus('synced');
-      setLastSynced(new Date());
-    } else if (migrateIfEmpty) {
-      // First sign-in with no existing cloud row yet: seed it from whatever is
-      // currently in the in-memory store (this session only — never a browser
-      // storage read). Only runs when Supabase has nothing for this user, so
-      // it can't clobber real cloud data.
-      const local = snapshotState();
-      const hasData =
-        Object.keys(local.questStatuses).length > 0 ||
-        Object.keys(local.inventory).length > 0;
-      if (hasData) {
-        await saveToCloud(userId, local);
+        // Only PGRST116 means "no row". Any other error is a failed read, which
+        // must not be mistaken for an empty account: write nothing, stay unloaded.
+        if (error && error.code !== 'PGRST116') {
+          console.error('[sync] load error:', error.message);
+          setSyncStatus('error');
+          return;
+        }
+
+        const wasLoaded = loadedRef.current;
+        if (!error && data?.state) {
+          const remote = data.state as Json;
+          const local = snapshotState() as unknown as Json;
+          const pre = localBaseRef.current;
+          // Edits made before the first successful read go on top of the saved row
+          const next = !wasLoaded && pre && !same(local, pre) ? mergeStates(pre, local, remote) : remote;
+          useStore.getState().importState(next as unknown as AppState);
+          // Only now is this user's row known and applied, so saving may begin. If the
+          // merge or import above threw, saving stays off and the next read retries.
+          baseRef.current = { state: remote, updatedAt: data.updated_at as string };
+          loadedRef.current = true;
+          setSyncStatus('synced');
+          setLastSynced(new Date());
+        } else {
+          loadedRef.current = true;
+          if (migrateIfEmpty || !wasLoaded) {
+            // First sign-in with no existing cloud row yet: seed it from whatever is
+            // currently in the in-memory store (this session only — never a browser
+            // storage read). Only runs when Supabase has nothing for this user, so
+            // it can't clobber real cloud data.
+            const local = snapshotState();
+            const hasData =
+              Object.keys(local.questStatuses).length > 0 ||
+              Object.keys(local.inventory).length > 0;
+            if (hasData) {
+              await saveToCloud(userId, local);
+            }
+          }
+        }
+      } catch (e) {
+        console.error('[sync] load error:', (e as Error).message);
+        if (userRef.current?.id === userId && genRef.current === gen) setSyncStatus('error');
       }
-    }
+    })();
+    loadingRef.current = { userId, promise };
+    // Cleared after the entry is stored, so a throw before the first await can't leave it stuck
+    void promise.then(() => { if (loadingRef.current?.promise === promise) loadingRef.current = null; });
+    return promise;
   }, [saveToCloud]);
 
   const initUser = useCallback(async (signedInUser: User) => {
@@ -133,6 +179,12 @@ export function useSync() {
     }
     initializedRef.current = true;
     userRef.current = signedInUser;
+    genRef.current++;
+    loadingRef.current = null;
+    baseRef.current = null; // never filter a save on another user's row
+    loadedRef.current = false;
+    localBaseRef.current = snapshotState() as unknown as Json;
+    if (saveTimerRef.current) { clearTimeout(saveTimerRef.current); saveTimerRef.current = null; }
     setUser(signedInUser);
     const p = loadAndApply(signedInUser.id, true);
     initUserPromiseRef.current = p;
@@ -141,11 +193,15 @@ export function useSync() {
 
   // Auth state listener
   useEffect(() => {
-    supabase.auth.getSession().then(async ({ data: { session } }) => {
-      if (session?.user) await initUser(session.user);
-      setAuthLoading(false);
-      setInitialLoadDone(true);
-    });
+    supabase.auth.getSession()
+      .then(async ({ data: { session } }) => {
+        if (session?.user) await initUser(session.user);
+      })
+      .catch((e) => console.error('[sync] session error:', (e as Error).message))
+      .finally(() => {
+        setAuthLoading(false);
+        setInitialLoadDone(true);
+      });
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       if (session?.user) {
@@ -154,6 +210,10 @@ export function useSync() {
         setUser(null);
         userRef.current = null;
         baseRef.current = null;
+        genRef.current++;
+        loadedRef.current = false;
+        localBaseRef.current = null;
+        loadingRef.current = null;
         initializedRef.current = false;
         setSyncStatus('idle');
         setAuthLoading(false);
@@ -170,18 +230,24 @@ export function useSync() {
       if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
       saveTimerRef.current = setTimeout(() => {
         saveTimerRef.current = null;
-        if (!userRef.current) return;
+        const u = userRef.current;
+        if (!u) return;
+        if (!loadedRef.current) {
+          // No successful read yet: never write. Join or retry the read; it merges these edits in.
+          void loadAndApply(u.id, false);
+          return;
+        }
         const snap = snapshotState();
         // Nothing changed since the last read or save: don't write
         if (baseRef.current && same(snap, baseRef.current.state)) return;
-        savingRef.current = saveToCloud(userRef.current.id, snap);
+        savingRef.current = saveToCloud(u.id, snap);
       }, 2000);
     });
     return () => {
       unsub();
       if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
     };
-  }, [user, saveToCloud]);
+  }, [user, saveToCloud, loadAndApply]);
 
   // Pull latest when switching back to this tab (handles switching devices)
   useEffect(() => {
@@ -194,8 +260,10 @@ export function useSync() {
       if (saveTimerRef.current) {
         clearTimeout(saveTimerRef.current);
         saveTimerRef.current = null;
-        const snap = snapshotState();
-        if (!baseRef.current || !same(snap, baseRef.current.state)) savingRef.current = saveToCloud(userId, snap);
+        if (loadedRef.current) {
+          const snap = snapshotState();
+          if (!baseRef.current || !same(snap, baseRef.current.state)) savingRef.current = saveToCloud(userId, snap);
+        }
       }
       // Let a save that's under way finish first, or the reload could put the
       // old counts back in the app and the next save would write them out again
@@ -219,6 +287,10 @@ export function useSync() {
     setUser(null);
     userRef.current = null;
     baseRef.current = null;
+    genRef.current++;
+    loadedRef.current = false;
+    localBaseRef.current = null;
+    loadingRef.current = null;
     initializedRef.current = false;
     setSyncStatus('idle');
   }, []);
