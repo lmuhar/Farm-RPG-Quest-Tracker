@@ -15,7 +15,7 @@ const h = vi.hoisted(() => {
     sessionError: null as null | string,
     selectFilters: [] as Record<string, unknown>[],
     session: null as null | { user: { id: string } },
-    failNext: null as null | { op: 'select' | 'update' | 'upsert'; message: string },
+    failNext: null as null | { op: 'select' | 'update' | 'insert'; message: string },
     beforeUpdate: null as null | (() => void),
     deferSelect: null as null | Promise<void>,
     deferUpdate: null as null | Promise<void>,
@@ -23,12 +23,12 @@ const h = vi.hoisted(() => {
     log: [] as string[],
     updatePayloads: [] as { state: Record<string, unknown>; updated_at: string }[],
     updateFilters: [] as Record<string, unknown>[],
-    upsertPayloads: [] as { user_id: string; state: Record<string, unknown>; updated_at: string }[],
+    insertPayloads: [] as { user_id: string; state: Record<string, unknown>; updated_at: string }[],
     unsubscribe: vi.fn(),
     from: vi.fn(),
     signInWithOAuth: vi.fn(),
     signOut: vi.fn(),
-    take(op: 'select' | 'update' | 'upsert'): string | null {
+    take(op: 'select' | 'update' | 'insert'): string | null {
       if (m.failNext?.op !== op) return null;
       const message = m.failNext.message;
       m.failNext = null;
@@ -39,11 +39,12 @@ const h = vi.hoisted(() => {
 });
 
 vi.mock('../lib/supabase', () => {
-  const upsert = async (payload: { user_id: string; state: Record<string, unknown>; updated_at: string }) => {
-    h.log.push('upsert');
-    h.upsertPayloads.push(payload);
-    const fail = h.take('upsert');
+  const insert = async (payload: { user_id: string; state: Record<string, unknown>; updated_at: string }) => {
+    h.log.push('insert');
+    h.insertPayloads.push(payload);
+    const fail = h.take('insert');
     if (fail) return { error: { message: fail } };
+    if (h.row && h.rowOwner === payload.user_id) return { error: { code: '23505', message: 'duplicate key value' } };
     h.row = { state: structuredClone(payload.state), updated_at: payload.updated_at };
     h.rowOwner = payload.user_id;
     return { error: null };
@@ -88,7 +89,7 @@ vi.mock('../lib/supabase', () => {
       },
     }),
   });
-  h.from.mockImplementation(() => ({ upsert, update, select }));
+  h.from.mockImplementation(() => ({ insert, update, select }));
   return {
     supabase: {
       from: h.from,
@@ -165,7 +166,7 @@ const clearCalls = () => {
   h.log.length = 0;
   h.updatePayloads.length = 0;
   h.updateFilters.length = 0;
-  h.upsertPayloads.length = 0;
+  h.insertPayloads.length = 0;
   h.selectFilters.length = 0;
   h.from.mockClear();
 };
@@ -249,7 +250,7 @@ describe('useSync initial load', () => {
     expect(hook().lastSynced?.getTime()).toBe(NOW.getTime());
     expect(hook().user?.id).toBe('u1');
     expect(hook().initialLoadDone).toBe(true);
-    expect(count('upsert')).toBe(0);
+    expect(count('insert')).toBe(0);
   });
 
   it('keeps initialLoadDone false until the cloud read has resolved', async () => {
@@ -283,7 +284,7 @@ describe('useSync initial load', () => {
   it('with no row and an empty local store: writes nothing and stays idle', async () => {
     h.session = { user: U1 };
     await mount();
-    expect(count('upsert')).toBe(0);
+    expect(count('insert')).toBe(0);
     expect(count('update')).toBe(0);
     expect(hook().syncStatus).toBe('idle');
     expect(h.row).toBeNull();
@@ -293,10 +294,10 @@ describe('useSync initial load', () => {
     useStore.getState().setInventoryItem('Egg', 2);
     h.session = { user: U1 };
     await mount();
-    expect(h.upsertPayloads).toHaveLength(1);
-    expect(h.upsertPayloads[0].user_id).toBe('u1');
-    expect(h.upsertPayloads[0].state.inventory).toEqual({ Egg: 2 });
-    expect(h.upsertPayloads[0].updated_at).toBe(NOW.toISOString());
+    expect(h.insertPayloads).toHaveLength(1);
+    expect(h.insertPayloads[0].user_id).toBe('u1');
+    expect(h.insertPayloads[0].state.inventory).toEqual({ Egg: 2 });
+    expect(h.insertPayloads[0].updated_at).toBe(NOW.toISOString());
     expect(h.row?.state?.inventory).toEqual({ Egg: 2 });
     expect(hook().syncStatus).toBe('synced');
     expect(hook().lastSynced?.getTime()).toBe(NOW.getTime());
@@ -307,7 +308,7 @@ describe('useSync initial load', () => {
     seedRow({ inventory: { Wood: 5 } });
     h.failNext = { op: 'select', message: 'network down' };
     await mount();
-    expect(count('upsert')).toBe(0);
+    expect(count('insert')).toBe(0);
     expect(count('update')).toBe(0);
     expect(h.row?.state?.inventory).toEqual({ Wood: 5 });
     expect(hook().syncStatus).toBe('error');
@@ -321,7 +322,7 @@ describe('useSync initial load', () => {
     seedRow({ inventory: { Wood: 5 } });
     h.failNext = { op: 'select', message: 'network down' };
     await mount();
-    expect(count('upsert')).toBe(0);
+    expect(count('insert')).toBe(0);
     expect(count('update')).toBe(0);
     expect(h.row?.state?.inventory).toEqual({ Wood: 5 });
     expect(inv()).toEqual({ Egg: 2 });
@@ -334,7 +335,7 @@ describe('useSync initial load', () => {
     h.session = { user: U1 };
     h.failNext = { op: 'select', message: 'network down' };
     await mount();
-    expect(count('upsert')).toBe(0);
+    expect(count('insert')).toBe(0);
     expect(h.row).toBeNull();
     expect(hook().syncStatus).toBe('error');
   });
@@ -347,7 +348,7 @@ describe('useSync initial load', () => {
     await mount();
     await edit(() => useStore.getState().setInventoryItem('Egg', 2));
     await tick(2000);
-    expect(count('upsert')).toBe(0);
+    expect(count('insert')).toBe(0);
     expect(count('update')).toBe(0);
     expect(count('select')).toBe(1);
     d.release();
@@ -355,7 +356,7 @@ describe('useSync initial load', () => {
     expect(inv()).toEqual({ Wood: 5, Egg: 2 });
     await tick(2000);
     expect(count('update')).toBe(1);
-    expect(count('upsert')).toBe(0);
+    expect(count('insert')).toBe(0);
     expect(h.updateFilters[0]).toEqual({ user_id: 'u1', updated_at: T0 });
     expect(h.row?.state?.inventory).toEqual({ Wood: 5, Egg: 2 });
   });
@@ -372,7 +373,7 @@ describe('useSync initial load', () => {
     expect(hook().syncStatus).toBe('synced');
     await tick(5000);
     expect(count('update')).toBe(0);
-    expect(count('upsert')).toBe(0);
+    expect(count('insert')).toBe(0);
     await edit(() => useStore.getState().setInventoryItem('Apple', 1));
     await tick(2000);
     expect(count('update')).toBe(1);
@@ -389,7 +390,7 @@ describe('useSync initial load', () => {
     h.failNext = { op: 'select', message: 'still down' };
     await tick(2000);
     expect(count('select')).toBe(2);
-    expect(count('update') + count('upsert')).toBe(0);
+    expect(count('update') + count('insert')).toBe(0);
     expect(hook().syncStatus).toBe('error');
     await act(async () => hook().pullNow());
     await settle();
@@ -407,7 +408,7 @@ describe('useSync initial load', () => {
     await edit(() => useStore.getState().setInventoryItem('Apple', 1));
     await tick(2000);
     expect(count('select')).toBe(2);
-    expect(count('update') + count('upsert')).toBe(0);
+    expect(count('update') + count('insert')).toBe(0);
     expect(inv()).toEqual({ Wood: 5, Apple: 1 });
     await tick(2000);
     expect(count('update')).toBe(1);
@@ -423,7 +424,7 @@ describe('useSync initial load', () => {
     expect(inv()).toEqual({ Wood: 5 });
     expect(hook().syncStatus).toBe('synced');
     await tick(5000);
-    expect(count('update') + count('upsert')).toBe(0);
+    expect(count('update') + count('insert')).toBe(0);
   });
 
   it('after a failed read that turns out to have no row, a later pullNow seeds the cloud', async () => {
@@ -431,12 +432,12 @@ describe('useSync initial load', () => {
     h.session = { user: U1 };
     h.failNext = { op: 'select', message: 'network down' };
     await mount();
-    expect(count('upsert')).toBe(0);
+    expect(count('insert')).toBe(0);
     await act(async () => hook().pullNow());
     await settle();
-    expect(count('upsert')).toBe(1);
-    expect(h.upsertPayloads[0].user_id).toBe('u1');
-    expect(h.upsertPayloads[0].state.inventory).toEqual({ Egg: 2 });
+    expect(count('insert')).toBe(1);
+    expect(h.insertPayloads[0].user_id).toBe('u1');
+    expect(h.insertPayloads[0].state.inventory).toEqual({ Egg: 2 });
     expect(hook().syncStatus).toBe('synced');
   });
 
@@ -448,7 +449,7 @@ describe('useSync initial load', () => {
     await edit(() => useStore.getState().setInventoryItem('Apple', 1));
     setVisibility('hidden');
     await fireVisibility();
-    expect(count('update') + count('upsert')).toBe(0);
+    expect(count('update') + count('insert')).toBe(0);
     expect(count('select')).toBe(1);
   });
 
@@ -461,7 +462,7 @@ describe('useSync initial load', () => {
     await fireAuth('SIGNED_OUT', null);
     d.release();
     await settle();
-    expect(count('upsert') + count('update')).toBe(0);
+    expect(count('insert') + count('update')).toBe(0);
     expect(h.row).toBeNull();
   });
 
@@ -476,7 +477,7 @@ describe('useSync initial load', () => {
     d.release();
     await settle();
     expect(inv()).toEqual({ Egg: 2 });
-    expect(count('upsert') + count('update')).toBe(0);
+    expect(count('insert') + count('update')).toBe(0);
   });
 
   it('pullNow during a slow initial load shares the read', async () => {
@@ -506,7 +507,7 @@ describe('useSync initial load', () => {
     h.session = { user: U1 };
     h.row = { state: null, updated_at: T0 };
     await mount();
-    expect(count('upsert')).toBe(0);
+    expect(count('insert')).toBe(0);
     expect(hook().syncStatus).toBe('idle');
   });
 
@@ -515,7 +516,7 @@ describe('useSync initial load', () => {
     useStore.getState().setInventoryItem('Egg', 2);
     h.row = { state: null, updated_at: T0 };
     await mount();
-    expect(count('upsert')).toBe(1);
+    expect(count('insert')).toBe(1);
     expect(h.row?.state?.inventory).toEqual({ Egg: 2 });
   });
 });
@@ -535,7 +536,7 @@ describe('useSync saving', () => {
     expect(h.updatePayloads[0].state.inventory).toEqual({ Apple: 3 });
     expect(h.updateFilters[0]).toEqual({ user_id: 'u1', updated_at: T0 });
     expect(h.row?.state?.inventory).toEqual({ Apple: 3 });
-    expect(count('upsert')).toBe(0);
+    expect(count('insert')).toBe(0);
   });
 
   it('shows syncing while the write is pending, then synced, and chains the next save on the new timestamp', async () => {
@@ -566,7 +567,7 @@ describe('useSync saving', () => {
     expect(inv()).toEqual({});
     await tick(5000);
     expect(count('update')).toBe(0);
-    expect(count('upsert')).toBe(0);
+    expect(count('insert')).toBe(0);
   });
 
   it('on a conflict: re-reads, merges base/local/remote, retries and keeps both sides', async () => {
@@ -636,10 +637,10 @@ describe('useSync saving', () => {
     expect(h.row?.updated_at).toBe(T0);
   });
 
-  it('reports an error when the first-time upsert fails', async () => {
+  it('reports an error when the first-time insert fails', async () => {
     useStore.getState().setInventoryItem('Egg', 2);
     h.session = { user: U1 };
-    h.failNext = { op: 'upsert', message: 'denied' };
+    h.failNext = { op: 'insert', message: 'denied' };
     await mount();
     expect(hook().syncStatus).toBe('error');
     expect(errorSpy).toHaveBeenCalledWith('[sync] save error:', 'denied');
@@ -657,7 +658,7 @@ describe('useSync saving', () => {
     expect(count('update')).toBe(2);
     await tick(2000);
     expect(count('update')).toBe(2);
-    expect(count('upsert')).toBe(0);
+    expect(count('insert')).toBe(0);
   });
 
   it('never saves while signed out', async () => {
@@ -729,7 +730,7 @@ describe('useSync auth actions and cleanup', () => {
     expect(inv()).toEqual({ Apple: 3 });
     await tick(5000);
     expect(count('update')).toBe(1);
-    expect(count('upsert')).toBe(0);
+    expect(count('insert')).toBe(0);
   });
 
   it('pullNow right after an edit merges with a change made on another device', async () => {
@@ -772,7 +773,7 @@ describe('useSync auth actions and cleanup', () => {
     await edit(() => useStore.getState().setInventoryItem('Apple', 1));
     await act(async () => hook().pullNow());
     await settle();
-    expect(count('update') + count('upsert')).toBe(0);
+    expect(count('update') + count('insert')).toBe(0);
     expect(count('select')).toBe(2);
     expect(inv()).toEqual({ Wood: 5, Apple: 1 });
   });
@@ -862,6 +863,57 @@ describe('useSync auth actions and cleanup', () => {
     d.release();
     await settle();
     expect(count('select')).toBe(0);
+  });
+
+  it('no row at load, then another device creates one: the first save merges onto it instead of overwriting it', async () => {
+    h.session = { user: U1 };
+    await mount();
+    expect(h.row).toBeNull();
+    // Another device (or the extension) creates the row after this tab's read
+    h.row = { state: { ...full(), inventory: { Wood: 5 }, masteryLevels: { Fishing: 3 } }, updated_at: 'T-other' };
+    h.rowOwner = 'u1';
+    clearCalls();
+    await edit(() => useStore.getState().setInventoryItem('Apple', 3));
+    await tick(2000);
+    expect(h.log).toEqual(['insert', 'select', 'update']);
+    expect(h.updateFilters[0]).toEqual({ user_id: 'u1', updated_at: 'T-other' });
+    expect(h.row?.state?.inventory).toEqual({ Wood: 5, Apple: 3 });
+    expect(h.row?.state?.masteryLevels).toEqual({ Fishing: 3 });
+    expect(inv()).toEqual({ Wood: 5, Apple: 3 });
+    expect(hook().syncStatus).toBe('synced');
+  });
+
+  it('seeding an empty account does not overwrite a row another device created between the read and the insert (the saved row wins over pre-sign-in data)', async () => {
+    useStore.getState().setInventoryItem('Egg', 2);
+    h.session = { user: U1 };
+    const d = deferred();
+    h.deferSelect = d.promise;
+    await mount();
+    h.row = { state: { ...full(), inventory: { Wood: 5 } }, updated_at: 'T-other' };
+    h.rowOwner = 'u1';
+    h.deferSelect = null;
+    d.release();
+    await settle();
+    expect(h.row?.state?.inventory).toEqual({ Wood: 5 });
+    expect(inv()).toEqual({ Wood: 5 });
+    expect(hook().syncStatus).toBe('synced');
+  });
+
+  it('no row at load and the first save fails: Pull latest keeps the edit even if another device created a row meanwhile', async () => {
+    h.session = { user: U1 };
+    await mount();
+    clearCalls();
+    h.failNext = { op: 'insert', message: 'boom' };
+    await edit(() => useStore.getState().setInventoryItem('Apple', 3));
+    await tick(2000);
+    h.row = { state: { ...full(), inventory: { Wood: 5 } }, updated_at: 'T-other' };
+    h.rowOwner = 'u1';
+    clearCalls();
+    await act(async () => hook().pullNow());
+    await settle();
+    // The retry merges onto the other device's row, then the reload brings nothing back that overwrites it
+    expect(h.row?.state?.inventory).toEqual({ Wood: 5, Apple: 3 });
+    expect(inv()).toEqual({ Wood: 5, Apple: 3 });
   });
 
   it('after a skipped reload, the save is retried on its own with no further edit', async () => {
@@ -994,7 +1046,7 @@ describe('useSync auth actions and cleanup', () => {
     expect(errorSpy).toHaveBeenCalledWith('[sync] load error:', 'client broke');
     expect(hook().syncStatus).toBe('error');
     expect(hook().initialLoadDone).toBe(true);
-    expect(count('upsert') + count('update')).toBe(0);
+    expect(count('insert') + count('update')).toBe(0);
     expect(count('select')).toBe(0);
 
     await act(async () => hook().pullNow());
@@ -1027,7 +1079,7 @@ describe('useSync auth actions and cleanup', () => {
       expect(errorSpy).toHaveBeenCalledWith('[sync] load error:', 'import broke');
       await edit(() => useStore.getState().setInventoryItem('Apple', 1));
       await tick(5000);
-      expect(count('update') + count('upsert')).toBe(0);
+      expect(count('update') + count('insert')).toBe(0);
       expect(h.row?.state?.inventory).toEqual({ Wood: 5 });
       expect(count('select')).toBeGreaterThan(1);
 
@@ -1066,16 +1118,16 @@ describe('useSync auth actions and cleanup', () => {
     expect(h.row?.state?.inventory).toEqual({ New: 1, Apple: 1 });
   });
 
-  it('switching users without a sign-out starts fresh: no write filtered on the old user, first save is an upsert for the new one', async () => {
+  it('switching users without a sign-out starts fresh: no write filtered on the old user, first save is an insert for the new one', async () => {
     await mountSignedIn();
     await fireAuth('SIGNED_IN', { user: { id: 'u2' } });
     await settle();
-    expect(count('upsert') + count('update')).toBe(0);
+    expect(count('insert') + count('update')).toBe(0);
     await edit(() => useStore.getState().setInventoryItem('Apple', 1));
     await tick(2000);
     expect(count('update')).toBe(0);
-    expect(count('upsert')).toBe(1);
-    expect(h.upsertPayloads[0].user_id).toBe('u2');
+    expect(count('insert')).toBe(1);
+    expect(h.insertPayloads[0].user_id).toBe('u2');
   });
 
   it('switching users without a sign-out does not seed the new user\'s empty account from the previous user\'s data', async () => {
@@ -1087,7 +1139,7 @@ describe('useSync auth actions and cleanup', () => {
     clearCalls();
     await fireAuth('SIGNED_IN', { user: { id: 'u2' } });
     await settle();
-    expect(count('upsert') + count('update')).toBe(0);
+    expect(count('insert') + count('update')).toBe(0);
     expect(inv()).toEqual({});
     expect(hook().syncStatus).toBe('idle');
   });
@@ -1106,7 +1158,7 @@ describe('useSync auth actions and cleanup', () => {
     expect(inv()).toEqual({ Iron: 2 });
     expect(useStore.getState().questStatuses).toEqual({});
     await tick(2000);
-    expect(count('update') + count('upsert')).toBe(0);
+    expect(count('update') + count('insert')).toBe(0);
     expect(h.row?.state?.inventory).toEqual({ Iron: 2 });
   });
 
@@ -1119,7 +1171,7 @@ describe('useSync auth actions and cleanup', () => {
     clearCalls();
     await fireAuth('SIGNED_IN', { user: { id: 'u2' } });
     await settle();
-    expect(count('upsert') + count('update')).toBe(0);
+    expect(count('insert') + count('update')).toBe(0);
     expect(inv()).toEqual({});
   });
 
@@ -1142,8 +1194,8 @@ describe('useSync auth actions and cleanup', () => {
     clearCalls();
     await fireAuth('SIGNED_IN', { user: { id: 'u2' } });
     await settle();
-    expect(count('upsert')).toBe(1);
-    expect(h.upsertPayloads[0].state.inventory).toEqual({ Apple: 2 });
+    expect(count('insert')).toBe(1);
+    expect(h.insertPayloads[0].state.inventory).toEqual({ Apple: 2 });
   });
 
   it('a save cut off by a user switch does not leave the status on syncing when the new user has no row', async () => {

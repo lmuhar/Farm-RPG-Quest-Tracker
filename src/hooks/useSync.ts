@@ -7,8 +7,7 @@ import { mergeStates, same, type Json } from '../syncMerge';
 
 export type SyncStatus = 'idle' | 'syncing' | 'synced' | 'error';
 
-function snapshotState(): AppState {
-  const s = useStore.getState();
+function pick(s: ReturnType<typeof useStore.getState>): AppState {
   return {
     questStatuses: s.questStatuses,
     inventory: s.inventory,
@@ -33,6 +32,17 @@ function snapshotState(): AppState {
     masteryProgress: s.masteryProgress,
     borgenShops: s.borgenShops,
   };
+}
+
+function snapshotState(): AppState {
+  return pick(useStore.getState());
+}
+
+// What an account with no saved row is taken to hold: the app's defaults. It is
+// the base when edits made before the row existed are merged onto a row another
+// device created meanwhile.
+function defaultState(): AppState {
+  return pick(useStore.getInitialState());
 }
 
 export function useSync() {
@@ -77,8 +87,23 @@ export function useSync() {
         const updated_at = new Date().toISOString();
         const base = baseRef.current;
         if (!base) {
-          // Nothing read yet (first save for a new user)
-          const { error } = await supabase.from('user_data').upsert({ user_id: userId, state: next, updated_at });
+          // No row was seen when this tab read, so create it. Insert, not upsert: if another
+          // device or the extension created the row since, an upsert would overwrite it.
+          const { error } = await supabase.from('user_data').insert({ user_id: userId, state: next, updated_at });
+          if (error && error.code === '23505') {
+            // The row exists now: merge what this tab changed onto it and save that
+            const { data: row, error: readError } = await supabase
+              .from('user_data').select('state, updated_at').eq('user_id', userId).single();
+            if (readError || !row) throw new Error(readError?.message ?? 'Could not re-read saved data');
+            if (genRef.current !== gen) return;
+            const remote = (row.state ?? {}) as Json;
+            // (A row with no state counts as empty: keep everything local.)
+            // Like the first read, the saved row wins over what was in memory before sign-in; edits since then win
+            next = !row.state ? next : mergeStates(localBaseRef.current ?? (defaultState() as unknown as Json), next, remote);
+            baseRef.current = { state: remote, updatedAt: row.updated_at as string };
+            useStore.getState().importState(next as unknown as AppState);
+            continue;
+          }
           if (error) throw new Error(error.message);
         } else {
           const { data, error } = await supabase
@@ -288,7 +313,7 @@ export function useSync() {
     // changes the cloud doesn't, and reloading now would replace them. Try once
     // more to send them (the save merges with whatever changed elsewhere); if they
     // still aren't saved, keep them and skip the reload.
-    const unsaved = () => loadedRef.current && baseRef.current !== null && !same(snapshotState(), baseRef.current.state);
+    const unsaved = () => loadedRef.current && !same(snapshotState(), baseRef.current ? baseRef.current.state : defaultState());
     if (unsaved()) {
       savingRef.current = saveToCloud(userId, snapshotState());
       await savingRef.current;
