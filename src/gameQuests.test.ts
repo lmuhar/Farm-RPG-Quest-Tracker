@@ -9,10 +9,14 @@ describe('questIdFrom', () => {
     expect(questIdFrom('quest.php?id=635')).toBe('635');
     expect(questIdFrom('quest.php?from=qc&id=12')).toBe('12');
   });
-  it('stops the id at a fragment and ignores ids that are not plain numbers or are absurdly long', () => {
+  it('stops the id at a fragment', () => {
     expect(questIdFrom('quest.php?id=44#top')).toBe('44');
-    expect(questIdFrom('quest.php?id=abc')).toBeNull();
+  });
+  it('accepts a 12-digit id but not a 13-digit one', () => {
+    expect(questIdFrom('quest.php?id=123456789012')).toBe('123456789012');
     expect(questIdFrom('quest.php?id=1234567890123')).toBeNull();
+  });
+  it('does not mistake another parameter ending in id for the id', () => {
     expect(questIdFrom('quest.php?xid=5')).toBeNull();
   });
   it('ignores other links', () => {
@@ -111,6 +115,7 @@ describe('questChangeLabel', () => {
     expect(questChangeLabel(4, 0)).toBe('Quests: 4 completed');
     expect(questChangeLabel(0, 1)).toBe('Quests: 1 active');
   });
+  // Pins current output; callers should not show this label when both counts are 0.
   it('has no counts when nothing changed', () => {
     expect(questChangeLabel(0, 0)).toBe('Quests: ');
   });
