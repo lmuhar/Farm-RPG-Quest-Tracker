@@ -719,6 +719,78 @@ describe('useSync auth actions and cleanup', () => {
     expect(inv()).toEqual({ Pulled: 1 });
   });
 
+  it('pullNow right after an edit saves it first, then reloads, and keeps the edit', async () => {
+    await mountSignedIn();
+    await edit(() => useStore.getState().setInventoryItem('Apple', 3));
+    await act(async () => hook().pullNow());
+    await settle();
+    expect(h.log).toEqual(['update', 'select']);
+    expect(h.row?.state?.inventory).toEqual({ Apple: 3 });
+    expect(inv()).toEqual({ Apple: 3 });
+    await tick(5000);
+    expect(count('update')).toBe(1);
+    expect(count('upsert')).toBe(0);
+  });
+
+  it('pullNow right after an edit merges with a change made on another device', async () => {
+    await mountSignedIn();
+    h.beforeUpdate = () => {
+      h.beforeUpdate = null;
+      h.row = { state: { ...full(), inventory: { Remote: 9 } }, updated_at: 'remote-1' };
+    };
+    await edit(() => useStore.getState().setInventoryItem('Apple', 3));
+    await act(async () => hook().pullNow());
+    await settle();
+    expect(count('update')).toBe(2);
+    expect(h.log[h.log.length - 1]).toBe('select');
+    expect(h.row?.state?.inventory).toEqual({ Remote: 9, Apple: 3 });
+    expect(inv()).toEqual({ Remote: 9, Apple: 3 });
+    expect(hook().syncStatus).toBe('synced');
+  });
+
+  it('pullNow while a save is in flight waits for it before reading', async () => {
+    await mountSignedIn();
+    const d = deferred();
+    h.deferUpdate = d.promise;
+    await edit(() => useStore.getState().setInventoryItem('Apple', 3));
+    await tick(2000);
+    await act(async () => hook().pullNow());
+    await settle();
+    expect(h.log).toEqual(['update']);
+    d.release();
+    await settle();
+    expect(h.log).toEqual(['update', 'select']);
+    expect(inv()).toEqual({ Apple: 3 });
+    expect(h.row?.state?.inventory).toEqual({ Apple: 3 });
+  });
+
+  it('pullNow with a pending edit before the first successful read does not write, it only retries the read', async () => {
+    h.session = { user: U1 };
+    seedRow({ inventory: { Wood: 5 } });
+    h.failNext = { op: 'select', message: 'network down' };
+    await mount();
+    await edit(() => useStore.getState().setInventoryItem('Apple', 1));
+    await act(async () => hook().pullNow());
+    await settle();
+    expect(count('update') + count('upsert')).toBe(0);
+    expect(count('select')).toBe(2);
+    expect(inv()).toEqual({ Wood: 5, Apple: 1 });
+  });
+
+  it('signing out while pullNow waits for an in-flight save does not read for the old user', async () => {
+    await mountSignedIn();
+    const d = deferred();
+    h.deferUpdate = d.promise;
+    await edit(() => useStore.getState().setInventoryItem('Apple', 3));
+    await tick(2000);
+    await act(async () => hook().pullNow());
+    await fireAuth('SIGNED_OUT', null);
+    d.release();
+    await settle();
+    expect(count('update')).toBe(1);
+    expect(count('select')).toBe(0);
+  });
+
   it('signIn starts Google OAuth redirecting back to this origin', async () => {
     await mount();
     await act(async () => {
