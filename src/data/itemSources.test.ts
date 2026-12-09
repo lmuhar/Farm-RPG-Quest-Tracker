@@ -108,44 +108,45 @@ describe('sourceHint: pet loot and locksmith', () => {
 
   it('names the pet when only one pet drops the item', () => {
     const item = petItems.find((i) => petsFor(i).length === 1);
-    expect(item).toBeDefined();
+    expect(item, 'no pet-loot item with exactly one pet in pets.json').toBeDefined();
     expect(sourceHint(item!)).toBe(`Pet loot: ${petsFor(item!)[0]}`);
   });
 
   it('names both pets when exactly two drop it, with no ellipsis', () => {
     const item = petItems.find((i) => petsFor(i).length === 2);
-    expect(item).toBeDefined();
+    expect(item, 'no pet-loot item with exactly two pets in pets.json').toBeDefined();
     expect(sourceHint(item!)).toBe(`Pet loot: ${petsFor(item!).join(', ')}`);
   });
 
   it('lists the first two pets and an ellipsis when more than two drop it', () => {
     const item = petItems.find((i) => petsFor(i).length > 2);
-    expect(item).toBeDefined();
+    expect(item, 'no pet-loot item with three or more pets in pets.json').toBeDefined();
     expect(sourceHint(item!)).toBe(`Pet loot: ${petsFor(item!).slice(0, 2).join(', ')}…`);
   });
 
   it('names the container when one holds the item', () => {
     const item = boxItems.find((i) => boxes[i].length === 1);
-    expect(item).toBeDefined();
+    expect(item, 'no locksmith-only item in exactly one container').toBeDefined();
     expect(sourceHint(item!)).toBe(`Locksmith: ${boxes[item!][0].name}`);
   });
 
   it('names both containers when exactly two hold it, with no ellipsis', () => {
     const item = boxItems.find((i) => boxes[i].length === 2);
-    expect(item).toBeDefined();
+    expect(item, 'no locksmith-only item in exactly two containers').toBeDefined();
     expect(sourceHint(item!)).toBe(`Locksmith: ${boxes[item!].map((b) => b.name).join(', ')}`);
   });
 
   it('lists the first two containers and an ellipsis when more than two hold it', () => {
     const item = boxItems.find((i) => boxes[i].length > 2);
-    expect(item).toBeDefined();
+    expect(item, 'no locksmith-only item in three or more containers').toBeDefined();
     expect(sourceHint(item!)).toBe(`Locksmith: ${boxes[item!].slice(0, 2).map((b) => b.name).join(', ')}…`);
   });
 
   it('prefers pet loot over a locksmith container', () => {
     const item = petItems.find((i) => (boxes[i]?.length ?? 0) > 0);
-    expect(item).toBeDefined();
-    expect(sourceHint(item!)!.startsWith('Pet loot: ')).toBe(true);
+    expect(item, 'no item that is both pet loot and in a locksmith container').toBeDefined();
+    const names = petsFor(item!);
+    expect(sourceHint(item!)).toBe(`Pet loot: ${names.slice(0, 2).join(', ')}${names.length > 2 ? '…' : ''}`);
   });
 
   it('prefers a steady source over pet loot', () => {
