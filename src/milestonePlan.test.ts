@@ -4,10 +4,20 @@ import itemLocations from './data/item-locations.json';
 import { apWithin, buildFarmLadder, buildLocationGuide, buildMilestonePlan, PASSIVE_MATERIALS } from './milestonePlan';
 import type { CraftPlan, GatherPlan, PlanInput } from './milestonePlan';
 import { runLocations } from './runLocations';
+import recipesData from './data/recipes.json';
 
 interface Mastery { name: string; method: string; difficulty: number }
 const masteries = masteriesData as Mastery[];
+const recipes = recipesData as { name: string; ingredients: { item: string; quantity: number }[] }[];
+const recipeOf = (name: string) => recipes.find((r) => r.name === name);
 const locs = itemLocations as Record<string, { name: string; type: string; rate?: number }[]>;
+
+// A location only counts as a source when its rate is within 2x of the item's best rate anywhere
+const dropsHere = (item: string, loc: string) => {
+  const all = (locs[item] ?? []).filter((l) => l.rate);
+  const here = all.find((l) => l.name === loc);
+  return !!here && here.rate! <= Math.min(...all.map((l) => l.rate!)) * 2;
+};
 
 const input = (over: Partial<PlanInput> = {}): PlanInput => ({
   masteryLevels: {}, masteryProgress: {}, inventory: {},
@@ -361,5 +371,373 @@ describe('buildLocationGuide', () => {
     const item = g.gathers[0].item;
     const g2 = buildLocationGuide(guideLoc.name, input({ masteryProgress: { [item]: 10_000 } }), fresh.crafts, 5);
     expect(g2.gathers.find((x) => x.item === item)!.attempts).toBe(0);
+  });
+});
+
+describe('buildMilestonePlan: ingredient chains and stock', () => {
+  // Butter Churn = Board + Wooden Barrel, and a Wooden Barrel is itself made of Boards.
+  // With both at level 2 they earn no AP, so they are not chain links: stock is used first.
+  const root = 'Butter Churn';
+  const inputsAtLevel2 = { Board: 2, 'Wooden Barrel': 2 };
+  const churn = recipeOf(root);
+  const barrel = recipeOf('Wooden Barrel');
+  const board = recipeOf('Board');
+  const woodPerBoard = board?.ingredients.find((i) => i.item === 'Wood')?.quantity;
+  const boardsPerBarrel = barrel?.ingredients.find((i) => i.item === 'Board')?.quantity;
+  const planFor = (inventory: Record<string, number>) =>
+    buildMilestonePlan(input({ masteryLevels: inputsAtLevel2, inventory })).crafts.find((c) => c.item === root);
+
+  it('has the recipe shape these cases rely on', () => {
+    expect(churn, `recipes.json has no ${root} recipe: pick another root with a nested shared ingredient`).toBeDefined();
+    expect(churn!.ingredients.map((i) => i.item), 'Butter Churn should still use Board and Wooden Barrel').toEqual(expect.arrayContaining(['Board', 'Wooden Barrel']));
+    expect(woodPerBoard, 'Board should still be made from Wood').toBeDefined();
+    expect(boardsPerBarrel, 'Wooden Barrel should still use Board').toBeDefined();
+    expect(masteries.find((m) => m.name === root), `${root} should still be a mastery`).toBeDefined();
+  });
+
+  it('spends a shared intermediate\'s stock once, even when it shows up under two ingredients', () => {
+    const stock = 6_000;
+    const none = planFor({})!;
+    const some = planFor({ Board: stock })!;
+    expect(none, 'Butter Churn plan without stock').toBeDefined();
+    expect(some, 'Butter Churn plan with stock').toBeDefined();
+    const wood = (p: CraftPlan) => p.materials.find((m) => m.item === 'Wood')!.need;
+    // Stock covers Boards once (the direct one); the Boards inside the Wooden Barrel are not covered again
+    expect(wood(none) - wood(some)).toBe(stock * woodPerBoard!);
+    // No inventory is credited to the Wood itself
+    expect(some.materials.find((m) => m.item === 'Wood')!.have).toBe(0);
+  });
+
+  it('does not expand an intermediate that stock already covers', () => {
+    const barrelStock = 10_000;
+    const p = planFor({ 'Wooden Barrel': barrelStock })!;
+    expect(p, 'Butter Churn plan').toBeDefined();
+    expect(p.remaining).toBe(10_000);
+    // The barrels in stock replace their Nails and Iron; only the Boards (and their Wood) remain
+    expect(p.materials.some((m) => m.item === 'Nails')).toBe(false);
+    expect(p.materials.some((m) => m.item === 'Iron')).toBe(false);
+    expect(p.materials.find((m) => m.item === 'Wood')!.need).toBe(10_000 * woodPerBoard!);
+  });
+
+  it('only partly covered stock of an intermediate expands just the shortfall', () => {
+    const p = planFor({ 'Wooden Barrel': 4_000 })!;
+    const nails = barrel!.ingredients.find((i) => i.item === 'Nails')!.quantity;
+    expect(p.materials.find((m) => m.item === 'Nails')!.need).toBe((10_000 - 4_000) * nails);
+  });
+
+  it('drops a craft whose every ingredient is a stocked intermediate that earns no AP', () => {
+    const p = buildMilestonePlan(input({ masteryLevels: inputsAtLevel2, inventory: { Board: 10_000, 'Wooden Barrel': 10_000 } }));
+    // Nothing left to farm or craft, so there is no plan at all (rather than an empty one)
+    expect(p.crafts.some((c) => c.item === root), 'a fully stocked, no-AP-ingredient craft should be dropped').toBe(false);
+    // ...whereas without the stock it is planned
+    expect(planFor({})).toBeDefined();
+  });
+
+  it('still plans that craft when the stock is short by even one unit', () => {
+    const p = planFor({ Board: 10_000, 'Wooden Barrel': 9_999 })!;
+    expect(p, 'one barrel short should still need a plan').toBeDefined();
+    expect(p.materials.find((m) => m.item === 'Nails')!.need).toBe(barrel!.ingredients.find((i) => i.item === 'Nails')!.quantity);
+  });
+
+  it('keeps a finished-milestone craft listed (remaining 0) even though nothing is needed', () => {
+    const p = buildMilestonePlan(input({ masteryProgress: { [root]: 10_000 } })).crafts.find((c) => c.item === root);
+    expect(p, 'remaining 0 should not be treated as "nothing to craft"').toBeDefined();
+    expect(p!.remaining).toBe(0);
+  });
+});
+
+describe('buildLocationGuide at locations with drops', () => {
+  const big = 100;
+  const crafted = fresh.crafts;
+  const guides = runLocations.map((l) => ({ loc: l, guide: buildLocationGuide(l.name, input(), crafted, big) }));
+  // Every ingredient anywhere in an item's recipe tree (intermediates too: some craftable items also drop)
+  const rawOf = (item: string, into = new Set<string>(), seen = new Set<string>()): Set<string> => {
+    const r = recipeOf(item);
+    if (!r || seen.has(item)) return into;
+    for (const i of r.ingredients) { into.add(i.item); rawOf(i.item, into, new Set(seen).add(item)); }
+    return into;
+  };
+  const feedable = guides.filter(({ guide }) => guide.slots.some((s) => s.plan && s.fromHere.length > 0));
+
+  it('finds locations whose drops feed Craftworks lines', () => {
+    expect(feedable.length, 'no location has a root line fed by its own drops: the data or the guide changed').toBeGreaterThan(3);
+  });
+
+  it('reports fromHere as non-passive drops at that location and elsewhere as short materials from other places', () => {
+    for (const { loc, guide } of feedable) {
+      for (const s of guide.slots.filter((x) => x.plan)) {
+        const materials = new Map(s.plan!.materials.map((m) => [m.item, m]));
+        for (const item of s.fromHere) {
+          expect(dropsHere(item, loc.name), `${item} should be a good source at ${loc.name}`).toBe(true);
+          expect(PASSIVE_MATERIALS.has(item), `${item} is passive so should not be a drop to farm`).toBe(false);
+          expect(materials.has(item), `${item} should be a raw material of ${s.item}`).toBe(true);
+        }
+        for (const item of s.elsewhere) {
+          expect(PASSIVE_MATERIALS.has(item)).toBe(false);
+          expect(dropsHere(item, loc.name), `${item} is a good source at ${loc.name} so should not be "elsewhere"`).toBe(false);
+          expect(s.fromHere).not.toContain(item);
+        }
+      }
+    }
+  });
+
+  it('never lists a passive material as farmed here, even where one drops', () => {
+    // Stone, Iron, Wood and the like drop at some locations but refill by themselves
+    const passiveDropsHere = runLocations.filter((l) => l.drops.some((d) => PASSIVE_MATERIALS.has(d.item)));
+    expect(passiveDropsHere.length, 'expected at least one location where a passive material drops').toBeGreaterThan(0);
+    for (const l of passiveDropsHere) {
+      const g = buildLocationGuide(l.name, input(), crafted, big);
+      for (const s of g.slots) for (const item of [...s.fromHere, ...s.elsewhere]) expect(PASSIVE_MATERIALS.has(item)).toBe(false);
+    }
+  });
+
+  it('prices perThousand by the slowest drop the line needs per craft', () => {
+    let checked = 0;
+    for (const { loc, guide } of feedable) {
+      for (const s of guide.slots.filter((x) => x.plan && x.fromHere.length > 0)) {
+        const perCraft = Math.max(...s.fromHere.map((item) => {
+          const need = s.plan!.materials.find((m) => m.item === item)!.need;
+          const rate = locs[item].find((l) => l.name === loc.name && l.rate)!.rate!;
+          return (need / s.plan!.remaining) * rate;
+        }));
+        expect(s.perThousand).toBeCloseTo(1000 / perCraft, 6);
+        expect(Number.isFinite(s.perThousand)).toBe(true);
+        checked++;
+      }
+    }
+    expect(checked).toBeGreaterThan(0);
+  });
+
+  it('is Infinity per thousand for a root line that takes nothing from here, and for sub-lines', () => {
+    for (const { guide } of guides) {
+      for (const s of guide.slots) {
+        if (s.feeds || s.fromHere.length === 0) expect(s.perThousand).toBe(Infinity);
+      }
+    }
+  });
+
+  it('orders root lines fully-fed first, then easiest, then most AP, then most crafts per attempt', () => {
+    let pairs = 0;
+    for (const { guide } of feedable) {
+      const roots = guide.slots.filter((s) => s.plan && s.fromHere.length > 0);
+      for (let i = 1; i < roots.length; i++) {
+        const a = roots[i - 1];
+        const b = roots[i];
+        const ka = [Number(a.elsewhere.length > 0), a.plan!.ease, -a.plan!.totalPts, -a.perThousand];
+        const kb = [Number(b.elsewhere.length > 0), b.plan!.ease, -b.plan!.totalPts, -b.perThousand];
+        let order = 0;
+        for (let k = 0; k < ka.length && order === 0; k++) order = Math.sign(ka[k] - kb[k]);
+        expect(order, `${a.item} should not come after ${b.item}`).toBeLessThanOrEqual(0);
+        pairs++;
+      }
+    }
+    expect(pairs, 'need locations with several candidate lines to check order').toBeGreaterThan(3);
+  });
+
+  it('puts every line fed by drops here ahead of the passive-only lines', () => {
+    for (const { guide } of guides) {
+      const roots = guide.slots.filter((s) => s.plan);
+      const firstPassive = roots.findIndex((s) => s.fromHere.length === 0);
+      if (firstPassive === -1) continue;
+      for (const s of roots.slice(firstPassive)) expect(s.fromHere).toEqual([]);
+    }
+  });
+
+  it('marks sub-lines made from drops here as "drops", with a recipe tree that uses a drop from here', () => {
+    let seen = 0;
+    for (const { loc, guide } of guides) {
+      for (const s of guide.slots.filter((x) => x.source === 'drops')) {
+        const raw = rawOf(s.item);
+        expect([...raw].some((i) => dropsHere(i, loc.name) && !PASSIVE_MATERIALS.has(i)), `${s.item} at ${loc.name} is "drops" but uses nothing from here`).toBe(true);
+        seen++;
+      }
+    }
+    expect(seen, 'expected at least one sub-line made from local drops').toBeGreaterThan(0);
+  });
+
+  it('marks sub-lines that use nothing from here as "mastery" only while they still earn AP', () => {
+    let mastery = 0;
+    for (const { loc, guide } of guides) {
+      for (const s of guide.slots.filter((x) => x.source === 'mastery')) {
+        expect(s.progress, `${s.item} is a mastery sub-line so should have progress`).not.toBeNull();
+        expect(s.difficulty).not.toBeNull();
+        expect([...rawOf(s.item)].some((i) => dropsHere(i, loc.name) && !PASSIVE_MATERIALS.has(i))).toBe(false);
+        mastery++;
+      }
+      for (const s of guide.slots.filter((x) => x.source === 'passive')) {
+        expect(s.progress, `${s.item} has no AP left so should have no progress`).toBeNull();
+      }
+    }
+    expect(mastery).toBeGreaterThan(0);
+  });
+
+  it('gives a sub-line with no AP left no progress and a zero target, but keeps its difficulty', () => {
+    const { loc, guide } = feedable.find(({ guide }) => guide.slots.some((s) => s.feeds && s.progress))!;
+    const sub = guide.slots.find((s) => s.feeds && s.progress)!;
+    expect(sub.target, 'sub-line with progress should have a target').toBeGreaterThan(0);
+    const done = input({ masteryLevels: { [sub.item]: 2 } });
+    const g2 = buildLocationGuide(loc.name, done, buildMilestonePlan(done).crafts, big);
+    const again = g2.slots.find((s) => s.item === sub.item);
+    expect(again, `${sub.item} should still be a sub-line once mastered`).toBeDefined();
+    expect(again!.progress).toBeNull();
+    expect(again!.target).toBe(0);
+    expect(again!.difficulty).toBe(sub.difficulty);
+    expect(again!.source).not.toBe('mastery');
+  });
+
+  it('gives items with no mastery a null difficulty, progress and zero target', () => {
+    const noMastery = guides.flatMap(({ guide }) => guide.slots).find((s) => !masteries.some((m) => m.name === s.item));
+    if (!noMastery) return; // none today: the guide only ever lists masteries in the current data
+    expect(noMastery.difficulty).toBeNull();
+    expect(noMastery.progress).toBeNull();
+    expect(noMastery.target).toBe(0);
+  });
+
+  it('never repeats an item, and puts a sub-line ahead of the line it feeds when that line has a slot', () => {
+    for (const { guide } of feedable) {
+      const items = guide.slots.map((s) => s.item);
+      expect(new Set(items).size).toBe(items.length);
+      guide.slots.forEach((s, i) => {
+        // "feeds" can also name an item with no slot of its own (e.g. a cooked intermediate), so only check when it has one
+        if (s.feeds && items.includes(s.feeds)) expect(items.indexOf(s.feeds), `${s.item} feeds ${s.feeds}`).toBeGreaterThan(i);
+      });
+    }
+  });
+
+  it('keeps a chain together or leaves it out when the slots cannot hold root plus sub-lines', () => {
+    for (const { loc, guide } of feedable) {
+      for (let n = 1; n <= 4; n++) {
+        const g = buildLocationGuide(loc.name, input(), crafted, n);
+        expect(g.slots.length).toBeLessThanOrEqual(n);
+        // A sub-line is never left without a root after it
+        const lastRootAt = g.slots.map((s) => !!s.plan).lastIndexOf(true);
+        g.slots.forEach((s, i) => { if (s.feeds) expect(lastRootAt, `${s.item} has no root line after it`).toBeGreaterThan(i); });
+      }
+      expect(guide.slots.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('skips lines that need no more crafting', () => {
+    const { loc, guide } = feedable[0];
+    const root = guide.slots.find((s) => s.plan && s.fromHere.length > 0)!;
+    const done = input({ masteryProgress: { [root.item]: 10_000 } });
+    const g2 = buildLocationGuide(loc.name, done, buildMilestonePlan(done).crafts, big);
+    expect(g2.slots.some((s) => s.item === root.item && s.plan), 'a finished root should not get a slot').toBe(false);
+  });
+});
+
+describe('buildLocationGuide: stocked intermediates Craftworks cannot make', () => {
+  const cwCan = (item: string) => {
+    const m = masteries.find((x) => x.name === item);
+    if (m) return m.method === 'crafting' || m.method === 'steelworks';
+    const r = recipeOf(item);
+    return !!r && !r.ingredients.some((i) => i.item.toLowerCase() === 'cooking pot');
+  };
+  const treeOf = (item: string, into = new Set<string>()): Set<string> => {
+    for (const i of recipeOf(item)?.ingredients ?? []) { into.add(i.item); treeOf(i.item, into); }
+    return into;
+  };
+
+  it('does not draw on a local drop for an intermediate that stock already covers', () => {
+    let proven = 0;
+    for (const l of runLocations) {
+      const base = buildLocationGuide(l.name, input(), fresh.crafts, 100);
+      for (const s of base.slots.filter((x) => x.plan && x.fromHere.length > 0)) {
+        for (const ing of recipeOf(s.item)!.ingredients) {
+          if (!recipeOf(ing.item) || cwCan(ing.item)) continue;
+          const others = recipeOf(s.item)!.ingredients.filter((o) => o !== ing);
+          // A drop reachable only through this intermediate
+          const only = s.fromHere.filter((d) => treeOf(ing.item).has(d) && !others.some((o) => o.item === d || treeOf(o.item).has(d)));
+          if (only.length === 0) continue;
+          const stocked = input({ inventory: { [ing.item]: s.plan!.remaining * ing.quantity } });
+          const again = buildLocationGuide(l.name, stocked, buildMilestonePlan(stocked).crafts, 100).slots.find((x) => x.item === s.item && x.plan);
+          if (!again) continue; // lost its drops entirely, so it is no longer a candidate here
+          for (const d of only) expect(again.fromHere, `${d} only comes via stocked ${ing.item}`).not.toContain(d);
+          proven++;
+        }
+      }
+    }
+    expect(proven, 'expected a root whose local drop only reaches it through a non-Craftworks intermediate').toBeGreaterThan(0);
+  });
+});
+
+describe('buildLocationGuide: passive-only lines', () => {
+  // A line whose raw materials aren't passive can still run without farming when stock covers them
+  const c = fresh.crafts.find((p) => p.method === 'crafting' && p.remaining > 0 && p.farm.length > 0 && p.materials.some((m) => !m.passive && m.short > 0));
+
+  it('only fills slots from stocked lines at a place with no drops', () => {
+    expect(c, 'need a crafting root with a non-passive short material').toBeDefined();
+    const stocked = Object.fromEntries(c!.materials.map((m) => [m.item, m.need]));
+    const stockedInput = input({ inventory: stocked });
+    const plan = buildMilestonePlan(stockedInput).crafts.find((p) => p.item === c!.item)!;
+    expect(plan.materials.every((m) => m.short === 0), 'stock should cover every material').toBe(true);
+
+    const withStock = buildLocationGuide('Nowhere', stockedInput, [plan], 20);
+    const root = withStock.slots.find((s) => s.item === c!.item);
+    expect(root, `${c!.item} should run on stock alone`).toBeDefined();
+    expect(root!.fromHere).toEqual([]);
+    expect(root!.elsewhere).toEqual([]);
+    expect(root!.perThousand).toBe(Infinity);
+
+    // The same line with an empty bag is short of non-passive materials and gets no slot
+    const without = buildLocationGuide('Nowhere', input(), [c!], 20);
+    expect(without.slots.some((s) => s.item === c!.item)).toBe(false);
+  });
+
+  it('ranks passive-only lines by total AP, then easiest', () => {
+    const stockedAll: Record<string, number> = {};
+    for (const p of fresh.crafts) for (const m of p.materials) stockedAll[m.item] = Math.max(stockedAll[m.item] ?? 0, m.need);
+    const inp = input({ inventory: stockedAll });
+    const plans = buildMilestonePlan(inp).crafts;
+    const g = buildLocationGuide('Nowhere', inp, plans, 200);
+    const roots = g.slots.filter((s) => s.plan);
+    expect(roots.length, 'stock for everything should fill slots at a place with no drops').toBeGreaterThan(1);
+    for (let i = 1; i < roots.length; i++) {
+      const a = roots[i - 1].plan!;
+      const b = roots[i].plan!;
+      expect(a.totalPts > b.totalPts || (a.totalPts === b.totalPts && a.ease <= b.ease), `${a.item} before ${b.item}`).toBe(true);
+    }
+  });
+});
+
+describe('buildFarmLadder: stocked materials from elsewhere', () => {
+  const isCrop = (item: string) => masteries.find((m) => m.name === item)?.method === 'farming';
+
+  it('only plans a craft at a location once stock covers the materials that drop elsewhere', () => {
+    let proven = 0;
+    outer: for (const l of runLocations) {
+      for (const p of fresh.crafts) {
+        if (p.remaining === 0) continue;
+        const live = p.materials.filter((m) => !m.passive && m.short > 0);
+        const off = live.filter((m) => !dropsHere(m.item, l.name) && !isCrop(m.item));
+        if (off.length === 0 || !live.some((m) => dropsHere(m.item, l.name))) continue;
+        // Short of something that only drops elsewhere: it can't be planned from this location
+        const before = buildFarmLadder(l.name, l.type, input(), [p], []);
+        if (before.steps.some((s) => s.item === p.item)) continue;
+        const stocked = input({ inventory: Object.fromEntries(off.map((m) => [m.item, m.need])) });
+        const plan = buildMilestonePlan(stocked).crafts.find((c) => c.item === p.item)!;
+        const after = buildFarmLadder(l.name, l.type, stocked, [plan], []);
+        const step = after.steps.find((s) => s.item === p.item);
+        if (!step) continue; // too many attempts for the ladder cap
+        expect(step.kind).toBe('craft');
+        expect(step.pts).toBeGreaterThan(0);
+        proven++;
+        if (proven >= 3) break outer;
+      }
+    }
+    expect(proven, 'expected stock for off-location materials to unlock at least one craft step').toBeGreaterThan(0);
+  });
+});
+
+describe('buildFarmLadder: finished crafts', () => {
+  it('ignores a craft with nothing remaining, even at a location its materials drop at', () => {
+    const l = runLocations.find((x) => buildFarmLadder(x.name, x.type, input(), fresh.crafts, []).steps.some((s) => s.kind === 'craft'))!;
+    expect(l, 'need a location whose ladder has a craft step').toBeDefined();
+    const step = buildFarmLadder(l.name, l.type, input(), fresh.crafts, []).steps.find((s) => s.kind === 'craft')!;
+    const done = input({ masteryProgress: { [step.item]: 10_000 } });
+    const plan = buildMilestonePlan(done).crafts.find((c) => c.item === step.item)!;
+    expect(plan.remaining).toBe(0);
+    const ladder = buildFarmLadder(l.name, l.type, done, [plan], []);
+    expect(ladder.steps).toEqual([]);
   });
 });
