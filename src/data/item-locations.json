@@ -203,6 +203,11 @@
       "name": "Santa's Workshop",
       "type": "explore",
       "rate": 25.5
+    },
+    {
+      "name": "Santa's Coal Mine",
+      "type": "mining",
+      "rate": 6.5
     }
   ],
   "Pearl": [
@@ -221,7 +226,7 @@
     {
       "name": "Misty Forest",
       "type": "explore",
-      "rate": 18.9
+      "rate": 19.1
     }
   ],
   "Bone": [
@@ -333,7 +338,7 @@
     {
       "name": "Misty Forest",
       "type": "explore",
-      "rate": 41.2
+      "rate": 41.5
     }
   ],
   "Skipjack": [
@@ -380,7 +385,7 @@
     {
       "name": "Misty Forest",
       "type": "explore",
-      "rate": 6595.1
+      "rate": 6684.9
     }
   ],
   "Model Ship": [
@@ -439,7 +444,7 @@
     {
       "name": "Misty Forest",
       "type": "explore",
-      "rate": 15254
+      "rate": 15440
     },
     {
       "name": "Mount Banon",
@@ -458,14 +463,14 @@
     {
       "name": "Misty Forest",
       "type": "explore",
-      "rate": 41.2
+      "rate": 41.5
     }
   ],
   "4-leaf Clover": [
     {
       "name": "Misty Forest",
       "type": "explore",
-      "rate": 217.5
+      "rate": 219.1
     }
   ],
   "Bacon": [
@@ -507,7 +512,7 @@
     {
       "name": "Misty Forest",
       "type": "explore",
-      "rate": 18.9
+      "rate": 19.1
     }
   ],
   "Mackerel": [
@@ -565,7 +570,7 @@
     {
       "name": "Misty Forest",
       "type": "explore",
-      "rate": 769.2
+      "rate": 772.7
     }
   ],
   "Torch Fish": [
@@ -639,7 +644,7 @@
     {
       "name": "Misty Forest",
       "type": "explore",
-      "rate": 766.4
+      "rate": 774.5
     },
     {
       "name": "Haunted House",
@@ -871,7 +876,7 @@
     {
       "name": "Misty Forest",
       "type": "explore",
-      "rate": 41.2
+      "rate": 41.5
     },
     {
       "name": "Gary's Crushroom",
@@ -1054,7 +1059,7 @@
     {
       "name": "Misty Forest",
       "type": "explore",
-      "rate": 18.9
+      "rate": 19.1
     }
   ],
   "Gold Leaf": [
@@ -1103,7 +1108,7 @@
     {
       "name": "Misty Forest",
       "type": "explore",
-      "rate": 112107.6
+      "rate": 111070
     }
   ],
   "Stone Jelly": [
@@ -1117,14 +1122,14 @@
     {
       "name": "Misty Forest",
       "type": "explore",
-      "rate": 173.6
+      "rate": 174.5
     }
   ],
   "Sweet Root": [
     {
       "name": "Misty Forest",
       "type": "explore",
-      "rate": 41.2
+      "rate": 41.4
     }
   ],
   "Ruby Fish": [
@@ -1208,6 +1213,11 @@
       "name": "Mount Banon",
       "type": "explore",
       "rate": 13.7
+    },
+    {
+      "name": "Santa's Coal Mine",
+      "type": "mining",
+      "rate": 6.5
     }
   ],
   "Orange Ornament": [
@@ -1625,7 +1635,7 @@
     {
       "name": "Misty Forest",
       "type": "explore",
-      "rate": 85.4
+      "rate": 85.9
     }
   ],
   "Barracuda": [
@@ -1827,7 +1837,7 @@
     {
       "name": "Misty Forest",
       "type": "explore",
-      "rate": 18.9
+      "rate": 19.1
     }
   ],
   "Scrap Metal": [
@@ -1860,7 +1870,7 @@
     {
       "name": "Misty Forest",
       "type": "explore",
-      "rate": 17498.8
+      "rate": 17862.5
     }
   ],
   "Raptor Claw": [
@@ -1875,6 +1885,11 @@
       "name": "Santa's Workshop",
       "type": "explore",
       "rate": 53.4
+    },
+    {
+      "name": "Santa's Coal Mine",
+      "type": "mining",
+      "rate": 14.1
     }
   ],
   "Sea Dragon": [
@@ -2414,6 +2429,16 @@
       "name": "Cane Pole Ridge",
       "type": "explore",
       "rate": 410.5
+    },
+    {
+      "name": "Santa's Coal Mine",
+      "type": "mining",
+      "rate": 149.3
+    },
+    {
+      "name": "Misty Forest",
+      "type": "explore",
+      "rate": 441.2
     }
   ],
   "Stone Shell": [
@@ -2603,6 +2628,104 @@
       "name": "Highland Hollow",
       "type": "mining",
       "rate": 14.3
+    }
+  ],
+  "Blitzen": [
+    {
+      "name": "Santa's Coal Mine",
+      "type": "mining",
+      "rate": 26968.7
+    }
+  ],
+  "Comet": [
+    {
+      "name": "Santa's Coal Mine",
+      "type": "mining",
+      "rate": 26518.2
+    }
+  ],
+  "Cotton Candy": [
+    {
+      "name": "Santa's Coal Mine",
+      "type": "mining",
+      "rate": 807.2
+    }
+  ],
+  "Gingerbread Man": [
+    {
+      "name": "Santa's Coal Mine",
+      "type": "mining",
+      "rate": 8.7
+    }
+  ],
+  "Hammer": [
+    {
+      "name": "Santa's Coal Mine",
+      "type": "mining",
+      "rate": 8.7
+    }
+  ],
+  "Iron Ring": [
+    {
+      "name": "Santa's Coal Mine",
+      "type": "mining",
+      "rate": 38.1
+    }
+  ],
+  "Mini Marshmallows": [
+    {
+      "name": "Santa's Coal Mine",
+      "type": "mining",
+      "rate": 806.8
+    }
+  ],
+  "Pine Board": [
+    {
+      "name": "Santa's Coal Mine",
+      "type": "mining",
+      "rate": 6.5
+    }
+  ],
+  "Rope": [
+    {
+      "name": "Santa's Coal Mine",
+      "type": "mining",
+      "rate": 6.5
+    }
+  ],
+  "Small Gear": [
+    {
+      "name": "Santa's Coal Mine",
+      "type": "mining",
+      "rate": 803.4
+    }
+  ],
+  "Teddy Bear": [
+    {
+      "name": "Santa's Coal Mine",
+      "type": "mining",
+      "rate": 9.8
+    }
+  ],
+  "Twine": [
+    {
+      "name": "Santa's Coal Mine",
+      "type": "mining",
+      "rate": 6.5
+    }
+  ],
+  "Vixen": [
+    {
+      "name": "Santa's Coal Mine",
+      "type": "mining",
+      "rate": 24906.6
+    }
+  ],
+  "Wooden Button": [
+    {
+      "name": "Santa's Coal Mine",
+      "type": "mining",
+      "rate": 6.5
     }
   ]
 }
