@@ -270,6 +270,17 @@ export function useSync() {
     // Signed out or switched user while waiting: nothing to reload for
     if (userRef.current?.id !== userId || genRef.current !== gen) return;
     if (onlyIfVisible && document.visibilityState !== 'visible') return;
+    // The save failed, or an edit was made while waiting for it: the app still has
+    // changes the cloud doesn't, and reloading now would replace them. Try once
+    // more to send them (the save merges with whatever changed elsewhere); if they
+    // still aren't saved, keep them and skip the reload.
+    const unsaved = () => loadedRef.current && baseRef.current !== null && !same(snapshotState(), baseRef.current.state);
+    if (unsaved()) {
+      savingRef.current = saveToCloud(userId, snapshotState());
+      await savingRef.current;
+      if (userRef.current?.id !== userId || genRef.current !== gen) return;
+      if (unsaved()) return;
+    }
     await loadAndApply(userId, false);
   }, [loadAndApply, saveToCloud]);
 
