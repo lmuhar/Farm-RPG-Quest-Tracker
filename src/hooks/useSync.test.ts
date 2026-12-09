@@ -1089,7 +1089,7 @@ describe('useSync auth actions and cleanup', () => {
     await settle();
     expect(count('upsert') + count('update')).toBe(0);
     expect(inv()).toEqual({});
-    expect(hook().syncStatus).toBe('synced');
+    expect(hook().syncStatus).toBe('idle');
   });
 
   it('switching users without a sign-out shows only the new user\'s saved data, none of the previous user\'s', async () => {
@@ -1144,6 +1144,25 @@ describe('useSync auth actions and cleanup', () => {
     await settle();
     expect(count('upsert')).toBe(1);
     expect(h.upsertPayloads[0].state.inventory).toEqual({ Apple: 2 });
+  });
+
+  it('a save cut off by a user switch does not leave the status on syncing when the new user has no row', async () => {
+    h.session = { user: U1 };
+    h.rowOwner = 'u1';
+    seedRow();
+    await mount();
+    const d = deferred();
+    h.deferUpdate = d.promise;
+    await edit(() => useStore.getState().setInventoryItem('Wood', 9));
+    await tick(2000);
+    expect(hook().syncStatus).toBe('syncing');
+    h.deferUpdate = null;
+    await fireAuth('SIGNED_IN', { user: { id: 'u2' } });
+    await settle();
+    d.release();
+    await settle();
+    expect(hook().syncStatus).toBe('idle');
+    expect(inv()).toEqual({});
   });
 
   it('a save still in flight for the previous user cannot change the new user\'s data or status', async () => {

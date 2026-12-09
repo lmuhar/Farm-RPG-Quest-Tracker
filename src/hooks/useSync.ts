@@ -194,6 +194,7 @@ export function useSync() {
     if (storeOwnerRef.current && storeOwnerRef.current !== signedInUser.id) useStore.getState().resetAll();
     storeOwnerRef.current = signedInUser.id;
     localBaseRef.current = snapshotState() as unknown as Json;
+    setSyncStatus('idle'); // clears a 'syncing' left by a save that was cut off by the switch
     if (saveTimerRef.current) { clearTimeout(saveTimerRef.current); saveTimerRef.current = null; }
     setUser(signedInUser);
     const p = loadAndApply(signedInUser.id, true);
