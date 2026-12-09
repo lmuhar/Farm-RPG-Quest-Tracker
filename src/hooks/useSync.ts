@@ -63,9 +63,14 @@ export function useSync() {
   // Bumped whenever the signed-in user changes or signs out, so a read that
   // started before that can never be applied afterwards (even for the same user).
   const genRef = useRef(0);
+  // Whose data the in-memory store holds. Another user signing in on this page
+  // (with or without a sign-out in between) must start from an empty store, or
+  // the previous user's data would merge into theirs and be saved to their row.
+  const storeOwnerRef = useRef<string | null>(null);
 
   const saveToCloud = useCallback(async (userId: string, state: AppState) => {
     setSyncStatus('syncing');
+    const gen = genRef.current;
     let next = state as unknown as Json;
     try {
       for (let attempt = 0; attempt < 3; attempt++) {
@@ -88,6 +93,7 @@ export function useSync() {
             const { data: row, error: readError } = await supabase
               .from('user_data').select('state, updated_at').eq('user_id', userId).single();
             if (readError || !row) throw new Error(readError?.message ?? 'Could not re-read saved data');
+            if (genRef.current !== gen) return; // signed out or switched user meanwhile: don't touch the new session
             const remote = row.state as Json;
             next = mergeStates(base.state, next, remote);
             baseRef.current = { state: remote, updatedAt: row.updated_at as string };
@@ -95,6 +101,7 @@ export function useSync() {
             continue;
           }
         }
+        if (genRef.current !== gen) return;
         baseRef.current = { state: next, updatedAt: updated_at };
         setSyncStatus('synced');
         setLastSynced(new Date());
@@ -103,7 +110,7 @@ export function useSync() {
       throw new Error('Saved data kept changing while saving');
     } catch (e) {
       console.error('[sync] save error:', (e as Error).message);
-      setSyncStatus('error');
+      if (genRef.current === gen) setSyncStatus('error');
     }
   }, []);
 
@@ -183,6 +190,9 @@ export function useSync() {
     loadingRef.current = null;
     baseRef.current = null; // never filter a save on another user's row
     loadedRef.current = false;
+    // A different account than the one whose data is in memory: start from empty
+    if (storeOwnerRef.current && storeOwnerRef.current !== signedInUser.id) useStore.getState().resetAll();
+    storeOwnerRef.current = signedInUser.id;
     localBaseRef.current = snapshotState() as unknown as Json;
     if (saveTimerRef.current) { clearTimeout(saveTimerRef.current); saveTimerRef.current = null; }
     setUser(signedInUser);
