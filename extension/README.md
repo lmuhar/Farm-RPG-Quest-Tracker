@@ -8,7 +8,7 @@ Farm RPG.
 - **Orange** `412 / 1,000`: you're short. **Green** `✓ 1,200 / 1,000`: you have enough.
   **Purple**: mostly needed to hold for STARMAPS / PAMRATS.
 - Tap a badge for which quests need it. Counting matches the tracker's
-  STARMAPS & PAMRATS page (held items count the larger amount, not the sum,
+  item needs (held items count the larger amount, not the sum,
   plus anything crafting would use up).
 - The **Inventory** page, **item pages** and **Craftworks** send the counts
   that changed in the game since the extension last saw them. A count you
