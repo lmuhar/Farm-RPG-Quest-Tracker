@@ -69,7 +69,7 @@ describe('parseBorgenShop', () => {
     const capture = parseBorgenShop(text);
     expect(capture?.currency).toBe('Ancient Coins');
     expect(capture?.shop).toBe('camp');
-    expect(capture?.items).toHaveLength(2);
+    expect(capture?.items).toEqual([{ item: 'A', price: 5 }, { item: 'B', price: 6 }]);
   });
 
   it('returns null when it is not a shop page', () => {
@@ -128,10 +128,12 @@ describe('borgenOffers', () => {
 });
 
 describe('shortDate', () => {
-  it('formats an ISO timestamp as day and short month', () => {
-    const out = shortDate('2026-03-05T12:00:00Z');
-    expect(out).toContain('5');
-    expect(out).toMatch(/Mar/i);
+  it('formats an ISO timestamp as day and short month, without the year', () => {
+    // Built from local noon so the day is the same in any timezone
+    const date = new Date(2026, 2, 15, 12);
+    const out = shortDate(date.toISOString());
+    expect(out).toContain('15');
+    expect(out).toContain(date.toLocaleDateString(undefined, { month: 'short' }));
     expect(out).not.toContain('2026');
   });
 });
