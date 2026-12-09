@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { borgenOffers, lastCampRestock, parseBorgenShop } from './borgenShop';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { borgenOffers, lastCampRestock, parseBorgenShop, shortDate, toStock } from './borgenShop';
 
 describe('parseBorgenShop', () => {
   it('reads Mercantile items, prices and the Bucks balance', () => {
@@ -37,6 +37,39 @@ describe('parseBorgenShop', () => {
   it('uses the last "Take a look" when older pages are still in the text', () => {
     const text = ['Take a look', 'Stale Item', '10 Bucks', 'Take a look', 'Fresh Item', '20 Bucks'].join('\n');
     expect(parseBorgenShop(text)?.items).toEqual([{ item: 'Fresh Item', price: 20 }]);
+  });
+
+  it('strips bullet prefixes, blank lines and stray whitespace', () => {
+    const text = '  Take a look  \n\n* Magic Bean\n  \n* 5 Bucks\n';
+    expect(parseBorgenShop(text)?.items).toEqual([{ item: 'Magic Bean', price: 5 }]);
+  });
+
+  it('accepts a singular "Borgen Buck" price and leaves the balance undefined when absent', () => {
+    const capture = parseBorgenShop('Take a look\nOne Thing\n1 Borgen Buck');
+    expect(capture).toEqual({
+      shop: 'mercantile',
+      currency: 'Borgen Bucks',
+      items: [{ item: 'One Thing', price: 1 }],
+      balance: undefined,
+    });
+  });
+
+  it('takes the first line of a block as the name and ignores description and control lines', () => {
+    const text = ['Take a look', 'Fancy Hat', 'Looks very fancy.', 'Worn by nobles.', '− + +MAX', '+MAX', '40 Bucks'].join('\n');
+    expect(parseBorgenShop(text)?.items).toEqual([{ item: 'Fancy Hat', price: 40 }]);
+  });
+
+  it('skips a price line that has no item name before it', () => {
+    const text = ['Take a look', '− + +MAX', '10 Bucks', 'Real Item', '20 Bucks'].join('\n');
+    expect(parseBorgenShop(text)?.items).toEqual([{ item: 'Real Item', price: 20 }]);
+  });
+
+  it('decides the currency from the first price line', () => {
+    const text = ['Take a look', 'A', '5 Ancient Coins', 'B', '6 Bucks'].join('\n');
+    const capture = parseBorgenShop(text);
+    expect(capture?.currency).toBe('Ancient Coins');
+    expect(capture?.shop).toBe('camp');
+    expect(capture?.items).toEqual([{ item: 'A', price: 5 }, { item: 'B', price: 6 }]);
   });
 
   it('returns null when it is not a shop page', () => {
@@ -91,5 +124,40 @@ describe('borgenOffers', () => {
 
   it('returns nothing for an item no shop sells', () => {
     expect(borgenOffers('Bean', {})).toEqual([]);
+  });
+});
+
+describe('shortDate', () => {
+  it('formats an ISO timestamp as day and short month, without the year', () => {
+    // Built from local noon so the day is the same in any timezone
+    const date = new Date(2026, 2, 15, 12);
+    const out = shortDate(date.toISOString());
+    expect(out).toContain('15');
+    expect(out).toContain(date.toLocaleDateString(undefined, { month: 'short' }));
+    expect(out).not.toContain('2026');
+  });
+});
+
+describe('toStock', () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-12-09T05:30:00Z'));
+  });
+  afterEach(() => vi.useRealTimers());
+
+  it('keeps the capture and stamps it with the current time', () => {
+    const capture = { shop: 'camp' as const, currency: 'Ancient Coins', items: [{ item: 'Relic', price: 9 }], balance: 7 };
+    expect(toStock(capture)).toEqual({
+      items: [{ item: 'Relic', price: 9 }],
+      currency: 'Ancient Coins',
+      balance: 7,
+      capturedAt: '2026-12-09T05:30:00.000Z',
+    });
+  });
+
+  it('drops the shop key and passes through a missing balance', () => {
+    const stock = toStock({ shop: 'mercantile', currency: 'Borgen Bucks', items: [] });
+    expect(stock).not.toHaveProperty('shop');
+    expect(stock.balance).toBeUndefined();
   });
 });
