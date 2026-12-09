@@ -97,7 +97,9 @@ export function useSync() {
             if (readError || !row) throw new Error(readError?.message ?? 'Could not re-read saved data');
             if (genRef.current !== gen) return;
             const remote = (row.state ?? {}) as Json;
-            next = mergeStates(defaultState() as unknown as Json, next, remote);
+            // (A row with no state counts as empty: keep everything local.)
+            // Like the first read, the saved row wins over what was in memory before sign-in; edits since then win
+            next = !row.state ? next : mergeStates(localBaseRef.current ?? (defaultState() as unknown as Json), next, remote);
             baseRef.current = { state: remote, updatedAt: row.updated_at as string };
             useStore.getState().importState(next as unknown as AppState);
             continue;

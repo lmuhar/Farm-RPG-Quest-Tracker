@@ -883,7 +883,7 @@ describe('useSync auth actions and cleanup', () => {
     expect(hook().syncStatus).toBe('synced');
   });
 
-  it('seeding an empty account does not overwrite a row another device created between the read and the insert', async () => {
+  it('seeding an empty account does not overwrite a row another device created between the read and the insert (the saved row wins over pre-sign-in data)', async () => {
     useStore.getState().setInventoryItem('Egg', 2);
     h.session = { user: U1 };
     const d = deferred();
@@ -894,8 +894,8 @@ describe('useSync auth actions and cleanup', () => {
     h.deferSelect = null;
     d.release();
     await settle();
-    expect(h.row?.state?.inventory).toEqual({ Wood: 5, Egg: 2 });
-    expect(inv()).toEqual({ Wood: 5, Egg: 2 });
+    expect(h.row?.state?.inventory).toEqual({ Wood: 5 });
+    expect(inv()).toEqual({ Wood: 5 });
     expect(hook().syncStatus).toBe('synced');
   });
 
