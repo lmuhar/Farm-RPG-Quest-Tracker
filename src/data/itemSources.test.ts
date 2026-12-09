@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { bestDrop, formatRate, itemLocations, itemSources, sourceHint } from './itemSources';
 import { RARE_ITEMS } from './bottlenecks';
+import petsData from './pets.json';
+import locksmithData from './locksmith-items.json';
 
 describe('formatRate', () => {
   it('keeps one decimal below 10', () => {
@@ -83,5 +85,76 @@ describe('sourceHint', () => {
     const hint = sourceHint(entry![0]);
     expect(typeof hint).toBe('string');
     expect(hint!.length).toBeGreaterThan(0);
+  });
+});
+
+// Items whose hint comes from pet loot or locksmith containers: nothing earlier in the
+// chain (production/farming, the rare-item note) applies to them
+describe('sourceHint: pet loot and locksmith', () => {
+  const pets = petsData as { name: string; loot: Record<string, string[]> }[];
+  const boxes = locksmithData as Record<string, { name: string }[]>;
+  const steady = (item: string) => (itemSources[item] ?? []).some((x) => x.type === 'production' || x.type === 'farming');
+  const hasRareNote = (item: string) => {
+    const note = RARE_ITEMS.get(item);
+    return !!note && !note.startsWith('Unknown');
+  };
+  const petsFor = (item: string) =>
+    pets.filter((p) => new Set(Object.values(p.loot).flat()).has(item)).map((p) => p.name);
+  const reachesPets = (item: string) => !steady(item) && !hasRareNote(item) && petsFor(item).length > 0;
+  const reachesBoxes = (item: string) =>
+    !steady(item) && !hasRareNote(item) && petsFor(item).length === 0 && (boxes[item]?.length ?? 0) > 0;
+  const petItems = [...new Set(pets.flatMap((p) => Object.values(p.loot).flat()))].filter(reachesPets);
+  const boxItems = Object.keys(boxes).filter(reachesBoxes);
+
+  it('names the pet when only one pet drops the item', () => {
+    const item = petItems.find((i) => petsFor(i).length === 1);
+    expect(item).toBeDefined();
+    expect(sourceHint(item!)).toBe(`Pet loot: ${petsFor(item!)[0]}`);
+  });
+
+  it('names both pets when exactly two drop it, with no ellipsis', () => {
+    const item = petItems.find((i) => petsFor(i).length === 2);
+    expect(item).toBeDefined();
+    expect(sourceHint(item!)).toBe(`Pet loot: ${petsFor(item!).join(', ')}`);
+  });
+
+  it('lists the first two pets and an ellipsis when more than two drop it', () => {
+    const item = petItems.find((i) => petsFor(i).length > 2);
+    expect(item).toBeDefined();
+    expect(sourceHint(item!)).toBe(`Pet loot: ${petsFor(item!).slice(0, 2).join(', ')}…`);
+  });
+
+  it('names the container when one holds the item', () => {
+    const item = boxItems.find((i) => boxes[i].length === 1);
+    expect(item).toBeDefined();
+    expect(sourceHint(item!)).toBe(`Locksmith: ${boxes[item!][0].name}`);
+  });
+
+  it('names both containers when exactly two hold it, with no ellipsis', () => {
+    const item = boxItems.find((i) => boxes[i].length === 2);
+    expect(item).toBeDefined();
+    expect(sourceHint(item!)).toBe(`Locksmith: ${boxes[item!].map((b) => b.name).join(', ')}`);
+  });
+
+  it('lists the first two containers and an ellipsis when more than two hold it', () => {
+    const item = boxItems.find((i) => boxes[i].length > 2);
+    expect(item).toBeDefined();
+    expect(sourceHint(item!)).toBe(`Locksmith: ${boxes[item!].slice(0, 2).map((b) => b.name).join(', ')}…`);
+  });
+
+  it('prefers pet loot over a locksmith container', () => {
+    const item = petItems.find((i) => (boxes[i]?.length ?? 0) > 0);
+    expect(item).toBeDefined();
+    expect(sourceHint(item!)!.startsWith('Pet loot: ')).toBe(true);
+  });
+
+  it('prefers a steady source over pet loot', () => {
+    const item = pets.flatMap((p) => Object.values(p.loot).flat()).find(steady);
+    expect(item).toBeDefined();
+    const expected = itemSources[item!]
+      .filter((x) => x.type === 'production' || x.type === 'farming')
+      .map((x) => x.label)
+      .join(' · ');
+    expect(sourceHint(item!)).toBe(expected);
   });
 });
