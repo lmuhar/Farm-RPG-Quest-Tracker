@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import questsData from './data/quests.json';
-import { buildGatherPlan, buildHoldPlan, currentIndex, HOLD_LINES, shortQuestName } from './holdQuests';
-import { bestRunLocation, recipeFor } from './questNeeds';
+import { buildHoldPlan, currentIndex, HOLD_LINES, shortQuestName } from './holdQuests';
+import { recipeFor } from './questNeeds';
 import { isHoldQuest } from './questNeeds';
 import { parseItems } from './utils';
 import type { Quest, QuestStatus } from './types';
@@ -210,95 +210,5 @@ describe('buildHoldPlan', () => {
     const first = fresh.feeds.find((f) => f.from.startsWith('STARMAPS'))!;
     const later = buildHoldPlan(done(starmaps, starmaps.quests.length - 1), {});
     expect(later.feeds.some((f) => f.from === first.from && f.item === first.item)).toBe(false);
-  });
-});
-
-describe('buildGatherPlan', () => {
-  const noSource = () => null;
-  // An item with no recipe that drops somewhere you can run
-  const gatherable = (() => {
-    for (const q of allQuests) {
-      for (const { item } of parseItems(q.itemsRequired)) {
-        if (!recipeFor(item) && bestRunLocation(item)) return item;
-      }
-    }
-  })()!;
-
-  it('is empty when nothing is short', () => {
-    expect(buildGatherPlan(new Map(), {}, new Map(), noSource)).toEqual({ stops: [], cook: [], other: [] });
-  });
-
-  it('sends a gatherable item to its best location with attempts = qty x rate rounded up', () => {
-    expect(gatherable).toBeDefined();
-    const best = bestRunLocation(gatherable)!;
-    const plan = buildGatherPlan(new Map([[gatherable, 7]]), {}, new Map(), noSource);
-    expect(plan.other).toEqual([]);
-    expect(plan.stops).toHaveLength(1);
-    const stop = plan.stops[0];
-    expect(stop.location).toBe(best.name);
-    expect(stop.type).toBe(best.type);
-    expect(stop.attempts).toBe(Math.ceil(7 * best.rate));
-    expect(stop.items).toEqual([{ item: gatherable, qty: 7, rate: best.rate, forItems: [], madeInto: [] }]);
-  });
-
-  it('puts items with no run location under other, using the supplied source or "Unknown source"', () => {
-    const short = new Map([['Zzz Mystery', 2], ['Aaa Mystery', 1]]);
-    const plan = buildGatherPlan(short, {}, new Map(), (i) => (i === 'Aaa Mystery' ? 'Shop' : null));
-    expect(plan.stops).toEqual([]);
-    expect(plan.other).toEqual([
-      { item: 'Zzz Mystery', qty: 2, source: 'Unknown source', forItems: [] },
-      { item: 'Aaa Mystery', qty: 1, source: 'Shop', forItems: [] },
-    ].sort((a, b) => a.source.localeCompare(b.source) || a.item.localeCompare(b.item)));
-  });
-
-  it('uses up spare stock of crafted intermediates before gathering, but not reserved stock', () => {
-    const total = (p: ReturnType<typeof buildGatherPlan>, item: string) =>
-      p.stops.flatMap((s) => s.items).filter((i) => i.item === item).reduce((n, i) => n + i.qty, 0) +
-      p.other.filter((o) => o.item === item).reduce((n, o) => n + o.qty, 0);
-    // A crafted item with an ingredient that ends up on the gather list
-    let pick: { product: string; ing: string; baseQty: number } | undefined;
-    for (const q of allQuests) {
-      for (const { item } of parseItems(q.itemsRequired)) {
-        for (const ing of recipeFor(item) ?? []) {
-          const baseQty = total(buildGatherPlan(new Map([[item, 1]]), {}, new Map(), noSource), ing.item);
-          if (baseQty > 0 && !pick) pick = { product: item, ing: ing.item, baseQty };
-        }
-      }
-    }
-    expect(pick, 'expected a crafted quest item with a gatherable ingredient').toBeDefined();
-    const short = new Map([[pick!.product, 1]]);
-    const withStock = buildGatherPlan(short, { [pick!.ing]: 100000 }, new Map(), noSource);
-    expect(total(withStock, pick!.ing)).toBe(0);
-    const reserved = buildGatherPlan(short, { [pick!.ing]: 100000 }, new Map([[pick!.ing, 100000]]), noSource);
-    expect(total(reserved, pick!.ing)).toBe(pick!.baseQty);
-  });
-
-  it('sorts stops with more items first, then fewer attempts', () => {
-    const short = new Map<string, number>();
-    for (const q of allQuests.slice(0, 200)) for (const { item, quantity } of parseItems(q.itemsRequired)) short.set(item, quantity);
-    const plan = buildGatherPlan(short, {}, new Map(), noSource);
-    expect(plan.stops.length).toBeGreaterThan(1);
-    for (let i = 1; i < plan.stops.length; i++) {
-      const a = plan.stops[i - 1], b = plan.stops[i];
-      expect(a.items.length > b.items.length || (a.items.length === b.items.length && a.attempts <= b.attempts)).toBe(true);
-    }
-    for (const s of plan.stops) {
-      expect(s.attempts).toBe(Math.max(...s.items.map((i) => Math.ceil(i.qty * i.rate))));
-      const w = s.items.map((i) => i.qty * i.rate);
-      expect(w).toEqual([...w].sort((x, y) => y - x));
-    }
-    const sources = plan.other.map((o) => `${o.source}|${o.item}`);
-    expect(plan.other.map((o) => o.source)).toEqual(plan.other.map((o) => o.source).sort((a, b) => a.localeCompare(b)));
-    expect(sources.length).toBe(plan.other.length);
-  });
-
-  it('lists cooked items under "Kitchen"', () => {
-    const short = new Map<string, number>();
-    for (const q of allQuests) for (const { item, quantity } of parseItems(q.itemsRequired)) short.set(item, quantity);
-    const plan = buildGatherPlan(short, {}, new Map(), noSource);
-    expect(plan.cook.length).toBeGreaterThan(0);
-    expect(plan.cook.every((c) => c.source === 'Kitchen')).toBe(true);
-    const names = plan.cook.map((c) => c.item);
-    expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
   });
 });

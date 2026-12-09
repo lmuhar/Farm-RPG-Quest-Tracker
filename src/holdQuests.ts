@@ -8,7 +8,7 @@
 import questsData from './data/quests.json';
 import type { Quest, QuestStatus } from './types';
 import { compareQuests, parseItems } from './utils';
-import { breakDown, bestRunLocation, recipeFor } from './questNeeds';
+import { recipeFor } from './questNeeds';
 
 export type HoldLineKey = 'starmaps' | 'pamrats';
 
@@ -203,52 +203,4 @@ export function buildHoldPlan(
   rows.sort((a, b) => b.holdNow - a.holdNow || a.item.localeCompare(b.item));
   const maxHold = rows.reduce((m, r) => Math.max(m, r.holdNext), 0);
   return { current, rows, clashes, feeds, maxHold };
-}
-
-// ── Where to get what's still short ─────────────────────────────────────────
-// Crafted items are broken down to what you'd actually go and gather, using up
-// spare intermediates you already have first (never ones you're holding for
-// these quests). Gatherable items go to the location where they drop most
-// often; everything else is listed with its best other source.
-
-export interface GatherItem { item: string; qty: number; rate: number; forItems: string[]; madeInto: string[] }
-export interface GatherStop { location: string; type: string; items: GatherItem[]; attempts: number; forItems: string[] }
-export interface OtherNeed { item: string; qty: number; source: string; forItems: string[] }
-
-export interface GatherPlan {
-  stops: GatherStop[];
-  cook: OtherNeed[];      // cooked items (the Kitchen, not Craftworks)
-  other: OtherNeed[];     // pet loot, locksmith, wishing well, crops, shops…
-}
-
-export function buildGatherPlan(
-  short: Map<string, number>,
-  inventory: Record<string, number>,
-  reserved: Map<string, number>,
-  sourceOf: (item: string) => string | null,
-): GatherPlan {
-  const { raw, cook } = breakDown(short, inventory, reserved);
-  const stopMap = new Map<string, GatherStop>();
-  const other: OtherNeed[] = [];
-  for (const [item, r] of raw) {
-    const best = bestRunLocation(item);
-    if (best) {
-      const stop = stopMap.get(best.name) ?? { location: best.name, type: best.type, items: [], attempts: 0, forItems: [] };
-      stop.items.push({ item, qty: r.qty, rate: best.rate, forItems: r.forItems, madeInto: r.madeInto });
-      for (const f of r.forItems) if (!stop.forItems.includes(f)) stop.forItems.push(f);
-      stop.attempts = Math.max(stop.attempts, Math.ceil(r.qty * best.rate));
-      stopMap.set(best.name, stop);
-    } else {
-      other.push({ item, qty: r.qty, source: sourceOf(item) ?? 'Unknown source', forItems: r.forItems });
-    }
-  }
-  const stops = [...stopMap.values()];
-  for (const st of stops) st.items.sort((a, b) => b.qty * b.rate - a.qty * a.rate);
-  stops.sort((a, b) => b.items.length - a.items.length || a.attempts - b.attempts);
-  other.sort((a, b) => a.source.localeCompare(b.source) || a.item.localeCompare(b.item));
-  return {
-    stops,
-    cook: [...cook].map(([item, r]) => ({ item, qty: r.qty, source: 'Kitchen', forItems: r.forItems })).sort((a, b) => a.item.localeCompare(b.item)),
-    other,
-  };
 }
