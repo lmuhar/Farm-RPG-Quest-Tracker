@@ -103,14 +103,18 @@ export function isLimitedTime(quest: Quest): boolean {
 }
 
 export function formatDuration(minutes: number): string {
-  if (minutes < 1) return `${Math.round(minutes * 60)}s`;
-  if (minutes < 60) {
-    const m = Math.floor(minutes);
-    const s = Math.round((minutes - m) * 60);
+  // Round once, to whole seconds, so a value like 59.999 minutes carries into
+  // the next unit instead of showing "59m 60s".
+  const totalSeconds = Math.round(minutes * 60);
+  if (totalSeconds < 60) return `${totalSeconds}s`;
+  if (totalSeconds < 3600) {
+    const m = Math.floor(totalSeconds / 60);
+    const s = totalSeconds % 60;
     return s > 0 ? `${m}m ${s}s` : `${m}m`;
   }
-  const h = Math.floor(minutes / 60);
-  const m = Math.round(minutes % 60);
+  const totalMinutes = Math.round(minutes); // not totalSeconds/60: rounding twice can add a minute
+  const h = Math.floor(totalMinutes / 60);
+  const m = totalMinutes % 60;
   if (m === 0) return `${h}h`;
   return `${h}h ${m}m`;
 }

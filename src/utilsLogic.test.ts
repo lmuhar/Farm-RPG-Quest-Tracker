@@ -147,13 +147,30 @@ describe('formatDuration', () => {
     expect(formatDuration(120)).toBe('2h');
     expect(formatDuration(150)).toBe('2h 30m');
   });
-  it('currently rolls seconds over to "59m 60s" (known bug)', () => {
-    // BUG: 59.999 minutes renders as "59m 60s" because the seconds are rounded without carrying. Update this test when fixed.
-    expect(formatDuration(59.999)).toBe('59m 60s');
+  it('carries rounded seconds into the next minute and hour', () => {
+    expect(formatDuration(0.9999)).toBe('1m');     // 59.994s rounds to 60s
+    expect(formatDuration(1.9999)).toBe('2m');
+    expect(formatDuration(59.999)).toBe('1h');     // not "59m 60s"
+    expect(formatDuration(59.99)).toBe('59m 59s');
   });
-  it('currently rolls minutes over to "1h 60m" (known bug)', () => {
-    // BUG: 119.6 minutes renders as "1h 60m" because the minutes are rounded without carrying. Update this test when fixed.
-    expect(formatDuration(119.6)).toBe('1h 60m');
+  it('carries rounded minutes into the next hour', () => {
+    expect(formatDuration(119.6)).toBe('2h');      // not "1h 60m"
+    expect(formatDuration(119.4)).toBe('1h 59m');
+    expect(formatDuration(89.5)).toBe('1h 30m');
+  });
+  it('rounds the hours branch from the original minutes, not twice', () => {
+    expect(formatDuration(60)).toBe('1h');
+    expect(formatDuration(60.4917)).toBe('1h');    // double rounding would give "1h 1m"
+    expect(formatDuration(60.5)).toBe('1h 1m');
+    expect(formatDuration(89.4917)).toBe('1h 29m');
+  });
+  it('rounds just under a minute to whole seconds', () => {
+    expect(formatDuration(0.99)).toBe('59s');
+  });
+  it('never shows 60 of a smaller unit', () => {
+    for (let m = 0; m < 5000; m += 0.0937) {
+      expect(formatDuration(m)).not.toMatch(/\b60[sm]\b/);
+    }
   });
 });
 
