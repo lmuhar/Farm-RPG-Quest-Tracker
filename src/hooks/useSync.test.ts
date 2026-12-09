@@ -864,6 +864,41 @@ describe('useSync auth actions and cleanup', () => {
     expect(count('select')).toBe(0);
   });
 
+  it('after a skipped reload, the save is retried on its own with no further edit', async () => {
+    await mountSignedIn();
+    h.beforeUpdate = () => {
+      h.failNext = { op: 'update', message: 'boom' };
+    };
+    await edit(() => useStore.getState().setInventoryItem('Apple', 3));
+    await act(async () => hook().pullNow());
+    await settle();
+    expect(count('select')).toBe(0);
+    expect(hook().syncStatus).toBe('error');
+
+    h.beforeUpdate = null;
+    h.failNext = null;
+    clearCalls();
+    await tick(2000);
+    expect(h.log).toEqual(['update']);
+    expect(h.row?.state?.inventory).toEqual({ Apple: 3 });
+    expect(hook().syncStatus).toBe('synced');
+  });
+
+  it('a retry that keeps failing does not loop', async () => {
+    await mountSignedIn();
+    h.beforeUpdate = () => {
+      h.failNext = { op: 'update', message: 'boom' };
+    };
+    await edit(() => useStore.getState().setInventoryItem('Apple', 3));
+    await act(async () => hook().pullNow());
+    await settle();
+    clearCalls();
+    await tick(2000);
+    await tick(10000);
+    expect(count('update')).toBe(1);
+    expect(inv()).toEqual({ Apple: 3 });
+  });
+
   it('after a skipped reload, the next edit saves everything and a later pullNow reloads normally', async () => {
     await mountSignedIn();
     h.beforeUpdate = () => {
