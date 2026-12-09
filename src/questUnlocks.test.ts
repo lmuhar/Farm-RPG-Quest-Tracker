@@ -116,11 +116,22 @@ describe('nextTowerUnlock', () => {
     const first = nextTowerUnlock(ctx())!;
     const statuses = Object.fromEntries(first.quests.map((q) => [q.id, 'completed' as QuestStatus]));
     const after = nextTowerUnlock(ctx({ questStatuses: statuses }));
-    expect(after?.quests.some((q) => first.quests.includes(q))).not.toBe(true);
+    // Whatever is suggested next (or nothing) must not include the quests just completed
+    expect(after === undefined || after.quests.every((q) => !first.quests.includes(q))).toBe(true);
+    expect(after === undefined || after.level >= first.level).toBe(true);
   });
 
   it('ignores a quest when a skill is also short', () => {
-    expect(nextTowerUnlock(ctx({ player: novice }))?.quests.every((q) => q.farmingLv <= 1 && q.fishingLv <= 1)).not.toBe(false);
+    const result = nextTowerUnlock(ctx({ player: novice, towerLevel: 0 }));
+    // Every quest it does promise has no skill or NPC blocker for this player
+    for (const q of result?.quests ?? []) {
+      expect(getQuestBlockers(q, ctx({ player: novice })).skills).toEqual([]);
+    }
+    // And the skill-blocked quests that a maxed player would get are not promised
+    const maxedQuests = nextTowerUnlock(ctx({ towerLevel: 0 }))!.quests;
+    const blocked = maxedQuests.filter((q) => getQuestBlockers(q, ctx({ player: novice })).skills.length > 0);
+    expect(blocked.length).toBeGreaterThan(0);
+    for (const q of blocked) expect(result?.quests ?? []).not.toContain(q);
   });
 
   it('returns undefined when the player is above every Tower requirement', () => {
@@ -147,8 +158,9 @@ describe('getUnlockSuggestions', () => {
     const child = quests.find((q) => q.prereqId && byId.has(q.prereqId) && q.farmingLv > 1)!;
     const parent = byId.get(child.prereqId!)!;
     const out = getUnlockSuggestions(ctx({ player: novice, towerLevel: 100_000, questStatuses: { [parent.id]: 'active' } }));
+    expect(getQuestBlockers(child, ctx({ player: novice })).skills.length).toBeGreaterThan(0);
     const hit = out.find((s) => s.kind === 'quest' && s.quest.id === parent.id);
-    expect(hit?.quests.includes(child)).not.toBe(true);
+    expect(hit === undefined || !hit.quests.includes(child)).toBe(true);
   });
 
   it('does not count unlocks that are already completed or active', () => {
@@ -156,7 +168,10 @@ describe('getUnlockSuggestions', () => {
     const parent = byId.get(child.prereqId!)!;
     const out = getUnlockSuggestions(ctx({ towerLevel: 100_000, questStatuses: { [parent.id]: 'active', [child.id]: 'completed' } }));
     const hit = out.find((s) => s.kind === 'quest' && s.quest.id === parent.id);
-    expect(hit?.quests.includes(child)).not.toBe(true);
+    expect(hit === undefined || !hit.quests.includes(child)).toBe(true);
+    // Sanity: without the completed status the same child is offered
+    const control = getUnlockSuggestions(ctx({ towerLevel: 100_000, questStatuses: { [parent.id]: 'active' } }));
+    expect(control.find((s) => s.kind === 'quest' && s.quest.id === parent.id)?.quests).toContain(child);
   });
 
   it('respects the limit and ranks the suggestion opening the most quests first', () => {
