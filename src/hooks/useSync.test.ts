@@ -791,6 +791,105 @@ describe('useSync auth actions and cleanup', () => {
     expect(count('select')).toBe(0);
   });
 
+  it('pullNow keeps the edit and skips the reload when the flush save and its retry both fail', async () => {
+    await mountSignedIn();
+    h.beforeUpdate = () => {
+      h.failNext = { op: 'update', message: 'boom' };
+    };
+    await edit(() => useStore.getState().setInventoryItem('Apple', 3));
+    await act(async () => hook().pullNow());
+    await settle();
+    expect(h.log).toEqual(['update', 'update']);
+    expect(inv()).toEqual({ Apple: 3 });
+    expect(h.row?.state?.inventory).toEqual({});
+    expect(hook().syncStatus).toBe('error');
+  });
+
+  it('pullNow retries a failed flush once, and reloads after the retry succeeds', async () => {
+    await mountSignedIn();
+    h.failNext = { op: 'update', message: 'boom' };
+    await edit(() => useStore.getState().setInventoryItem('Apple', 3));
+    await act(async () => hook().pullNow());
+    await settle();
+    expect(h.log).toEqual(['update', 'update', 'select']);
+    expect(h.row?.state?.inventory).toEqual({ Apple: 3 });
+    expect(inv()).toEqual({ Apple: 3 });
+    expect(hook().syncStatus).toBe('synced');
+  });
+
+  it('an edit made while pullNow waits for an in-flight save is sent before the reload', async () => {
+    await mountSignedIn();
+    const d = deferred();
+    h.deferUpdate = d.promise;
+    await edit(() => useStore.getState().setInventoryItem('Apple', 3));
+    await tick(2000);
+    await act(async () => hook().pullNow());
+    await edit(() => useStore.getState().setInventoryItem('Bean', 1));
+    d.release();
+    await settle();
+    expect(h.log).toEqual(['update', 'update', 'select']);
+    expect(h.row?.state?.inventory).toEqual({ Apple: 3, Bean: 1 });
+    expect(inv()).toEqual({ Apple: 3, Bean: 1 });
+    await tick(5000);
+    expect(count('update')).toBe(2);
+  });
+
+  it('a tab switch with a failing save keeps the edit and does not reload', async () => {
+    await mountSignedIn();
+    h.beforeUpdate = () => {
+      h.failNext = { op: 'update', message: 'boom' };
+    };
+    await edit(() => useStore.getState().setInventoryItem('Apple', 3));
+    await fireVisibility();
+    expect(h.log).toEqual(['update', 'update']);
+    expect(inv()).toEqual({ Apple: 3 });
+    expect(hook().syncStatus).toBe('error');
+  });
+
+  it('signing out while the retry save is in flight does not read afterwards', async () => {
+    await mountSignedIn();
+    const d = deferred();
+    h.beforeUpdate = () => {
+      h.beforeUpdate = null;
+      h.failNext = { op: 'update', message: 'boom' };
+      h.deferUpdate = d.promise; // the retry waits here
+    };
+    await edit(() => useStore.getState().setInventoryItem('Apple', 3));
+    await act(async () => hook().pullNow());
+    await settle();
+    expect(h.log).toEqual(['update', 'update']);
+    await fireAuth('SIGNED_OUT', null);
+    d.release();
+    await settle();
+    expect(count('select')).toBe(0);
+  });
+
+  it('after a skipped reload, the next edit saves everything and a later pullNow reloads normally', async () => {
+    await mountSignedIn();
+    h.beforeUpdate = () => {
+      h.failNext = { op: 'update', message: 'boom' };
+    };
+    await edit(() => useStore.getState().setInventoryItem('Apple', 3));
+    await act(async () => hook().pullNow());
+    await settle();
+    expect(count('select')).toBe(0);
+
+    h.beforeUpdate = null;
+    h.failNext = null;
+    clearCalls();
+    await edit(() => useStore.getState().setInventoryItem('Bean', 1));
+    await tick(2000);
+    expect(count('update')).toBe(1);
+    expect(h.row?.state?.inventory).toEqual({ Apple: 3, Bean: 1 });
+    expect(hook().syncStatus).toBe('synced');
+
+    clearCalls();
+    await act(async () => hook().pullNow());
+    await settle();
+    expect(h.log).toEqual(['select']);
+    expect(inv()).toEqual({ Apple: 3, Bean: 1 });
+  });
+
   it('signIn starts Google OAuth redirecting back to this origin', async () => {
     await mount();
     await act(async () => {
