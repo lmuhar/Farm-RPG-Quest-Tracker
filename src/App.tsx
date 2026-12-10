@@ -71,7 +71,7 @@ interface HashSyncPayload {
 export default function App() {
   const { player, questStatuses, towerLevel, importState } = useStore();
   const sync = useSync();
-  const [tab, setTab] = useState<Tab>('tower');
+  const [tab, setTab] = useState<Tab>('dashboard');
   const [plannerLocation, setPlannerLocation] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [globalSearch, setGlobalSearch] = useState('');
@@ -236,7 +236,7 @@ export default function App() {
           </button>
 
           <button
-            onClick={() => { setTab('tower'); setMenuOpen(false); }}
+            onClick={() => { setTab('dashboard'); setMenuOpen(false); }}
             className="flex items-center gap-2 flex-1 md:flex-none justify-center md:justify-start rounded-lg transition-opacity hover:opacity-80"
             aria-label="Home"
           >
