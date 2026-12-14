@@ -11,13 +11,14 @@ import { BottleneckPanel } from './BottleneckPanel';
 import { getUnlockSuggestions } from '../questUnlocks';
 import type { BottleneckEntry } from './BottleneckPanel';
 import { ItemIcon } from './ItemIcon';
-import { upcomingTowerMasteries } from '../towerMastery';
+import { upcomingTowerMasteries, upcomingPassiveTowerMasteries } from '../towerMastery';
 
 interface Recipe { id: string; name: string; ingredients: { item: string; quantity: number }[] }
 const allRecipes = recipesData as Recipe[];
 const recipeByName = new Map<string, Recipe>(allRecipes.map(r => [r.name.toLowerCase(), r]));
 const allQuestsData = questsData as Quest[];
 const TOWER_MASTERY_FLOORS = 5;
+const PASSIVE_TOWER_MASTERIES = 5;
 const npcItemsMap = new Map((npcsData as { name: string; items: string[] }[]).map(n => [n.name, n.items]));
 
 // "for Quest A, Quest B +3 more"
@@ -589,8 +590,19 @@ export function Dashboard({ activeQuests, nextUpQuests }: Props) {
   const towerMasteries = useMemo(() => {
     const all = upcomingTowerMasteries({ towerLevel, masteryLevels, masteryProgress });
     const floors = [...new Set(all.map((m) => m.level))].slice(0, TOWER_MASTERY_FLOORS);
-    return { shown: all.filter((m) => floors.includes(m.level)), total: all.length };
+    return { shown: all.filter((m) => floors.includes(m.level)), total: all.length, floors };
   }, [towerLevel, masteryLevels, masteryProgress]);
+
+  // Next few passive ones (made from Wood, Nails, Iron…) beyond the floors shown above,
+  // so a Craftworks line can work on them before you get there
+  const passiveTowerMasteries = useMemo(
+    () => upcomingPassiveTowerMasteries(
+      { towerLevel, masteryLevels, masteryProgress },
+      PASSIVE_TOWER_MASTERIES,
+      (m) => towerMasteries.floors.includes(m.level),
+    ),
+    [towerLevel, masteryLevels, masteryProgress, towerMasteries],
+  );
 
   const growDoneLabel = (totalMinutes: number) => {
     const finishAt = new Date(Date.now() + totalMinutes * 60 * 1000);
@@ -673,6 +685,41 @@ export function Dashboard({ activeQuests, nextUpQuests }: Props) {
                 </div>
                 <div className="h-1.5 rounded-full overflow-hidden ml-5" style={{ background: 'var(--surface-inset)' }}>
                   <div className="h-full rounded-full" style={{ width: `${Math.round(m.pct * 100)}%`, background: 'var(--accent-orange)' }} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Passive tower mastery requirements */}
+      {passiveTowerMasteries.length > 0 && (
+        <div
+          className="rounded-xl overflow-hidden"
+          style={{ background: 'var(--surface-card)', border: '1px solid var(--accent-yellow-border)' }}
+        >
+          <div className="px-4 py-2.5 flex items-center gap-2" style={{ background: 'var(--accent-yellow-bg)', borderBottom: '1px solid var(--accent-yellow-border)' }}>
+            <Hammer size={13} style={{ color: 'var(--accent-yellow)' }} />
+            <span className="text-xs font-bold uppercase tracking-widest" style={{ color: 'var(--accent-yellow)' }}>Passive Tower Masteries</span>
+            <span className="text-xs ml-1" style={{ color: 'var(--accent-yellow)', opacity: 0.7 }}>— passive materials only</span>
+          </div>
+          <div className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
+            {passiveTowerMasteries.map((m) => (
+              <div key={`${m.level}-${m.tier}-${m.item}`} className="px-4 py-2.5 space-y-1.5">
+                <div className="flex items-center gap-2">
+                  <Building2 size={12} style={{ color: 'var(--accent-yellow)', flexShrink: 0 }} />
+                  <span className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>
+                    <ItemIcon item={m.item} />{m.item}
+                  </span>
+                  <span className="text-xs" style={{ color: 'var(--text-muted)' }}>
+                    Floor {m.level} · {m.level - towerLevel} away · {m.tier === 3 ? 'Mega' : 'Grand'}
+                  </span>
+                  <span className="text-xs ml-auto flex-shrink-0" style={{ fontFamily: 'var(--font-mono)', color: 'var(--accent-yellow)' }}>
+                    {m.count.toLocaleString()}{m.estimated ? '+' : ''} / {m.target.toLocaleString()}
+                  </span>
+                </div>
+                <div className="h-1.5 rounded-full overflow-hidden ml-5" style={{ background: 'var(--surface-inset)' }}>
+                  <div className="h-full rounded-full" style={{ width: `${Math.round(m.pct * 100)}%`, background: 'var(--accent-yellow)' }} />
                 </div>
               </div>
             ))}

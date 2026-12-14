@@ -1,4 +1,7 @@
 import towerMasteryData from './data/tower-mastery-items.json';
+import recipesData from './data/recipes.json';
+import { PASSIVE_INPUTS } from './data/passiveMaterials';
+import { resolveRawIngredients } from './utils';
 
 // From level 201 each Tower level also needs specific items mastered: Mega
 // Mastery (1M) for 201–300, then a mix of Grand (100K) and Mega from 301.
@@ -58,4 +61,32 @@ export function upcomingTowerMasteries(state: {
   return [...towerMasteryByLevel(state.masteryLevels, state.masteryProgress).values()]
     .flat()
     .filter((r) => r.level > state.towerLevel && !r.done);
+}
+
+type Recipe = { name: string; ingredients: { item: string; quantity: number }[] };
+const recipeMap = new Map((recipesData as Recipe[]).map((r) => [r.name.toLowerCase(), r]));
+const passiveCache = new Map<string, boolean>();
+
+// True when an item can be mastered on passive materials alone (Wood, Nails,
+// Iron… which refill by themselves): every raw ingredient of its recipe chain
+// is a passive input, or the item is one itself.
+export function isPassiveMasteryItem(item: string): boolean {
+  let passive = passiveCache.get(item);
+  if (passive === undefined) {
+    passive = [...resolveRawIngredients(item, 1, recipeMap).keys()].every((raw) => PASSIVE_INPUTS.has(raw));
+    passiveCache.set(item, passive);
+  }
+  return passive;
+}
+
+// The next few unfinished passive requirements above your floor, nearest first,
+// so you can keep a Craftworks line on them ahead of reaching the floor
+export function upcomingPassiveTowerMasteries(
+  state: { towerLevel: number; masteryLevels: Record<string, number>; masteryProgress: Record<string, number> },
+  limit: number,
+  skip: (m: TowerMasteryStatus) => boolean = () => false,
+): TowerMasteryStatus[] {
+  return upcomingTowerMasteries(state)
+    .filter((m) => isPassiveMasteryItem(m.item) && !skip(m))
+    .slice(0, limit);
 }
