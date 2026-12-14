@@ -93,7 +93,10 @@ export const RARE_ITEMS = new Map<string, string>([
   ['Jar of Pickles',    'Borgen Shop'],
   ['Pineapple',         'Unknown — no reliable source found'],
   ['Prune Juice',       'Unknown — no reliable source found'],
-  ['Bell',              'Wishing Well / Exchange Centre (250 Hammer)'],
+  ['Bell',              'Wishing Well / Exchange Center (250 Hammer)'],
+  // Only the Exchange Center trades for it (its offer rotates); quest rewards
+  // aside, there's no drop, recipe or shop to farm it from
+  ['Buddystone',        'Exchange Center only (rotating trade)'],
   ['Clubs',             'Locksmith (Stack of Cards / Backpack)'],
   ['Diamonds',          'Locksmith (Stack of Cards / Backpack)'],
   ['Hearts',            'Locksmith (Stack of Cards / Backpack / Heart-shaped Box 01)'],
