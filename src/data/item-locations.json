@@ -30,7 +30,7 @@
     {
       "name": "Mount Banon",
       "type": "explore",
-      "rate": 13.7
+      "rate": 13.9
     },
     {
       "name": "Santa's Workshop",
@@ -124,7 +124,7 @@
     {
       "name": "Whispering Creek",
       "type": "explore",
-      "rate": 76.9
+      "rate": 77.8
     },
     {
       "name": "Haunted House",
@@ -161,7 +161,7 @@
     {
       "name": "Mount Banon",
       "type": "explore",
-      "rate": 13.8
+      "rate": 13.9
     },
     {
       "name": "Ember Lagoon",
@@ -312,7 +312,7 @@
     {
       "name": "Black Rock Canyon",
       "type": "explore",
-      "rate": 5800.6
+      "rate": 5896.2
     }
   ],
   "Hide": [
@@ -432,7 +432,7 @@
     {
       "name": "Whispering Creek",
       "type": "explore",
-      "rate": 397.7
+      "rate": 402.1
     }
   ],
   "Gold Feather": [
@@ -449,7 +449,7 @@
     {
       "name": "Mount Banon",
       "type": "explore",
-      "rate": 11904.8
+      "rate": 11777.6
     }
   ],
   "Magicite": [
@@ -477,14 +477,14 @@
     {
       "name": "Mount Banon",
       "type": "explore",
-      "rate": 16894.7
+      "rate": 16815.2
     }
   ],
   "Lemon": [
     {
       "name": "Whispering Creek",
       "type": "explore",
-      "rate": 397.2
+      "rate": 402.2
     }
   ],
   "Moonstone": [
@@ -498,7 +498,7 @@
     {
       "name": "Black Rock Canyon",
       "type": "explore",
-      "rate": 7.7
+      "rate": 7.8
     }
   ],
   "Red Starfish": [
@@ -623,7 +623,7 @@
     {
       "name": "Whispering Creek",
       "type": "explore",
-      "rate": 130.2
+      "rate": 131.8
     }
   ],
   "Small Chest 01": [
@@ -637,7 +637,7 @@
     {
       "name": "Whispering Creek",
       "type": "explore",
-      "rate": 130.4
+      "rate": 131.9
     }
   ],
   "Spider": [
@@ -656,7 +656,7 @@
     {
       "name": "Whispering Creek",
       "type": "explore",
-      "rate": 3354.7
+      "rate": 3378.3
     }
   ],
   "Jack-o-lantern": [
@@ -704,7 +704,7 @@
     {
       "name": "Black Rock Canyon",
       "type": "explore",
-      "rate": 807.5
+      "rate": 818
     }
   ],
   "Trout": [
@@ -810,7 +810,7 @@
     {
       "name": "Black Rock Canyon",
       "type": "explore",
-      "rate": 21499.2
+      "rate": 22172.9
     }
   ],
   "Goldfin": [
@@ -964,7 +964,7 @@
     {
       "name": "Black Rock Canyon",
       "type": "explore",
-      "rate": 84.1
+      "rate": 85.1
     }
   ],
   "Mussel": [
@@ -1006,7 +1006,7 @@
     {
       "name": "Black Rock Canyon",
       "type": "explore",
-      "rate": 16460
+      "rate": 16481.7
     }
   ],
   "Fire Ant": [
@@ -1020,7 +1020,7 @@
     {
       "name": "Black Rock Canyon",
       "type": "explore",
-      "rate": 51.6
+      "rate": 52.2
     }
   ],
   "Runestone 14": [
@@ -1073,7 +1073,7 @@
     {
       "name": "Whispering Creek",
       "type": "explore",
-      "rate": 9
+      "rate": 9.1
     }
   ],
   "Gold Boot": [
@@ -1186,7 +1186,7 @@
     {
       "name": "Mount Banon",
       "type": "explore",
-      "rate": 4197
+      "rate": 4215.3
     }
   ],
   "Starfish": [
@@ -1207,12 +1207,12 @@
     {
       "name": "Black Rock Canyon",
       "type": "explore",
-      "rate": 7.7
+      "rate": 7.8
     },
     {
       "name": "Mount Banon",
       "type": "explore",
-      "rate": 13.7
+      "rate": 13.9
     },
     {
       "name": "Santa's Coal Mine",
@@ -1314,7 +1314,7 @@
     {
       "name": "Mount Banon",
       "type": "explore",
-      "rate": 84080.7
+      "rate": 85567.6
     }
   ],
   "Skeleton Key": [
@@ -1327,7 +1327,7 @@
     {
       "name": "Black Rock Canyon",
       "type": "explore",
-      "rate": 8466.7
+      "rate": 8530.7
     }
   ],
   "Yarn": [
@@ -1355,7 +1355,7 @@
     {
       "name": "Whispering Creek",
       "type": "explore",
-      "rate": 130.4
+      "rate": 132
     }
   ],
   "Tribal Staff": [
@@ -1409,7 +1409,7 @@
     {
       "name": "Black Rock Canyon",
       "type": "explore",
-      "rate": 376.7
+      "rate": 380.9
     }
   ],
   "Medium Chest 01": [
@@ -1464,14 +1464,14 @@
     {
       "name": "Mount Banon",
       "type": "explore",
-      "rate": 19104.6
+      "rate": 19450.2
     }
   ],
   "Unpolished Garnet": [
     {
       "name": "Whispering Creek",
       "type": "explore",
-      "rate": 50.2
+      "rate": 50.7
     }
   ],
   "Sea Crest": [
@@ -1572,7 +1572,7 @@
     {
       "name": "Black Rock Canyon",
       "type": "explore",
-      "rate": 8719.4
+      "rate": 8673.5
     }
   ],
   "Orcafish": [
@@ -1586,7 +1586,7 @@
     {
       "name": "Mount Banon",
       "type": "explore",
-      "rate": 47.7
+      "rate": 48.1
     }
   ],
   "Purple Ornament": [
@@ -1607,7 +1607,7 @@
     {
       "name": "Whispering Creek",
       "type": "explore",
-      "rate": 63.5
+      "rate": 64.3
     }
   ],
   "Shrimp": [
@@ -1656,7 +1656,7 @@
     {
       "name": "Mount Banon",
       "type": "explore",
-      "rate": 47.7
+      "rate": 48.1
     },
     {
       "name": "Santa's Workshop",
@@ -1675,12 +1675,12 @@
     {
       "name": "Black Rock Canyon",
       "type": "explore",
-      "rate": 29.9
+      "rate": 30.3
     },
     {
       "name": "Whispering Creek",
       "type": "explore",
-      "rate": 36.7
+      "rate": 37.2
     }
   ],
   "Large Chest 01": [
@@ -1715,7 +1715,7 @@
     {
       "name": "Black Rock Canyon",
       "type": "explore",
-      "rate": 268.3
+      "rate": 271.1
     },
     {
       "name": "Ember Lagoon",
@@ -1769,7 +1769,7 @@
     {
       "name": "Whispering Creek",
       "type": "explore",
-      "rate": 23.3
+      "rate": 23.6
     }
   ],
   "Plumbfish": [
@@ -1795,7 +1795,7 @@
     {
       "name": "Mount Banon",
       "type": "explore",
-      "rate": 13.8
+      "rate": 13.9
     }
   ],
   "Machine Part": [
@@ -1823,7 +1823,7 @@
     {
       "name": "Whispering Creek",
       "type": "explore",
-      "rate": 130.3
+      "rate": 131.8
     }
   ],
   "Blue Crab": [
@@ -1877,7 +1877,7 @@
     {
       "name": "Whispering Creek",
       "type": "explore",
-      "rate": 208217.7
+      "rate": 214408.2
     }
   ],
   "Candy Cane": [
@@ -2439,6 +2439,21 @@
       "name": "Misty Forest",
       "type": "explore",
       "rate": 441.2
+    },
+    {
+      "name": "Black Rock Canyon",
+      "type": "explore",
+      "rate": 216.4
+    },
+    {
+      "name": "Whispering Creek",
+      "type": "explore",
+      "rate": 266.7
+    },
+    {
+      "name": "Mount Banon",
+      "type": "explore",
+      "rate": 336.2
     }
   ],
   "Stone Shell": [
