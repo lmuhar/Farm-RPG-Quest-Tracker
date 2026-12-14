@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import towerMasteryData from './data/tower-mastery-items.json';
-import { MASTERY_COUNT, towerMasteryByLevel, upcomingTowerMasteries } from './towerMastery';
+import { MASTERY_COUNT, isPassiveMasteryItem, towerMasteryByLevel, upcomingPassiveTowerMasteries, upcomingTowerMasteries } from './towerMastery';
 
 type Entry = { level: number; grandMaster?: string[]; megaMaster: string[] };
 const data = towerMasteryData as Entry[];
@@ -95,5 +95,37 @@ describe('upcomingTowerMasteries', () => {
   it('is empty once you are above every level in the data', () => {
     const top = Math.max(...data.map((l) => l.level));
     expect(upcomingTowerMasteries({ towerLevel: top, ...none })).toEqual([]);
+  });
+});
+
+describe('isPassiveMasteryItem', () => {
+  it('accepts items made only from passive materials, and the materials themselves', () => {
+    for (const item of ['Board', 'Twine', 'Iron Ring', 'Wooden Box', 'Wood', 'Nails']) {
+      expect(isPassiveMasteryItem(item), item).toBe(true);
+    }
+  });
+
+  it('rejects items that need a farmed or dropped ingredient', () => {
+    for (const item of ['Skipjack', 'Mushroom', 'Crab', 'Purple Butterfly Fish']) {
+      expect(isPassiveMasteryItem(item), item).toBe(false);
+    }
+  });
+});
+
+describe('upcomingPassiveTowerMasteries', () => {
+  const state = (towerLevel: number, masteryLevels = {}, masteryProgress = {}) => ({ towerLevel, masteryLevels, masteryProgress });
+
+  it('returns only passive items above your floor, nearest first, up to the limit', () => {
+    const rows = upcomingPassiveTowerMasteries(state(200), 5);
+    expect(rows.length).toBe(5);
+    expect(rows.every((r) => r.level > 200 && isPassiveMasteryItem(r.item))).toBe(true);
+    expect(rows.map((r) => r.level)).toEqual([...rows.map((r) => r.level)].sort((a, b) => a - b));
+    expect(rows[0].item).toBe('Board');
+  });
+
+  it('leaves out finished items and anything the skip check matches', () => {
+    const rows = upcomingPassiveTowerMasteries(state(200, { Board: 3 }), 5, (m) => m.level <= 202);
+    expect(rows.some((r) => r.item === 'Board' || r.level <= 202)).toBe(false);
+    expect(rows[0].item).toBe('Iron Ring');
   });
 });
