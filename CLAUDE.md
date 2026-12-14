@@ -30,6 +30,8 @@ Delegate to these instead of doing the work inline:
 - **reviewer**: after implementing any change and before opening or merging a PR. Don't skip it for "small" changes; CI fails on things like unused variables (TS6133).
 - **tester**: after a change to logic in `src/` or `server/`, alongside the reviewer.
 - **dependabot-manager**: whenever asked about Dependabot or dependency PRs. It recommends only; it never merges or closes without Lauren's go-ahead.
+- **ci-triager**: whenever a PR check or deploy fails, or when asked why CI failed. It reports the first real error and a fix; it never edits or re-runs anything.
+- **sync-pr-reviewer**: whenever the weekly `sync/buddyfarm` PR is open. It checks the generated JSON for signs the scraper broke and runs the tests that workflow skips.
 
 If an agent doesn't seem to be picked up, run `/agents` to check it's loaded, or name it explicitly in the prompt.
 
