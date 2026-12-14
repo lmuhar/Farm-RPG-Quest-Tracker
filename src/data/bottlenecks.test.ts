@@ -79,6 +79,10 @@ describe('RARE_ITEMS / WISHING_WELL_SOURCES', () => {
     }
   });
 
+  it('treats Buddystone as an Exchange Center-only rare item', () => {
+    expect(RARE_ITEMS.get('Buddystone')).toMatch(/^Exchange Center only/);
+  });
+
   it('renames wishing-well chance to pct, one entry per item', () => {
     const src = wishingWell as Record<string, { item: string; chance: number }[]>;
     expect(WISHING_WELL_SOURCES.size).toBe(Object.keys(src).length);

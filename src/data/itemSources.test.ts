@@ -70,6 +70,10 @@ describe('sourceHint', () => {
     expect(sourceHint(entry![0])).toBe(entry![1]);
   });
 
+  it('shows Buddystone as Exchange Center only', () => {
+    expect(sourceHint('Buddystone')).toBe(RARE_ITEMS.get('Buddystone'));
+  });
+
   it('skips "Unknown" rare-item notes', () => {
     const unknown = [...RARE_ITEMS].find(([, note]) => note.startsWith('Unknown'));
     expect(unknown).toBeDefined();
