@@ -10,8 +10,13 @@
 //   (Running the script inside Scriptable asks for the key once instead and
 //   keeps it in the Keychain.)
 //
-// Medium: STARMAPS & PAMRATS, items your active quests are short on, grow queue.
-// Large: adds the mastery milestones you're closest to.
+// Small: STARMAPS & PAMRATS, items short, and the top crop to grow for crafting.
+// Medium: items your active quests are short on, STARMAPS & PAMRATS, and the
+//   top crops to grow for crafting (grow queue instead when there are none).
+// Large: crops for crafting in full (grows and time), the grow queue, and the
+//   mastery milestones you're closest to.
+// Crops for crafting: ● yellow = needed by an active quest, ● purple = only by a
+//   next-up quest, in the app's order (active first, then quickest to grow).
 
 const APP_URL = "https://farm-rpg-tracker.fly.dev";
 const KEYCHAIN_KEY = "farm-rpg-widget-key";
@@ -25,6 +30,7 @@ const C = {
   orange: new Color("#fb923c"),
   red:    new Color("#f87171"),
   purple: new Color("#c084fc"),
+  blue:   new Color("#60a5fa"),
   text:   new Color("#e2e8f0"),
   muted:  new Color("#94a3b8"),
   dim:    new Color("#64748b"),
@@ -143,6 +149,43 @@ function growSection(stack, data, max) {
   }
 }
 
+function cropDot(stack, c) {
+  text(stack, "●", c.priority === "active" ? C.yellow : C.purple, Font.systemFont(7));
+  stack.addSpacer(4);
+}
+
+// Crops to grow for the items your active and next-up quests need crafted.
+// Hidden when there are none, like the Dashboard section. `full` adds grows,
+// grow time and the quest count (for the full-width row on Large).
+function craftingCropsSection(stack, data, max, full) {
+  const crops = data.craftingCrops || [];
+  if (!crops.length) return false;
+  const total = data.craftingCropsCount || crops.length;
+  label(stack, `CROPS FOR CRAFTING · ${total}`);
+  for (const c of crops.slice(0, max)) {
+    const r = stack.addStack();
+    r.layoutHorizontally();
+    r.centerAlignContent();
+    cropDot(r, c);
+    const name = text(r, c.item, C.text, Font.systemFont(10));
+    name.minimumScaleFactor = 0.8;
+    if (full) {
+      const quests = [c.activeCount && `${c.activeCount} active`, c.nextupCount && `${c.nextupCount} next up`].filter(Boolean).join(" · ");
+      r.addSpacer(6);
+      text(r, quests, C.dim, Font.systemFont(9));
+    }
+    r.addSpacer();
+    const amount = `${num(c.have)}/${num(c.need)}`;
+    const right = full ? `${amount} · ${c.grows} grow${c.grows === 1 ? "" : "s"} · ${minutes(c.totalMinutes)}` : amount;
+    text(r, right, C.blue, Font.mediumMonospacedSystemFont(10));
+    stack.addSpacer(2);
+  }
+  // The label carries the total; only Large has room for a "+N more" line
+  const shown = Math.min(max, crops.length);
+  if (full && total > shown) text(stack, `+${total - shown} more`, C.dim, Font.systemFont(9));
+  return true;
+}
+
 function masterySection(stack, data, max) {
   if (!data.mastery.length) return;
   label(stack, "CLOSEST MASTERY MILESTONES");
@@ -193,11 +236,20 @@ function buildWidget(data) {
     holdSection(w, data);
     w.addSpacer(4);
     text(w, `${data.itemsShort} items short`, C.orange, Font.systemFont(10));
+    const top = (data.craftingCrops || [])[0];
+    if (top) {
+      const r = w.addStack();
+      r.layoutHorizontally();
+      r.centerAlignContent();
+      cropDot(r, top);
+      text(r, `Grow ${top.item} ${num(top.have)}/${num(top.need)}`, C.blue, Font.systemFont(10));
+    }
     footer(w, data);
     return w;
   }
 
-  // Two columns: quest items on the left, STARMAPS/PAMRATS + grow queue on the right
+  // Two columns: quest items on the left, STARMAPS/PAMRATS + crafting crops or
+  // the grow queue on the right; Large adds full-width crafting crops and mastery
   const cols = w.addStack();
   cols.layoutHorizontally();
   const left = cols.addStack();
@@ -207,13 +259,20 @@ function buildWidget(data) {
   right.layoutVertically();
 
   const large = family === "large" || family === "extraLarge";
-  neededSection(left, data, large ? 8 : 4);
+  neededSection(left, data, large ? 6 : 4);
   holdSection(right, data);
-  growSection(right, data, large ? 3 : 1);
-
   if (large) {
+    growSection(right, data, 3);
     w.addSpacer(8);
-    masterySection(w, data, 5);
+    if (craftingCropsSection(w, data, 4, true)) w.addSpacer(6);
+    masterySection(w, data, 4);
+  } else {
+    if ((data.craftingCrops || []).length) {
+      right.addSpacer(4);
+      craftingCropsSection(right, data, 2, false);
+    } else {
+      growSection(right, data, 1);
+    }
   }
   footer(w, data);
   return w;

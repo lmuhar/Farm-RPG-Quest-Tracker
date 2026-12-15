@@ -10,6 +10,7 @@ import type { Quest } from './types';
 import { getQuestStatus, compareQuests } from './utils';
 import { useStore } from './store';
 import { useSync } from './hooks/useSync';
+import { nextUpQuestsFor } from './nextUpQuests';
 import { SkillsPanel } from './components/SkillsPanel';
 import { SyncSection } from './components/SyncSection';
 import { ImportExport } from './components/ImportExport';
@@ -187,25 +188,7 @@ export default function App() {
       .sort((a, b) => a.name.localeCompare(b.name));
   }, []);
 
-  const activeQuestIds = useMemo(() => new Set(activeQuests.map((q) => q.id)), [activeQuests]);
-
-  const nextUpQuests = useMemo(() => {
-    return questlineGroups
-      .filter(({ quests }) => quests.some((q) => activeQuestIds.has(q.id)))
-      .flatMap(({ quests }) => {
-        const sorted = [...quests].sort((a, b) => compareQuests(a.name, b.name));
-        const statuses = sorted.map((q) => getQuestStatus(q, player, questStatuses, towerLevel));
-        const lastActiveIdx = statuses.reduce((max, s, i) => (s === 'active' ? i : max), -1);
-        if (lastActiveIdx < 0) return [];
-        const remaining = sorted.slice(lastActiveIdx + 1);
-        const nextIdx = remaining.findIndex((_, i) => {
-          const st = statuses[lastActiveIdx + 1 + i];
-          return st !== 'completed' && st !== 'active';
-        });
-        if (nextIdx < 0) return [];
-        return [remaining[nextIdx]];
-      });
-  }, [questlineGroups, activeQuestIds, player, questStatuses, towerLevel]);
+  const nextUpQuests = useMemo(() => nextUpQuestsFor(questStatuses), [questStatuses]);
 
   // Shared nav button style helper
   const navStyle = (isActive: boolean) =>
