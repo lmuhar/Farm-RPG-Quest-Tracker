@@ -3,7 +3,13 @@
 import { itemNeeds, activeQuests } from '../src/itemNeeds';
 import { HOLD_LINES, buildHoldPlan, currentIndex, shortQuestName } from '../src/holdQuests';
 import { parseItems } from '../src/utils';
-import type { CropTime, GrowQueueItem, QuestStatus } from '../src/types';
+import { craftingCropNeeds } from '../src/craftingCrops';
+import { nextUpQuestsFor } from '../src/nextUpQuests';
+import { buildRecipeMap } from '../src/recipeMap';
+import { mergeCropTimes } from '../src/cropTimes';
+import type { CropTime, GrowQueueItem, ParsedItem, QuestStatus } from '../src/types';
+
+const DEFAULT_PLOT_COUNT = 36; // the app's default (store.ts)
 
 interface SavedState {
   questStatuses?: Record<string, QuestStatus>;
@@ -11,6 +17,9 @@ interface SavedState {
   masteryProgress?: Record<string, number>;
   growQueue?: GrowQueueItem[];
   cropTimes?: CropTime[];
+  towerLevel?: number;
+  plotCount?: number;
+  craftingRecipes?: Record<string, ParsedItem[]>;
 }
 
 export interface WidgetSummary {
@@ -21,6 +30,11 @@ export interface WidgetSummary {
   needed: { item: string; have: number; need: number; hold: boolean }[];
   mastery: { item: string; count: number; target: number }[];
   growQueue: { item: string; grows: number; totalMinutes: number | null }[];
+  craftingCropsCount: number;
+  craftingCrops: {
+    item: string; have: number; need: number; grows: number; totalMinutes: number;
+    priority: 'active' | 'nextup'; activeCount: number; nextupCount: number;
+  }[];
 }
 
 export function widgetSummary(state: SavedState, updatedAt: string): WidgetSummary {
@@ -56,10 +70,25 @@ export function widgetSummary(state: SavedState, updatedAt: string): WidgetSumma
     .sort((a, b) => b.count / b.target - a.count / a.target)
     .slice(0, 6);
 
-  const cropMinutes = new Map((state.cropTimes ?? []).map((c) => [c.item, c.growMinutes]));
+  // Known crops take their time from the tower level, as in the app
+  const cropTimes = mergeCropTimes(state.cropTimes ?? [], state.towerLevel ?? 0);
+  const cropMinutes = new Map(cropTimes.map((c) => [c.item, c.growMinutes]));
   const growQueue = (state.growQueue ?? [])
     .filter((g) => g.grows > 0)
     .map((g) => ({ item: g.item, grows: g.grows, totalMinutes: cropMinutes.has(g.item) ? g.grows * cropMinutes.get(g.item)! : null }));
+
+  // Crops for crafting, as on the Dashboard: active quests' crops first, then next up
+  const craftingCrops = craftingCropNeeds(
+    activeQuests(statuses),
+    nextUpQuestsFor(statuses),
+    inventory,
+    cropTimes,
+    Math.max(1, state.plotCount ?? DEFAULT_PLOT_COUNT),
+    buildRecipeMap(state.craftingRecipes ?? {}),
+  ).map((c) => ({
+    item: c.item, have: c.have, need: c.totalNeeded, grows: c.grows, totalMinutes: c.totalMinutes,
+    priority: c.priority, activeCount: c.activeCount, nextupCount: c.nextupCount,
+  }));
 
   return {
     updatedAt,
@@ -69,5 +98,7 @@ export function widgetSummary(state: SavedState, updatedAt: string): WidgetSumma
     needed: short.slice(0, 8),
     mastery,
     growQueue: growQueue.slice(0, 4),
+    craftingCropsCount: craftingCrops.length,
+    craftingCrops: craftingCrops.slice(0, 6),
   };
 }

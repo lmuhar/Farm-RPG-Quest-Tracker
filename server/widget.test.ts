@@ -4,6 +4,9 @@ import { HOLD_LINES, shortQuestName } from '../src/holdQuests';
 import questsData from '../src/data/quests.json';
 import { isHoldQuest } from '../src/questNeeds';
 import { parseItems } from '../src/utils';
+import { buildRecipeMap } from '../src/recipeMap';
+import { cropTimesForTower } from '../src/cropTimes';
+import { nextUpQuestsFor } from '../src/nextUpQuests';
 import type { Quest, QuestStatus } from '../src/types';
 
 const UPDATED = '2030-01-01T00:00:00.000Z';
@@ -18,6 +21,7 @@ describe('widgetSummary with empty or missing state', () => {
     const s = widgetSummary({}, UPDATED);
     expect(s).toMatchObject({
       updatedAt: UPDATED, activeQuestCount: 0, itemsShort: 0, needed: [], mastery: [], growQueue: [],
+      craftingCrops: [], craftingCropsCount: 0,
     });
     expect(s.holdLines.map((h) => h.line)).toEqual(['STARMAPS', 'PAMRATS']);
   });
@@ -130,13 +134,20 @@ describe('mastery milestones', () => {
 describe('growQueue', () => {
   it('multiplies grows by the crop time, or gives null for an unknown crop', () => {
     const s = widgetSummary({
-      growQueue: [{ item: 'Wheat', grows: 3 }, { item: 'Mystery', grows: 2 }],
-      cropTimes: [{ item: 'Wheat', growMinutes: 10 }],
+      growQueue: [{ item: 'Moonbean', grows: 3 }, { item: 'Mystery', grows: 2 }],
+      cropTimes: [{ item: 'Moonbean', growMinutes: 10 }],
     }, UPDATED);
     expect(s.growQueue).toEqual([
-      { item: 'Wheat', grows: 3, totalMinutes: 30 },
+      { item: 'Moonbean', grows: 3, totalMinutes: 30 },
       { item: 'Mystery', grows: 2, totalMinutes: null },
     ]);
+  });
+
+  it('takes known crops\' times from the tower level, not the saved (maybe stale) time', () => {
+    const wheat = (towerLevel: number) => cropTimesForTower(towerLevel).find((c) => c.item === 'Wheat')!.growMinutes;
+    const s = widgetSummary({ growQueue: [{ item: 'Wheat', grows: 2 }], cropTimes: [{ item: 'Wheat', growMinutes: 10 }], towerLevel: 10 }, UPDATED);
+    expect(s.growQueue[0].totalMinutes).toBe(2 * wheat(10));
+    expect(widgetSummary({ growQueue: [{ item: 'Wheat', grows: 1 }] }, UPDATED).growQueue[0].totalMinutes).toBe(wheat(0));
   });
 
   it('skips entries with zero or negative grows', () => {
@@ -153,5 +164,75 @@ describe('growQueue', () => {
     const queue = [{ item: 'Z', grows: 0 }, ...['A', 'B', 'C', 'D', 'E', 'F'].map((item) => ({ item, grows: 1 }))];
     const s = widgetSummary({ growQueue: queue }, UPDATED);
     expect(s.growQueue.map((g) => g.item)).toEqual(['A', 'B', 'C', 'D']);
+  });
+});
+
+describe('crops for crafting', () => {
+  // Picked from the data files (regenerated weekly), not hard-coded: a quest that
+  // needs a crafted item whose recipe uses a known crop.
+  const recipes = buildRecipeMap({});
+  const crops = new Set(cropTimesForTower(0).map((c) => c.item.toLowerCase()));
+  const cropIngredient = (item: string) =>
+    recipes.get(item.toLowerCase())?.ingredients.find((i) => crops.has(i.item.toLowerCase()));
+  const usesCrop = (q: Quest) =>
+    parseItems(q.itemsRequired).some(({ item }) => !crops.has(item.toLowerCase()) && cropIngredient(item));
+  const craftQuests = normal.filter((q) => q.questline && usesCrop(q));
+  const q = craftQuests[0];
+  const crop = parseItems(q.itemsRequired).map(({ item }) => cropIngredient(item)).find(Boolean)!.item;
+
+  it('lists crops for an active quest\'s crafted items, tagged active', () => {
+    const s = widgetSummary({ questStatuses: active(q) }, UPDATED);
+    const c = s.craftingCrops.find((x) => x.item === crop)!;
+    expect(c).toMatchObject({ have: 0, priority: 'active' });
+    expect(c.activeCount).toBeGreaterThan(0);
+    expect(c.need).toBeGreaterThan(0);
+    expect(c.grows).toBeGreaterThan(0);
+    expect(Number.isFinite(c.totalMinutes)).toBe(true);
+  });
+
+  it('drops a crop once the inventory covers it', () => {
+    const s = widgetSummary({ questStatuses: active(q), inventory: { [crop]: 10_000_000 } }, UPDATED);
+    expect(s.craftingCrops.find((x) => x.item === crop)).toBeUndefined();
+  });
+
+  it('works out grows from 36 plots by default and never divides by 0 plots', () => {
+    const need = widgetSummary({ questStatuses: active(q) }, UPDATED).craftingCrops.find((x) => x.item === crop)!;
+    expect(need.grows).toBe(Math.ceil(need.need / 36));
+    const zero = widgetSummary({ questStatuses: active(q), plotCount: 0 }, UPDATED).craftingCrops.find((x) => x.item === crop)!;
+    expect(zero.grows).toBe(need.need);
+    expect(JSON.parse(JSON.stringify(zero)).totalMinutes).not.toBeNull();
+  });
+
+  it('halves grow times from Tower floor 10, like the app', () => {
+    const base = widgetSummary({ questStatuses: active(q), plotCount: 1 }, UPDATED).craftingCrops.find((x) => x.item === crop)!;
+    const fast = widgetSummary({ questStatuses: active(q), plotCount: 1, towerLevel: 10 }, UPDATED).craftingCrops.find((x) => x.item === crop)!;
+    expect(fast.totalMinutes).toBeCloseTo(base.totalMinutes / 2, 2);
+  });
+
+  it('uses recipes the user added by hand', () => {
+    const custom = normal.find((x) => parseItems(x.itemsRequired).every(({ item }) => !recipes.has(item.toLowerCase()) && !crops.has(item.toLowerCase())))!;
+    const item = parseItems(custom.itemsRequired)[0].item;
+    const s = widgetSummary({ questStatuses: active(custom), craftingRecipes: { [item]: [{ item: 'Corn', quantity: 3 }] } }, UPDATED);
+    expect(s.craftingCrops.map((c) => c.item)).toContain('Corn');
+  });
+
+  it('puts active crops before next-up ones and caps the list at 6 but counts them all', () => {
+    const statuses = active(...craftQuests.slice(0, 15));
+    const s = widgetSummary({ questStatuses: statuses }, UPDATED);
+    const tiers = s.craftingCrops.map((c) => c.priority);
+    expect(tiers).toEqual([...tiers].sort((a, b) => (a === b ? 0 : a === 'active' ? -1 : 1)));
+    expect(s.craftingCrops.length).toBe(Math.min(6, s.craftingCropsCount));
+  });
+
+  it('counts next-up quests as nextup', () => {
+    const line = craftQuests.find((x) => {
+      const prev = normal.find((p) => p.questline === x.questline && nextUpQuestsFor(active(p)).some((n) => n.id === x.id));
+      return prev && !usesCrop(prev);
+    });
+    if (!line) return; // no such pair in this week's data
+    const prev = normal.find((p) => p.questline === line.questline && nextUpQuestsFor(active(p)).some((n) => n.id === line.id))!;
+    const s = widgetSummary({ questStatuses: active(prev) }, UPDATED);
+    expect(s.craftingCrops.length).toBeGreaterThan(0);
+    expect(s.craftingCrops.every((c) => c.priority === 'nextup' && c.activeCount === 0)).toBe(true);
   });
 });

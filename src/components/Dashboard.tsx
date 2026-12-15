@@ -3,7 +3,6 @@ import { CheckCircle2, Hammer, Sprout, Zap, Clock, ChefHat, Gift, Fish, Users, L
 import { useStore } from '../store';
 import { parseItems, calcGrowsNeeded, formatDuration, calcHoneyRuns, calcCutlassRuns, resolveRawIngredients } from '../utils';
 import type { Quest } from '../types';
-import recipesData from '../data/recipes.json';
 import npcsData from '../data/npcs.json';
 import { RARE_ITEMS, PET_ONLY_ITEMS, findTowerLevel, isFarmableItem } from '../data/bottlenecks';
 import { BottleneckPanel } from './BottleneckPanel';
@@ -12,10 +11,9 @@ import type { BottleneckEntry } from './BottleneckPanel';
 import { ItemIcon } from './ItemIcon';
 import { upcomingTowerMasteries, upcomingPassiveTowerMasteries } from '../towerMastery';
 import { craftingCropNeeds } from '../craftingCrops';
+import { buildRecipeMap } from '../recipeMap';
+import type { Recipe } from '../recipeMap';
 
-interface Recipe { id: string; name: string; ingredients: { item: string; quantity: number }[] }
-const allRecipes = recipesData as Recipe[];
-const recipeByName = new Map<string, Recipe>(allRecipes.map(r => [r.name.toLowerCase(), r]));
 const TOWER_MASTERY_FLOORS = 5;
 const PASSIVE_TOWER_MASTERIES = 5;
 const npcItemsMap = new Map((npcsData as { name: string; items: string[] }[]).map(n => [n.name, n.items]));
@@ -60,13 +58,7 @@ interface Props {
 export function Dashboard({ activeQuests, nextUpQuests }: Props) {
   const { inventory, cropTimes, plotCount, inventoryMax, craftingRecipes, player, questStatuses, towerLevel, masteryLevels, masteryProgress } = useStore();
 
-  const recipeMap = useMemo(() => {
-    const map = new Map<string, Recipe>(recipeByName);
-    Object.entries(craftingRecipes).forEach(([item, ings]) => {
-      map.set(item.toLowerCase(), { id: 'custom', name: item, ingredients: ings });
-    });
-    return map;
-  }, [craftingRecipes]);
+  const recipeMap = useMemo(() => buildRecipeMap(craftingRecipes), [craftingRecipes]);
 
   const { readyToTurnIn, craftNowItems, cropItems, bottlenecks, goldFishNeeds } = useMemo(() => {
     const allQ = [...activeQuests, ...nextUpQuests];
