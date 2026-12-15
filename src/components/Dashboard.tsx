@@ -4,7 +4,6 @@ import { useStore } from '../store';
 import { parseItems, calcGrowsNeeded, formatDuration, calcHoneyRuns, calcCutlassRuns, resolveRawIngredients } from '../utils';
 import type { Quest } from '../types';
 import recipesData from '../data/recipes.json';
-import questsData from '../data/quests.json';
 import npcsData from '../data/npcs.json';
 import { RARE_ITEMS, PET_ONLY_ITEMS, findTowerLevel, isFarmableItem } from '../data/bottlenecks';
 import { BottleneckPanel } from './BottleneckPanel';
@@ -12,11 +11,11 @@ import { getUnlockSuggestions } from '../questUnlocks';
 import type { BottleneckEntry } from './BottleneckPanel';
 import { ItemIcon } from './ItemIcon';
 import { upcomingTowerMasteries, upcomingPassiveTowerMasteries } from '../towerMastery';
+import { craftingCropNeeds } from '../craftingCrops';
 
 interface Recipe { id: string; name: string; ingredients: { item: string; quantity: number }[] }
 const allRecipes = recipesData as Recipe[];
 const recipeByName = new Map<string, Recipe>(allRecipes.map(r => [r.name.toLowerCase(), r]));
-const allQuestsData = questsData as Quest[];
 const TOWER_MASTERY_FLOORS = 5;
 const PASSIVE_TOWER_MASTERIES = 5;
 const npcItemsMap = new Map((npcsData as { name: string; items: string[] }[]).map(n => [n.name, n.items]));
@@ -303,52 +302,11 @@ export function Dashboard({ activeQuests, nextUpQuests }: Props) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [player, inventory, inventoryMax]);
 
-  const craftingCrops = useMemo(() => {
-    const activeQuestIds = new Set(activeQuests.map(q => q.id));
-    const nextUpQuestIds = new Set(nextUpQuests.map(q => q.id));
-    const activeQuestlineNames = new Set(
-      activeQuests.map(q => q.questline).filter((ql): ql is string => !!ql)
-    );
-
-    const questlineQuests = allQuestsData.filter(
-      q => q.questline && activeQuestlineNames.has(q.questline) && questStatuses[q.id] !== 'completed'
-    );
-
-    const priorityOrder = { active: 0, nextup: 1, other: 2 } as const;
-    const agg = new Map<string, { totalNeeded: number; priority: 'active' | 'nextup' | 'other'; quests: { name: string; tier: number }[] }>();
-
-    for (const quest of questlineQuests) {
-      const tier: 'active' | 'nextup' | 'other' = activeQuestIds.has(quest.id) ? 'active'
-        : nextUpQuestIds.has(quest.id) ? 'nextup'
-        : 'other';
-
-      for (const { item, quantity } of parseItems(quest.itemsRequired)) {
-        if (cropTimes.some(c => c.item.toLowerCase() === item.toLowerCase())) continue;
-        const recipe = recipeMap.get(item.toLowerCase());
-        if (!recipe) continue;
-        for (const { item: ing, quantity: ingQty } of recipe.ingredients) {
-          if (!cropTimes.some(c => c.item.toLowerCase() === ing.toLowerCase())) continue;
-          const existing = agg.get(ing);
-          const newPriority = !existing || priorityOrder[tier] < priorityOrder[existing.priority] ? tier : existing.priority;
-          agg.set(ing, { totalNeeded: (existing?.totalNeeded ?? 0) + ingQty * quantity, priority: newPriority, quests: [...(existing?.quests ?? []), { name: quest.name, tier: priorityOrder[tier] }] });
-        }
-      }
-    }
-
-    return [...agg.entries()]
-      .flatMap(([item, { totalNeeded, priority, quests }]) => {
-        const have = inventory[item] ?? 0;
-        const deficit = totalNeeded - have;
-        if (deficit <= 0) return [];
-        const crop = cropTimes.find(c => c.item.toLowerCase() === item.toLowerCase())!;
-        const grows = calcGrowsNeeded(deficit, plotCount);
-        return [{ item, have, totalNeeded, grows, growMinutes: crop.growMinutes, totalMinutes: grows * crop.growMinutes, priority, quests: [...quests].sort((a, b) => a.tier - b.tier).map(q => q.name) }];
-      })
-      .sort((a, b) => {
-        if (priorityOrder[a.priority] !== priorityOrder[b.priority]) return priorityOrder[a.priority] - priorityOrder[b.priority];
-        return a.totalMinutes - b.totalMinutes;
-      });
-  }, [activeQuests, nextUpQuests, questStatuses, inventory, cropTimes, plotCount, recipeMap]);
+  // Same two tiers as Bottlenecks: active quests, then the next-up quest per questline
+  const craftingCrops = useMemo(
+    () => craftingCropNeeds(activeQuests, nextUpQuests, inventory, cropTimes, plotCount, recipeMap),
+    [activeQuests, nextUpQuests, inventory, cropTimes, plotCount, recipeMap],
+  );
 
   const craftItems = useMemo(() => {
     const EXCLUDED = new Set(['board', 'rope', 'twine']);
@@ -965,11 +923,6 @@ export function Dashboard({ activeQuests, nextUpQuests }: Props) {
                           {priority === 'nextup' && (
                             <span className="text-[10px] px-1.5 py-0.5 rounded-full font-semibold" style={{ background: 'var(--accent-purple-bg)', color: 'var(--accent-purple)', border: '1px solid var(--accent-purple-border)' }}>
                               next up
-                            </span>
-                          )}
-                          {priority === 'other' && (
-                            <span className="text-[10px] px-1.5 py-0.5 rounded-full font-semibold" style={{ background: 'var(--surface-inset)', color: 'var(--text-muted)', border: '1px solid var(--border-subtle)' }}>
-                              upcoming
                             </span>
                           )}
                         </div>
