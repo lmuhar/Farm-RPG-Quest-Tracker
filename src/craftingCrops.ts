@@ -14,6 +14,10 @@ export interface CraftingCropNeed {
   priority: 'active' | 'nextup';
   /** Quests whose crafted items use this crop, active quests first */
   quests: string[];
+  /** How many active quests need this crop (same badge as Bottlenecks) */
+  activeCount: number;
+  /** How many next-up quests need this crop */
+  nextupCount: number;
 }
 
 /**
@@ -32,7 +36,7 @@ export function craftingCropNeeds(
 ): CraftingCropNeed[] {
   const cropByName = new Map(cropTimes.map(c => [c.item.toLowerCase(), c]));
   const activeIds = new Set(activeQuests.map(q => q.id));
-  const agg = new Map<string, { totalNeeded: number; priority: 'active' | 'nextup'; quests: string[] }>();
+  const agg = new Map<string, { totalNeeded: number; priority: 'active' | 'nextup'; quests: string[]; active: Set<string>; nextup: Set<string> }>();
 
   // Active first, so a crop needed by both keeps 'active' and lists active quests first
   const tiers: [Quest[], 'active' | 'nextup'][] = [
@@ -47,9 +51,10 @@ export function craftingCropNeeds(
         if (!recipe) continue;
         for (const { item: ing, quantity: ingQty } of recipe.ingredients) {
           if (!cropByName.has(ing.toLowerCase())) continue;
-          const existing = agg.get(ing) ?? { totalNeeded: 0, priority: tier, quests: [] };
+          const existing = agg.get(ing) ?? { totalNeeded: 0, priority: tier, quests: [], active: new Set<string>(), nextup: new Set<string>() };
           existing.totalNeeded += ingQty * quantity;
           existing.quests.push(quest.name);
+          existing[tier].add(quest.id);
           agg.set(ing, existing);
         }
       }
@@ -57,13 +62,13 @@ export function craftingCropNeeds(
   }
 
   return [...agg.entries()]
-    .flatMap(([item, { totalNeeded, priority, quests }]) => {
+    .flatMap(([item, { totalNeeded, priority, quests, active, nextup }]) => {
       const have = inventory[item] ?? 0;
       const deficit = totalNeeded - have;
       if (deficit <= 0) return [];
       const crop = cropByName.get(item.toLowerCase())!;
       const grows = calcGrowsNeeded(deficit, plotCount);
-      return [{ item, have, totalNeeded, grows, growMinutes: crop.growMinutes, totalMinutes: grows * crop.growMinutes, priority, quests }];
+      return [{ item, have, totalNeeded, grows, growMinutes: crop.growMinutes, totalMinutes: grows * crop.growMinutes, priority, quests, activeCount: active.size, nextupCount: nextup.size }];
     })
     .sort((a, b) => {
       if (a.priority !== b.priority) return a.priority === 'active' ? -1 : 1;

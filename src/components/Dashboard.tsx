@@ -908,7 +908,7 @@ export function Dashboard({ activeQuests, nextUpQuests }: Props) {
               <span className="text-xs font-bold uppercase tracking-widest" style={{ color: 'var(--accent-blue)' }}>Crops for crafting</span>
             </div>
             <div className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
-              {craftingCrops.map(({ item, have, totalNeeded, grows, growMinutes, totalMinutes, priority, quests }) => {
+              {craftingCrops.map(({ item, have, totalNeeded, grows, growMinutes, totalMinutes, quests, activeCount, nextupCount }) => {
                 const finishAt = new Date(Date.now() + totalMinutes * 60 * 1000);
                 const finishStr = finishAt.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
                 const isToday = finishAt.toDateString() === new Date().toDateString();
@@ -920,9 +920,14 @@ export function Dashboard({ activeQuests, nextUpQuests }: Props) {
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5 flex-wrap">
                           <span className="text-sm" style={{ color: 'var(--text-primary)' }}><ItemIcon item={item} />{item}</span>
-                          {priority === 'nextup' && (
+                          {activeCount > 0 && (
+                            <span className="text-[10px] px-1.5 py-0.5 rounded-full font-semibold" style={{ background: 'var(--accent-yellow-bg)', color: 'var(--accent-yellow)', border: '1px solid var(--accent-yellow-border)' }}>
+                              {activeCount} active
+                            </span>
+                          )}
+                          {nextupCount > 0 && (
                             <span className="text-[10px] px-1.5 py-0.5 rounded-full font-semibold" style={{ background: 'var(--accent-purple-bg)', color: 'var(--accent-purple)', border: '1px solid var(--accent-purple-border)' }}>
-                              next up
+                              {nextupCount} next up
                             </span>
                           )}
                         </div>
