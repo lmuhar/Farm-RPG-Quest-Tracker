@@ -881,7 +881,7 @@
     {
       "name": "Gary's Crushroom",
       "type": "explore",
-      "rate": 2.5
+      "rate": 2.6
     }
   ],
   "Rudolph": [
@@ -1910,14 +1910,14 @@
     {
       "name": "Gary's Crushroom",
       "type": "explore",
-      "rate": 17857142.9
+      "rate": 35714285.7
     }
   ],
   "Gary's Diary Page 77": [
     {
       "name": "Gary's Crushroom",
       "type": "explore",
-      "rate": 27777777.8
+      "rate": 16666666.7
     }
   ],
   "Pocket Watch": [
@@ -2454,6 +2454,11 @@
       "name": "Mount Banon",
       "type": "explore",
       "rate": 336.2
+    },
+    {
+      "name": "Gary's Crushroom",
+      "type": "explore",
+      "rate": 50
     }
   ],
   "Stone Shell": [
