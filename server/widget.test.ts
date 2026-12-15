@@ -120,6 +120,22 @@ describe('mastery milestones', () => {
     expect(s.mastery.map((m) => m.item)).toEqual(['None']);
   });
 
+  it('goes by the saved mastery level when the count is out of date', () => {
+    const s = widgetSummary({
+      masteryProgress: { Mega: 993_716, Grand: 972_802, Mastered: 9_500, Fresh: 9_000 },
+      masteryLevels: { Mega: 3, Grand: 2, Mastered: 1 },
+    }, UPDATED);
+    const t = Object.fromEntries(s.mastery.map((m) => [m.item, m.target]));
+    // Mega Mastered items are done, whatever count is left over
+    expect(t).toEqual({ Grand: 1_000_000, Mastered: 100_000, Fresh: 10_000 });
+    expect(s.mastery[0].item).toBe('Grand');
+  });
+
+  it('still trusts a count that is ahead of the saved level', () => {
+    const s = widgetSummary({ masteryProgress: { A: 150_000 }, masteryLevels: { A: 1 } }, UPDATED);
+    expect(s.mastery[0].target).toBe(1_000_000);
+  });
+
   it('sorts by fraction of the current target, closest to done first, capped at 6', () => {
     const progress: Record<string, number> = {};
     for (let i = 0; i < 9; i++) progress[`Item${i}`] = (i + 1) * 1000;
