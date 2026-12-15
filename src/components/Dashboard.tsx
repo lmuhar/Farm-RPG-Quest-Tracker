@@ -908,7 +908,7 @@ export function Dashboard({ activeQuests, nextUpQuests }: Props) {
               <span className="text-xs font-bold uppercase tracking-widest" style={{ color: 'var(--accent-blue)' }}>Crops for crafting</span>
             </div>
             <div className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
-              {craftingCrops.map(({ item, have, totalNeeded, grows, growMinutes, totalMinutes, quests, activeCount, nextupCount }) => {
+              {craftingCrops.map(({ item, have, totalNeeded, grows, growMinutes, totalMinutes, quests, activeCount, nextupCount, breakdown }) => {
                 const finishAt = new Date(Date.now() + totalMinutes * 60 * 1000);
                 const finishStr = finishAt.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
                 const isToday = finishAt.toDateString() === new Date().toDateString();
@@ -934,9 +934,28 @@ export function Dashboard({ activeQuests, nextUpQuests }: Props) {
                         <div className="text-xs" style={{ fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>
                           have {have} / need {totalNeeded}
                         </div>
-                        <div className="text-xs" style={{ color: 'var(--text-muted)' }}>
-                          {forQuests(quests)}
-                        </div>
+                        {breakdown.length > 1 ? (
+                          <ul className="mt-0.5 space-y-0.5">
+                            {breakdown.map(({ quest, tier, need }) => (
+                              <li key={`${tier}-${quest}`} className="text-xs flex items-center gap-1.5 min-w-0" style={{ color: 'var(--text-muted)' }}>
+                                <span
+                                  className="inline-block w-1.5 h-1.5 rounded-full flex-shrink-0"
+                                  style={{ background: tier === 'active' ? 'var(--accent-yellow)' : 'var(--accent-purple)' }}
+                                  aria-hidden="true"
+                                />
+                                <span className="truncate min-w-0">{quest}</span>
+                                <span className="flex-shrink-0" style={{ fontFamily: 'var(--font-mono)' }}>×{need}</span>
+                                <span className="flex-shrink-0 text-[10px]" style={{ color: tier === 'active' ? 'var(--accent-yellow)' : 'var(--accent-purple)' }}>
+                                  {tier === 'active' ? 'active' : 'next up'}
+                                </span>
+                              </li>
+                            ))}
+                          </ul>
+                        ) : (
+                          <div className="text-xs" style={{ color: 'var(--text-muted)' }}>
+                            {forQuests(quests)}
+                          </div>
+                        )}
                       </div>
                     </div>
                     <div className="text-right flex-shrink-0">

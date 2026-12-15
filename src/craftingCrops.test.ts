@@ -24,8 +24,10 @@ describe('craftingCropNeeds', () => {
     const result = craftingCropNeeds(active, nextUp, {}, crops, 4, recipes);
     // Tomato: 2*2 (active) + 3*1 (next up) = 7; Pepper: 1 (next up only)
     expect(result).toEqual([
-      { item: 'Tomato', have: 0, totalNeeded: 7, grows: 2, growMinutes: 60, totalMinutes: 120, priority: 'active', quests: ['Pizza Party', 'Salsa Night'], activeCount: 1, nextupCount: 1 },
-      { item: 'Pepper', have: 0, totalNeeded: 1, grows: 1, growMinutes: 30, totalMinutes: 30, priority: 'nextup', quests: ['Salsa Night'], activeCount: 0, nextupCount: 1 },
+      { item: 'Tomato', have: 0, totalNeeded: 7, grows: 2, growMinutes: 60, totalMinutes: 120, priority: 'active', quests: ['Pizza Party', 'Salsa Night'], activeCount: 1, nextupCount: 1,
+        breakdown: [{ quest: 'Pizza Party', tier: 'active', need: 4 }, { quest: 'Salsa Night', tier: 'nextup', need: 3 }] },
+      { item: 'Pepper', have: 0, totalNeeded: 1, grows: 1, growMinutes: 30, totalMinutes: 30, priority: 'nextup', quests: ['Salsa Night'], activeCount: 0, nextupCount: 1,
+        breakdown: [{ quest: 'Salsa Night', tier: 'nextup', need: 1 }] },
     ]);
   });
 
@@ -48,6 +50,9 @@ describe('craftingCropNeeds', () => {
   it('counts each quest once even when it needs the crop for two items', () => {
     const active = [quest('1', 'Feast', '1x Pizza; 1x Salsa'), quest('2', 'Lunch', '1x Pizza')];
     const tomato = craftingCropNeeds(active, [], {}, crops, 4, recipes).find(c => c.item === 'Tomato');
-    expect(tomato).toMatchObject({ item: 'Tomato', totalNeeded: 7, activeCount: 2, nextupCount: 0 });
+    expect(tomato).toMatchObject({
+      item: 'Tomato', totalNeeded: 7, activeCount: 2, nextupCount: 0,
+      breakdown: [{ quest: 'Feast', tier: 'active', need: 5 }, { quest: 'Lunch', tier: 'active', need: 2 }],
+    });
   });
 });
