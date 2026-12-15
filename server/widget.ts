@@ -9,12 +9,14 @@ import { buildRecipeMap } from '../src/recipeMap';
 import { mergeCropTimes } from '../src/cropTimes';
 import type { CropTime, GrowQueueItem, ParsedItem, QuestStatus } from '../src/types';
 
+const MASTERY_TARGETS = [10_000, 100_000, 1_000_000];
 const DEFAULT_PLOT_COUNT = 36; // the app's default (store.ts)
 
 interface SavedState {
   questStatuses?: Record<string, QuestStatus>;
   inventory?: Record<string, number>;
   masteryProgress?: Record<string, number>;
+  masteryLevels?: Record<string, number>;
   growQueue?: GrowQueueItem[];
   cropTimes?: CropTime[];
   towerLevel?: number;
@@ -63,9 +65,16 @@ export function widgetSummary(state: SavedState, updatedAt: string): WidgetSumma
     .map(([item, n]) => ({ item, have: n.have, need: n.need, hold: n.state === 'hold' }))
     .sort((a, b) => a.have / a.need - b.have / b.need || b.need - a.need);
 
-  // Mastery milestones closest to done (10K, 100K, then 1M)
+  // Mastery milestones closest to done (10K, 100K, then 1M). The saved level
+  // wins over the count: a count stops updating once an item passes 1M (or
+  // drops off the tracked list), so an item already mastered can keep an old
+  // count. Same rule as the app's Masteries page, which goes by level.
+  const levels = state.masteryLevels ?? {};
   const mastery = Object.entries(state.masteryProgress ?? {})
-    .map(([item, count]) => ({ item, count, target: count < 10_000 ? 10_000 : count < 100_000 ? 100_000 : 1_000_000 }))
+    .flatMap(([item, count]) => {
+      const level = Math.max(levels[item] ?? 0, count >= 1_000_000 ? 3 : count >= 100_000 ? 2 : count >= 10_000 ? 1 : 0);
+      return level >= 3 ? [] : [{ item, count, target: MASTERY_TARGETS[level] }];
+    })
     .filter((m) => m.count < m.target)
     .sort((a, b) => b.count / b.target - a.count / a.target)
     .slice(0, 6);
