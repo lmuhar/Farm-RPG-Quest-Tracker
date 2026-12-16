@@ -27,6 +27,18 @@ export function questLabel(quest: Quest): string {
   return quest.name.replace(/<br\s*\/?>/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
+// Splits a quest name into its title and trailing part number ("IV", "12"),
+// so the number can stay visible when the title is truncated.
+const PART_NUMBER = /^(?:\d+|(?=[MDCLXVI])M*(?:C[MD]|D?C{0,3})(?:X[CL]|L?X{0,3})(?:I[XV]|V?I{0,3}))$/;
+
+export function splitQuestNumber(name: string): { title: string; number: string | null } {
+  const clean = name.replace(/<br\s*\/?>/gi, ' ').replace(/\s+/g, ' ').trim();
+  const i = clean.lastIndexOf(' ');
+  const last = i > 0 ? clean.slice(i + 1) : '';
+  if (last && PART_NUMBER.test(last)) return { title: clean.slice(0, i), number: last };
+  return { title: clean, number: null };
+}
+
 export interface QuestNeed { need: number; quests: string[] }
 
 export function combineQuestNeeds(quests: Quest[]): Map<string, QuestNeed> {

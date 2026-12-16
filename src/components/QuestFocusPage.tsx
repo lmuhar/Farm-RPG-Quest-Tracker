@@ -11,6 +11,7 @@ import {
 import { getQuestStatus } from '../utils';
 import { useStore } from '../store';
 import { getPrereq, getUnlocks, chainLabel } from '../questChains';
+import { splitQuestNumber } from '../questNeeds';
 import { getQuestBlockers, describeBlockers } from '../questUnlocks';
 import recipesData from '../data/recipes.json';
 import { resolveRawIngredients } from '../utils';
@@ -815,6 +816,7 @@ function QuestSection({
     getQuestStatus(prereq, player, questStatuses, towerLevel) !== 'completed' ? prereq : undefined;
   const crossUnlocks = getUnlocks(quest).filter((q) => q.questline !== quest.questline);
   const needsTower = (quest.towerLv ?? 0) > towerLevel ? quest.towerLv : undefined;
+  const questTitle = splitQuestNumber(quest.name);
 
   const toggleLocation = (item: string) => {
     setOpenLocations(prev => {
@@ -876,8 +878,10 @@ function QuestSection({
             <div className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ background: statusColor }} />
           )}
           <div className="min-w-0">
-            <p className="text-sm font-semibold truncate" style={{ fontFamily: 'var(--font-display)', color: 'var(--text-primary)' }}>
-              {quest.name}
+            <p className="text-sm font-semibold flex min-w-0 gap-1" style={{ fontFamily: 'var(--font-display)', color: 'var(--text-primary)' }}
+              title={questTitle.number ? `${questTitle.title} ${questTitle.number}` : questTitle.title}>
+              <span className="truncate">{questTitle.title}</span>
+              {questTitle.number && <span className="flex-shrink-0">{questTitle.number}</span>}
             </p>
             {items.length > 0 && (
               <p className="text-xs" style={{ color: canComplete ? 'var(--accent-green)' : 'var(--text-muted)' }}>
