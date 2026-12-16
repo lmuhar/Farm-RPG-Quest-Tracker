@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { breakDown, combineQuestNeeds, isHoldQuest, questLabel, questShortfalls } from './questNeeds';
+import { breakDown, combineQuestNeeds, isHoldQuest, questLabel, questShortfalls, splitQuestNumber } from './questNeeds';
 import type { Quest } from './types';
 
 const STARMAPS = "Starting To Actually Realize <br/>Magic Ain't Pretty";
@@ -25,6 +25,21 @@ describe('isHoldQuest / questLabel', () => {
 
   it('removes line breaks from other quest names', () => {
     expect(questLabel(quest('Big<br/>Boom   II', ''))).toBe('Big Boom II');
+  });
+});
+
+describe('splitQuestNumber', () => {
+  it('splits off a trailing Roman or Arabic part number', () => {
+    expect(splitQuestNumber('Pleasantly Arbitrating Misconstrued<br/>Relational Affronts, Troubles Skirted VIII')).toEqual({
+      title: 'Pleasantly Arbitrating Misconstrued Relational Affronts, Troubles Skirted',
+      number: 'VIII',
+    });
+    expect(splitQuestNumber('Fishy Business 12')).toEqual({ title: 'Fishy Business', number: '12' });
+  });
+
+  it('leaves names without a part number alone', () => {
+    expect(splitQuestNumber('The Baker<br/>Dozen')).toEqual({ title: 'The Baker Dozen', number: null });
+    expect(splitQuestNumber('IV')).toEqual({ title: 'IV', number: null });
   });
 });
 
