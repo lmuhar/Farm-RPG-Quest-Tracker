@@ -64,3 +64,17 @@ From level 201 each Tower level also needs specific items mastered: Mega Mastery
 ## iOS widget
 
 `widget/farm-rpg.js` is a Scriptable widget. It calls the app's `GET /api/widget` with the user's widget key in `X-Widget-Key`. The server (`server/index.ts`, bundled with rolldown by `scripts/build-server.mjs` so it can share `src/` code) passes the key to the Supabase function `widget_state` (see `supabase/migrations/`), which returns that user's saved state only if the key's SHA-256 matches `widget_keys`; `server/widget.ts` turns it into the summary. The server holds no secret. Users create keys in Settings → iOS widget; the build copies the script to `dist/farm-rpg-widget.js` for the "Copy widget script" button.
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in this repo's GitHub Issues (`gh` CLI; REST via `gh api` in cloud sessions). See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default triage labels, each named after its role (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one `CONTEXT.md` and `docs/adr/` at the repo root, created lazily. See `docs/agents/domain.md`.
