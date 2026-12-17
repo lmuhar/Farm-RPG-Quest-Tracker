@@ -74,20 +74,6 @@ export function BookmarkletSection() {
     }
   }, [pasteText, importState]);
 
-  const CopyButton = ({ label }: { label: string }) => (
-    <button
-      onClick={copy}
-      className="inline-flex items-center gap-1.5 text-xs px-3 py-2 rounded-lg transition-colors"
-      style={{ border: '1px solid var(--border-default)', color: 'var(--text-secondary)' }}
-    >
-      {copied ? (
-        <><Check size={12} style={{ color: 'var(--accent-green)' }} /> Copied!</>
-      ) : (
-        <><Copy size={12} /> {label}</>
-      )}
-    </button>
-  );
-
   return (
     <div
       className="rounded-xl p-4 space-y-4"
@@ -122,7 +108,17 @@ export function BookmarkletSection() {
           </a>
           <span className="text-xs" style={{ color: 'var(--text-muted)' }}>drag to bookmarks bar</span>
         </div>
-        <CopyButton label="Copy Bookmarklet Code" />
+        <button
+          onClick={copy}
+          className="inline-flex items-center gap-1.5 text-xs px-3 py-2 rounded-lg transition-colors"
+          style={{ border: '1px solid var(--border-default)', color: 'var(--text-secondary)' }}
+        >
+          {copied ? (
+            <><Check size={12} style={{ color: 'var(--accent-green)' }} /> Copied!</>
+          ) : (
+            <><Copy size={12} /> Copy Bookmarklet Code</>
+          )}
+        </button>
       </div>
 
       <div style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: 12 }}>
