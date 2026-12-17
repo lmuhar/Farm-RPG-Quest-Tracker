@@ -24,6 +24,8 @@ Cloud sessions refuse `gh issue` and `gh pr` (they use GraphQL); only `gh api` (
 - **Labels**: `gh api repos/lmuhar/farm-rpg-quest-tracker/issues/<n>/labels -f "labels[]=..."` to add, `gh api -X DELETE repos/lmuhar/farm-rpg-quest-tracker/issues/<n>/labels/<label>` to remove
 - **Close**: `gh api -X PATCH repos/lmuhar/farm-rpg-quest-tracker/issues/<n> -f state=closed`
 
+This applies everywhere below too, including the wayfinding operations: swap each `gh issue` / `gh pr` command for its `gh api` REST form.
+
 ## Pull requests as a triage surface
 
 **PRs as a request surface: no.** _(Set to `yes` if this repo treats external PRs as feature requests; `/triage` reads this flag.)_
