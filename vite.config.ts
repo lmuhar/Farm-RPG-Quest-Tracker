@@ -9,7 +9,7 @@ import { buildDescriptionMap, stripDescriptions } from './src/questDescriptions.
 // expanded quest card. The app's quests.json import drops them, and
 // virtual:quest-descriptions (imported on demand) serves them as their own
 // chunk. Tests, the server, the extension and the sync script are unaffected.
-function questDescriptions(): Plugin {
+export function questDescriptions(): Plugin {
   const isQuests = (id: string) => id.split('?')[0].replace(/\\/g, '/').endsWith('/src/data/quests.json')
   const virtualId = 'virtual:quest-descriptions'
   const questsFile = fileURLToPath(new URL('./src/data/quests.json', import.meta.url))
