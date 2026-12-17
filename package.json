@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build && cp src/data/quests.json dist/quests.json && cp widget/farm-rpg.js dist/farm-rpg-widget.js",
     "build:server": "tsc -p tsconfig.server.json && node scripts/build-server.mjs",
-    "lint": "oxlint",
+    "lint": "oxlint --deny-warnings",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",

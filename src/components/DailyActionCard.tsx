@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { CheckCircle2, Hammer, Landmark, Sprout, Moon, Clock, Zap } from 'lucide-react';
 import { useStore } from '../store';
 import {
@@ -35,6 +35,41 @@ interface TempleAction {
 interface Props {
   activeQuests: Quest[];
 }
+
+const SectionHeader = ({ icon, label, color }: { icon: ReactNode; label: string; color: string }) => (
+  <div className="flex items-center gap-2 pb-1" style={{ borderBottom: `1px solid var(--border-subtle)` }}>
+    <span style={{ color }}>{icon}</span>
+    <span className="text-[10px] font-bold uppercase tracking-widest" style={{ color }}>{label}</span>
+  </div>
+);
+
+const TempleRow = ({ t }: { t: TempleAction }) => (
+  <div className="flex items-start gap-2">
+    <Landmark size={12} style={{ color: 'var(--accent-yellow)', flexShrink: 0, marginTop: 1 }} />
+    <div className="flex-1 min-w-0 text-xs">
+      <span className="font-semibold" style={{ color: 'var(--accent-yellow)' }}>
+        {t.type === 'honey' ? 'Honey' : 'Cutlass'} temple
+      </span>
+      <span className="ml-1.5" style={{ color: 'var(--text-muted)' }}>
+        {t.totalRuns} run{t.totalRuns !== 1 ? 's' : ''} · {t.doneBy}
+      </span>
+      {!t.materialsReady && (
+        <span className="ml-1.5" style={{ color: 'var(--text-muted)' }}>
+          · {t.materialHave}/{t.materialNeeded} {t.materialName}
+        </span>
+      )}
+    </div>
+  </div>
+);
+
+const CropRow = ({ c }: { c: CropAction }) => (
+  <div className="flex items-baseline justify-between gap-2 text-xs">
+    <span style={{ color: 'var(--text-secondary)' }}>{c.item}</span>
+    <span className="flex-shrink-0" style={{ fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>
+      ×{c.deficit} · {c.grows} grow{c.grows !== 1 ? 's' : ''} · {formatDuration(c.growMinutes)}/cycle · {c.doneBy}
+    </span>
+  </div>
+);
 
 export function DailyActionCard({ activeQuests }: Props) {
   const { inventory, cropTimes, plotCount } = useStore();
@@ -129,41 +164,6 @@ export function DailyActionCard({ activeQuests }: Props) {
   const hasBed = bedCrops.length > 0 || doLaterTemples.length > 0;
 
   if (!hasDoNow && !hasAfk && !hasBed) return null;
-
-  const SectionHeader = ({ icon, label, color }: { icon: React.ReactNode; label: string; color: string }) => (
-    <div className="flex items-center gap-2 pb-1" style={{ borderBottom: `1px solid var(--border-subtle)` }}>
-      <span style={{ color }}>{icon}</span>
-      <span className="text-[10px] font-bold uppercase tracking-widest" style={{ color }}>{label}</span>
-    </div>
-  );
-
-  const TempleRow = ({ t }: { t: TempleAction }) => (
-    <div className="flex items-start gap-2">
-      <Landmark size={12} style={{ color: 'var(--accent-yellow)', flexShrink: 0, marginTop: 1 }} />
-      <div className="flex-1 min-w-0 text-xs">
-        <span className="font-semibold" style={{ color: 'var(--accent-yellow)' }}>
-          {t.type === 'honey' ? 'Honey' : 'Cutlass'} temple
-        </span>
-        <span className="ml-1.5" style={{ color: 'var(--text-muted)' }}>
-          {t.totalRuns} run{t.totalRuns !== 1 ? 's' : ''} · {t.doneBy}
-        </span>
-        {!t.materialsReady && (
-          <span className="ml-1.5" style={{ color: 'var(--text-muted)' }}>
-            · {t.materialHave}/{t.materialNeeded} {t.materialName}
-          </span>
-        )}
-      </div>
-    </div>
-  );
-
-  const CropRow = ({ c }: { c: CropAction }) => (
-    <div className="flex items-baseline justify-between gap-2 text-xs">
-      <span style={{ color: 'var(--text-secondary)' }}>{c.item}</span>
-      <span className="flex-shrink-0" style={{ fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>
-        ×{c.deficit} · {c.grows} grow{c.grows !== 1 ? 's' : ''} · {formatDuration(c.growMinutes)}/cycle · {c.doneBy}
-      </span>
-    </div>
-  );
 
   return (
     <div

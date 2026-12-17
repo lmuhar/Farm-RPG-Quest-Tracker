@@ -104,7 +104,7 @@ function diffColor(d: number) {
   return '#f87171';
 }
 
-// Your mastery ranking (1 easy – 10 expert), as on the Masteries page
+// Your mastery ranking (1 easy – 10 expert), from the mastery catalogue
 function DiffBadge({ d }: { d: number }) {
   return (
     <span

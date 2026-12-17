@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { CheckCircle2, Hammer, Sprout, Zap, Clock, ChefHat, Gift, Fish, Users, LockOpen, Building2, Link2, Gem } from 'lucide-react';
 import { useStore } from '../store';
+import { useNow } from '../hooks/useNow';
 import { parseItems, calcGrowsNeeded, formatDuration, calcHoneyRuns, calcCutlassRuns, resolveRawIngredients } from '../utils';
 import type { Quest } from '../types';
 import npcsData from '../data/npcs.json';
@@ -57,6 +58,7 @@ interface Props {
 
 export function Dashboard({ activeQuests, nextUpQuests }: Props) {
   const { inventory, cropTimes, plotCount, inventoryMax, craftingRecipes, player, questStatuses, towerLevel, masteryLevels, masteryProgress } = useStore();
+  const now = useNow();
 
   const recipeMap = useMemo(() => buildRecipeMap(craftingRecipes), [craftingRecipes]);
 
@@ -555,9 +557,9 @@ export function Dashboard({ activeQuests, nextUpQuests }: Props) {
   );
 
   const growDoneLabel = (totalMinutes: number) => {
-    const finishAt = new Date(Date.now() + totalMinutes * 60 * 1000);
+    const finishAt = new Date(now + totalMinutes * 60 * 1000);
     const finishStr = finishAt.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-    const isToday = finishAt.toDateString() === new Date().toDateString();
+    const isToday = finishAt.toDateString() === new Date(now).toDateString();
     return isToday ? `done by ${finishStr}` : `done in ${formatDuration(totalMinutes)}`;
   };
 
@@ -851,10 +853,7 @@ export function Dashboard({ activeQuests, nextUpQuests }: Props) {
                 if (a.priority !== b.priority) return a.priority === 'active' ? -1 : 1;
                 return a.totalMinutes - b.totalMinutes;
               }).map(({ item, have, totalNeeded, grows, growMinutes, totalMinutes, priority }) => {
-                const finishAt = new Date(Date.now() + totalMinutes * 60 * 1000);
-                const finishStr = finishAt.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-                const isToday = finishAt.toDateString() === new Date().toDateString();
-                const doneLabel = isToday ? `done by ${finishStr}` : `done in ${formatDuration(totalMinutes)}`;
+                const doneLabel = growDoneLabel(totalMinutes);
                 return (
                   <div key={item} className="px-4 py-2.5 flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2 min-w-0">
@@ -901,10 +900,7 @@ export function Dashboard({ activeQuests, nextUpQuests }: Props) {
             </div>
             <div className="divide-y" style={{ borderColor: 'var(--border-subtle)' }}>
               {craftingCrops.map(({ item, have, totalNeeded, grows, growMinutes, totalMinutes, quests, activeCount, nextupCount, breakdown }) => {
-                const finishAt = new Date(Date.now() + totalMinutes * 60 * 1000);
-                const finishStr = finishAt.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-                const isToday = finishAt.toDateString() === new Date().toDateString();
-                const doneLabel = isToday ? `done by ${finishStr}` : `done in ${formatDuration(totalMinutes)}`;
+                const doneLabel = growDoneLabel(totalMinutes);
                 return (
                   <div key={item} className="px-4 py-2.5 flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2 min-w-0">

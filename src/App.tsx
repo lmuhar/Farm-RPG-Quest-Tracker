@@ -2,7 +2,7 @@ import { useState, useMemo, useEffect, useRef } from 'react';
 import {
   GitBranch, Search, X, Wand2, BarChart2, Package,
   Settings, Hammer, RefreshCw, Menu, MapPin, Building2, Users, Layers,
-  LayoutDashboard, Trophy, Target,
+  LayoutDashboard, Target,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import questsData from './data/quests.json';
@@ -17,7 +17,8 @@ import { ImportExport } from './components/ImportExport';
 import { SetupWizard } from './components/SetupWizard';
 import { BorgenSyncSection } from './components/BorgenSyncSection';
 import { toStock } from './borgenShop';
-import type { BorgenShopCapture } from './borgenShop';
+import { parseSyncHash, EMPTY_SYNC_PAYLOAD } from './syncHash';
+import type { SyncPayload } from './syncHash';
 import { StatsTab } from './components/StatsTab';
 import { InventoryPage } from './components/InventoryPage';
 import { LocationsTab } from './components/LocationsTab';
@@ -28,7 +29,6 @@ import { NpcPage } from './components/NpcPage';
 import { CraftworksPage } from './components/CraftworksPage';
 import { Dashboard } from './components/Dashboard';
 import { InventoryGrowthCard } from './components/InventoryGrowthCard';
-import { MasteriesPage } from './components/MasteriesPage';
 import { MilestonePlanPage } from './components/MilestonePlanPage';
 import { QuestlinesTab } from './components/QuestlinesTab';
 import { BookmarkletSection } from './components/BookmarkletSection';
@@ -40,7 +40,7 @@ const allQuests = questsData as Quest[];
 type Tab =
   | 'dashboard' | 'locations' | 'tower' | 'the-tower' | 'inventory'
   | 'npcs' | 'questlines' | 'craftworks'
-  | 'masteries' | 'milestones' | 'stats' | 'settings';
+  | 'milestones' | 'stats' | 'settings';
 
 interface NavItem { id: Tab; label: string; Icon: LucideIcon }
 
@@ -53,7 +53,6 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'npcs',       label: 'NPCs',         Icon: Users },
   { id: 'questlines', label: 'Quest Lines',  Icon: GitBranch },
   { id: 'craftworks', label: 'Craftworks',   Icon: Hammer },
-  { id: 'masteries',  label: 'Masteries',    Icon: Trophy },
   { id: 'milestones', label: 'Milestone Plan', Icon: Target },
 ];
 
@@ -62,71 +61,27 @@ const META_ITEMS: NavItem[] = [
   { id: 'settings', label: 'Settings', Icon: Settings },
 ];
 
-interface HashSyncPayload {
-  borgen?: BorgenShopCapture | null;
-  inventory: Record<string, number> | null;
-  masteryLevels: Record<string, number> | null;
-  masteryProgress: Record<string, number> | null;
-}
-
 export default function App() {
   const { player, questStatuses, towerLevel, importState } = useStore();
   const sync = useSync();
-  const [tab, setTab] = useState<Tab>('dashboard');
+  // Read any bookmarklet hash-sync payload once, up front, so the first render
+  // already shows the right tab.
+  const [initialSync] = useState(() => parseSyncHash(window.location.hash));
+  const [tab, setTab] = useState<Tab>(initialSync?.tab ?? 'dashboard');
   const [plannerLocation, setPlannerLocation] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [globalSearch, setGlobalSearch] = useState('');
   const [showWizard, setShowWizard] = useState(false);
-  const hashDataRef = useRef<HashSyncPayload | null>(null);
+  const hashDataRef = useRef<SyncPayload | null>(null);
   const hashAppliedRef = useRef(false);
 
-  // Parse any bookmarklet hash-sync payload on mount and switch tabs right
-  // away, but stash the actual data for the effect below to apply.
+  // Clear the hash on mount and stash the payload for the effect below to apply.
   useEffect(() => {
-    const hash = window.location.hash;
-    let hashInv: Record<string, number> | null = null;
-    let hashMasteries: Record<string, number> | null = null;
-    let hashMasteryProgress: Record<string, number> | null = null;
-    let hashBorgen: BorgenShopCapture | null = null;
-
-    if (hash.startsWith('#sync-inv=')) {
-      try {
-        const parsed = JSON.parse(decodeURIComponent(hash.slice('#sync-inv='.length)));
-        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-          hashInv = parsed as Record<string, number>;
-        }
-      } catch { /* ignore malformed hash */ }
+    if (initialSync) {
       history.replaceState(null, '', window.location.pathname + window.location.search);
-      setTab('inventory');
-    } else if (hash.startsWith('#sync-masteries=')) {
-      try {
-        const parsed = JSON.parse(decodeURIComponent(hash.slice('#sync-masteries='.length)));
-        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-          if ('levels' in parsed && 'progress' in parsed) {
-            // New format: {levels: {item: tier}, progress: {item: count}}
-            hashMasteries = parsed.levels as Record<string, number>;
-            hashMasteryProgress = parsed.progress as Record<string, number>;
-          } else {
-            // Old format: {item: tier}
-            hashMasteries = parsed as Record<string, number>;
-          }
-        }
-      } catch { /* ignore malformed hash */ }
-      history.replaceState(null, '', window.location.pathname + window.location.search);
-      setTab('masteries');
-    } else if (hash.startsWith('#sync-borgen=')) {
-      try {
-        const parsed = JSON.parse(decodeURIComponent(hash.slice('#sync-borgen='.length)));
-        if (parsed && (parsed.shop === 'mercantile' || parsed.shop === 'camp') && Array.isArray(parsed.items)) {
-          hashBorgen = parsed as BorgenShopCapture;
-        }
-      } catch { /* ignore malformed hash */ }
-      history.replaceState(null, '', window.location.pathname + window.location.search);
-      setTab('settings');
     }
-
-    hashDataRef.current = { inventory: hashInv, masteryLevels: hashMasteries, masteryProgress: hashMasteryProgress, borgen: hashBorgen };
-  }, []);
+    hashDataRef.current = initialSync ?? EMPTY_SYNC_PAYLOAD;
+  }, [initialSync]);
 
   // Apply the bookmarklet payload only after the initial cloud load finishes —
   // Supabase is the sole source of truth, so this must never race against it
@@ -374,7 +329,6 @@ export default function App() {
             {tab === 'craftworks' && (
               <CraftworksPage activeQuests={activeQuests} nextUpQuests={nextUpQuests} />
             )}
-            {tab === 'masteries' && <MasteriesPage />}
             {tab === 'milestones' && (
               <MilestonePlanPage onOpenLocation={(loc) => { setPlannerLocation(loc); setTab('locations'); }} />
             )}
