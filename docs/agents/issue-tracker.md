@@ -26,6 +26,26 @@ Cloud sessions refuse `gh issue` and `gh pr` (they use GraphQL); only `gh api` (
 
 This applies everywhere below too, including the wayfinding operations: swap each `gh issue` / `gh pr` command for its `gh api` REST form.
 
+## Project board
+
+Issues also live on the GitHub Project [Farm RPG Quest Tracker](https://github.com/users/lmuhar/projects/2) (user project #2, linked to this repo), a board whose columns are its **Status** field. Closed issues stay on the board, so it shows an issue's whole lifecycle, not just the open ones.
+
+| Status          | Matches label     | How it gets there                                                   |
+| --------------- | ----------------- | ------------------------------------------------------------------- |
+| Needs triage    | `needs-triage`    | Automatic: new open issues in this repo land here (PRs aren't added) |
+| Needs info      | `needs-info`      | By hand                                                             |
+| Ready for agent | `ready-for-agent` | By hand                                                             |
+| Ready for human | `ready-for-human` | By hand                                                             |
+| In progress     | none              | Automatic: a PR is linked to the issue                              |
+| Done            | none              | Automatic: the issue is closed or its PR merges                     |
+| Won't fix       | `wontfix`         | By hand, after closing (closing moves the card to Done first)       |
+
+The project's built-in workflows do the automatic moves. Reopened issues go back to Needs triage, and moving a card to Done closes its issue. Auto-archive is off, so nothing drops off the board.
+
+The labels are the source of truth for the skills; the board is a view for humans and no skill reads it. If the two disagree, the label wins and the card should be moved to match.
+
+Moving a card needs a token with the `project` scope. Cloud sessions can't reach user projects (their GitHub access is limited to repo endpoints), so there, change the label and say which column the card should move to. Locally, run `gh auth refresh -s project` once, then get the field and option ids with `gh project field-list 2 --owner lmuhar --format json`, the item id with `gh project item-list 2 --owner lmuhar --format json`, and set the Status with `gh project item-edit --project-id <id> --id <item-id> --field-id <status-field-id> --single-select-option-id <option-id>`.
+
 ## Pull requests as a triage surface
 
 **PRs as a request surface: no.** _(Set to `yes` if this repo treats external PRs as feature requests; `/triage` reads this flag.)_
