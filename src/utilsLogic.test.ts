@@ -22,7 +22,7 @@ function quest(over: Partial<Quest> = {}): Quest {
   return {
     id: 'q1', name: 'Q', npc: 'Thomas', requiredNpcLevel: 0, itemsRequired: '', rewardItems: '',
     questline: '', startDate: '', endDate: '', farmingLv: 0, fishingLv: 0, craftingLv: 0,
-    exploringLv: 0, miningLv: 0, description: '', ...over,
+    exploringLv: 0, miningLv: 0, ...over,
   };
 }
 

@@ -16,7 +16,7 @@ const novice: PlayerProfile = {
 
 const stub = (over: Partial<Quest> = {}): Quest => ({
   id: 'stub', name: 'Stub', npc: 'Thomas', requiredNpcLevel: 0, itemsRequired: '', rewardItems: '', questline: 'Line',
-  startDate: '', endDate: '', farmingLv: 0, fishingLv: 0, craftingLv: 0, exploringLv: 0, miningLv: 0, description: '', ...over,
+  startDate: '', endDate: '', farmingLv: 0, fishingLv: 0, craftingLv: 0, exploringLv: 0, miningLv: 0, ...over,
 });
 const ctx = (over: Partial<{ player: PlayerProfile; questStatuses: Record<string, QuestStatus>; towerLevel: number }> = {}) =>
   ({ player: maxed, questStatuses: {}, towerLevel: 0, ...over });
