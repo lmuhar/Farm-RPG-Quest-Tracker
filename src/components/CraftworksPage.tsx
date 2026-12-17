@@ -3,7 +3,7 @@ import type { Quest } from '../types';
 import { compareQuests, getQuestStatus, parseItems } from '../utils';
 import { useStore } from '../store';
 import { CraftworksSuggestions } from './CraftworksSuggestions';
-import type { DirectItem } from './CraftworksSuggestions';
+import type { DirectItem } from '../craftworksSlotPlan';
 import questsData from '../data/quests.json';
 import masteriesData from '../data/masteries.json';
 import itemLocationsData from '../data/item-locations.json';

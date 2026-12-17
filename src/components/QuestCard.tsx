@@ -6,6 +6,7 @@ import { getPrereq, getUnlocks, chainLabel } from '../questChains';
 import { useStore, getPendingExpandId } from '../store';
 import { RARE_ITEMS, PET_ONLY_ITEMS } from '../data/bottlenecks';
 import { ItemIcon } from './ItemIcon';
+import { useQuestDescription } from '../hooks/useQuestDescription';
 
 interface Props {
   quest: Quest;
@@ -22,12 +23,14 @@ const statusIcon = {
 export function QuestCard({ quest, status }: Props) {
   const { setQuestStatus, inventory, cropTimes, plotCount, craftingRecipes, player, questNotes, setQuestNote, questStatuses, towerLevel } = useStore();
   const [expanded, setExpanded] = useState(() => getPendingExpandId() === quest.id);
+  const description = useQuestDescription(quest.id, expanded);
   const [expandedRecipes, setExpandedRecipes] = useState<Set<string>>(new Set());
 
   const toggleRecipe = (item: string) => {
     setExpandedRecipes((prev) => {
       const next = new Set(prev);
-      next.has(item) ? next.delete(item) : next.add(item);
+      if (next.has(item)) next.delete(item);
+      else next.add(item);
       return next;
     });
   };
@@ -132,8 +135,10 @@ export function QuestCard({ quest, status }: Props) {
 
       {expanded && (
         <div className="border-t border-slate-700/50 p-3 space-y-3">
-          <p className="text-xs text-slate-400 leading-relaxed"
-            dangerouslySetInnerHTML={{ __html: quest.description }} />
+          {description === undefined
+            ? <p className="text-xs text-slate-500 italic">Loading description…</p>
+            : description && <p className="text-xs text-slate-400 leading-relaxed"
+                dangerouslySetInnerHTML={{ __html: description }} />}
 
           {unlocks.length > 0 && (
             <p className="text-xs text-slate-400">

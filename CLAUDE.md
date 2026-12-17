@@ -9,7 +9,7 @@ Farm RPG Quest Tracker: a React 19 + Vite + Zustand + Tailwind app for tracking 
 ```bash
 npm run dev                 # Vite dev server; needs VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY
 npx tsc -b                  # type-check app + tests (see Code Quality below)
-npm run lint                # oxlint (not run in CI)
+npm run lint                # oxlint; any warning fails it (and CI)
 npm test                    # vitest run, all tests
 npx vitest run src/questNeeds.test.ts       # one file
 npx vitest run -t "name of the test"        # tests matching a name
@@ -20,7 +20,7 @@ npm run build:extension     # tsc -p extension + bundle to extension/dist
 npm start                   # run the built server (dist-server/index.js) on PORT, default 8080
 ```
 
-CI (`.github/workflows/ci.yml`, on PRs to `main`) runs `test:coverage`, `build`, `build:server` and `build:extension` on Node 20. `tsc -b` doesn't cover `extension/` at all and only reaches `server/` through its tests, so run `build:extension` or `build:server` too when touching those. Every push to `main` deploys to Fly.io (`deploy.yml`, `Dockerfile`, `fly.toml`).
+CI (`.github/workflows/ci.yml`, on PRs to `main`) runs `lint`, `test:coverage`, `build`, `build:server` and `build:extension` on Node 20. `tsc -b` doesn't cover `extension/` at all and only reaches `server/` through its tests, so run `build:extension` or `build:server` too when touching those. Every push to `main` deploys to Fly.io (`deploy.yml`, `Dockerfile`, `fly.toml`).
 
 Before saying a task is done, run:
 

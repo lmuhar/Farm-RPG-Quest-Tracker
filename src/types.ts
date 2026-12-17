@@ -15,7 +15,7 @@ export interface Quest {
   miningLv: number;
   towerLv?: number;     // required Tower level (from buddy.farm)
   prereqId?: string;    // id of the quest that unlocks this one (from buddy.farm)
-  description: string;
+  // No description: the app loads those on demand (src/questDescriptions.ts)
 }
 
 export interface ParsedItem {

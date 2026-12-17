@@ -11,12 +11,15 @@ import { widgetSummary } from './widget';
 const SUPABASE_URL = 'https://example.supabase.test';
 const ANON = 'anon-key-123';
 const KEY = 'k'.repeat(40);
+const BIG_JS = 'console.log("quest");\n'.repeat(500);
 
 let distDir: string;
 beforeAll(() => {
   distDir = fs.mkdtempSync(path.join(os.tmpdir(), 'app-test-'));
   fs.writeFileSync(path.join(distDir, 'index.html'), '<p>spa</p>');
   fs.writeFileSync(path.join(distDir, 'hello.txt'), 'static-ok');
+  fs.mkdirSync(path.join(distDir, 'assets'));
+  fs.writeFileSync(path.join(distDir, 'assets', 'index-abc123.js'), BIG_JS);
 });
 afterAll(() => {
   fs.rmSync(distDir, { recursive: true, force: true });
@@ -191,6 +194,21 @@ describe('server', () => {
       expect(res.status).toBe(200);
       expect(await res.text()).toBe('static-ok');
       expect(res.headers.get('cache-control')).not.toBe('no-store');
+    });
+
+    it('gzips the main JS file when the client accepts gzip', async () => {
+      await start();
+      const res = await fetch(`${base}/assets/index-abc123.js`, { headers: { 'Accept-Encoding': 'gzip' } });
+      expect(res.status).toBe(200);
+      expect(res.headers.get('content-encoding')).toBe('gzip');
+      expect(await res.text()).toBe(BIG_JS);
+    });
+
+    it('sends the JS file uncompressed when the client does not accept gzip', async () => {
+      await start();
+      const res = await fetch(`${base}/assets/index-abc123.js`, { headers: { 'Accept-Encoding': 'identity' } });
+      expect(res.headers.get('content-encoding')).toBeNull();
+      expect(await res.text()).toBe(BIG_JS);
     });
 
     it.each(['/', '/some/deep/unknown/route'])('serves index.html for %s', async (route) => {
