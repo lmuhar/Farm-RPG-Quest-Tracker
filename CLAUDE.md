@@ -22,6 +22,12 @@ npm start                   # run the built server (dist-server/index.js) on POR
 
 CI (`.github/workflows/ci.yml`, on PRs to `main`) runs `test:coverage`, `build`, `build:server` and `build:extension` on Node 20. `tsc -b` doesn't cover `extension/` at all and only reaches `server/` through its tests, so run `build:extension` or `build:server` too when touching those. Every push to `main` deploys to Fly.io (`deploy.yml`, `Dockerfile`, `fly.toml`).
 
+Before saying a task is done, run:
+
+```bash
+npm run lint && npm run build && npm run build:server
+```
+
 Tests live next to the code as `*.test.ts` under `src/` and `server/` and run in the `node` environment; a file that needs a DOM opts in with `// @vitest-environment happy-dom` (see `src/hooks/useSync.test.ts`). React components and the extension are not unit tested, so keep logic in plain `.ts` modules. Coverage thresholds are a ratchet: raise them when coverage grows, never lower them to pass.
 
 ## Architecture
