@@ -80,7 +80,7 @@ export function NpcPage() {
   const [editingNpc, setEditingNpc] = useState<string | null>(null);
   const [editValue, setEditValue] = useState('');
 
-  const npcLevels = player.npcLevels ?? {};
+  const npcLevels = useMemo(() => player.npcLevels ?? {}, [player.npcLevels]);
   const completedSet = useMemo(
     () => new Set(player.completedNpcLeveling ?? []),
     [player.completedNpcLeveling]
