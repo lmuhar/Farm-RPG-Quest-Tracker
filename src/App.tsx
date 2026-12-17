@@ -2,7 +2,7 @@ import { useState, useMemo, useEffect, useRef } from 'react';
 import {
   GitBranch, Search, X, Wand2, BarChart2, Package,
   Settings, Hammer, RefreshCw, Menu, MapPin, Building2, Users, Layers,
-  LayoutDashboard, Trophy, Target,
+  LayoutDashboard, Target,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import questsData from './data/quests.json';
@@ -28,7 +28,6 @@ import { NpcPage } from './components/NpcPage';
 import { CraftworksPage } from './components/CraftworksPage';
 import { Dashboard } from './components/Dashboard';
 import { InventoryGrowthCard } from './components/InventoryGrowthCard';
-import { MasteriesPage } from './components/MasteriesPage';
 import { MilestonePlanPage } from './components/MilestonePlanPage';
 import { QuestlinesTab } from './components/QuestlinesTab';
 import { BookmarkletSection } from './components/BookmarkletSection';
@@ -40,7 +39,7 @@ const allQuests = questsData as Quest[];
 type Tab =
   | 'dashboard' | 'locations' | 'tower' | 'the-tower' | 'inventory'
   | 'npcs' | 'questlines' | 'craftworks'
-  | 'masteries' | 'milestones' | 'stats' | 'settings';
+  | 'milestones' | 'stats' | 'settings';
 
 interface NavItem { id: Tab; label: string; Icon: LucideIcon }
 
@@ -53,7 +52,6 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'npcs',       label: 'NPCs',         Icon: Users },
   { id: 'questlines', label: 'Quest Lines',  Icon: GitBranch },
   { id: 'craftworks', label: 'Craftworks',   Icon: Hammer },
-  { id: 'masteries',  label: 'Masteries',    Icon: Trophy },
   { id: 'milestones', label: 'Milestone Plan', Icon: Target },
 ];
 
@@ -113,7 +111,7 @@ export default function App() {
         }
       } catch { /* ignore malformed hash */ }
       history.replaceState(null, '', window.location.pathname + window.location.search);
-      setTab('masteries');
+      setTab('milestones');
     } else if (hash.startsWith('#sync-borgen=')) {
       try {
         const parsed = JSON.parse(decodeURIComponent(hash.slice('#sync-borgen='.length)));
@@ -374,7 +372,6 @@ export default function App() {
             {tab === 'craftworks' && (
               <CraftworksPage activeQuests={activeQuests} nextUpQuests={nextUpQuests} />
             )}
-            {tab === 'masteries' && <MasteriesPage />}
             {tab === 'milestones' && (
               <MilestonePlanPage onOpenLocation={(loc) => { setPlannerLocation(loc); setTab('locations'); }} />
             )}
