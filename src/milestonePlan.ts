@@ -326,6 +326,16 @@ function ratesAt(location: string): Map<string, number> {
   return rates;
 }
 
+// The headline numbers for the Milestone Plan page: crafting chains only.
+export function summarizeMilestones(crafts: CraftPlan[]) {
+  return {
+    tenK: crafts.filter((p) => p.pts === 10).length,
+    hundredK: crafts.filter((p) => p.pts === 100).length,
+    apOnOffer: crafts.reduce((sum, p) => sum + p.pts, 0),
+    noFarming: crafts.filter((p) => p.attempts === 0 && p.other.length === 0 && p.remaining > 0).length,
+  };
+}
+
 export function buildLocationGuide(location: string, input: PlanInput, crafts: CraftPlan[], slotCount: number): LocationGuide {
   const rateHere = ratesAt(location);
   const gathers: LocationGuide['gathers'] = [];

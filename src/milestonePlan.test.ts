@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import masteriesData from './data/masteries.json';
 import itemLocations from './data/item-locations.json';
-import { apWithin, buildFarmLadder, buildLocationGuide, buildMilestonePlan, PASSIVE_MATERIALS } from './milestonePlan';
+import { apWithin, buildFarmLadder, buildLocationGuide, buildMilestonePlan, PASSIVE_MATERIALS, summarizeMilestones } from './milestonePlan';
 import type { CraftPlan, GatherPlan, PlanInput } from './milestonePlan';
 import { runLocations } from './runLocations';
 import recipesData from './data/recipes.json';
@@ -731,5 +731,36 @@ describe('buildFarmLadder: finished crafts', () => {
     expect(plan.remaining).toBe(0);
     const ladder = buildFarmLadder(l.name, l.type, done, [plan], []);
     expect(ladder.steps).toEqual([]);
+  });
+});
+
+describe('summarizeMilestones', () => {
+  const base = fresh.crafts[0];
+  const craft = (over: Partial<CraftPlan>): CraftPlan => ({ ...base, attempts: 5, other: [], remaining: 10, ...over });
+
+  it('is all zeros with no crafts', () => {
+    expect(summarizeMilestones([])).toEqual({ tenK: 0, hundredK: 0, apOnOffer: 0, noFarming: 0 });
+  });
+
+  it('counts each tier and adds up the AP', () => {
+    const s = summarizeMilestones([craft({ pts: 10 }), craft({ pts: 10 }), craft({ pts: 100 })]);
+    expect(s).toMatchObject({ tenK: 2, hundredK: 1, apOnOffer: 120 });
+  });
+
+  it('counts a chain as no farming only with no attempts, no other materials and something remaining', () => {
+    const s = summarizeMilestones([
+      craft({ attempts: 0 }),
+      craft({ attempts: 3 }),
+      craft({ attempts: 0, other: ['Gold Feather'] }),
+      craft({ attempts: 0, remaining: 0 }),
+    ]);
+    expect(s.noFarming).toBe(1);
+  });
+
+  it('matches a fresh save counted from its crafts alone', () => {
+    const s = summarizeMilestones(fresh.crafts);
+    expect(s.tenK).toBe(fresh.crafts.filter((p) => p.pts === 10).length);
+    expect(s.apOnOffer).toBe(fresh.crafts.reduce((n, p) => n + p.pts, 0));
+    expect(s.apOnOffer).toBeLessThan([...fresh.crafts, ...fresh.gathers].reduce((n, p) => n + p.pts, 0));
   });
 });
