@@ -18,6 +18,7 @@ import { SetupWizard } from './components/SetupWizard';
 import { BorgenSyncSection } from './components/BorgenSyncSection';
 import { toStock } from './borgenShop';
 import type { BorgenShopCapture } from './borgenShop';
+import { parseSyncHash } from './syncHash';
 import { StatsTab } from './components/StatsTab';
 import { InventoryPage } from './components/InventoryPage';
 import { LocationsTab } from './components/LocationsTab';
@@ -81,49 +82,12 @@ export default function App() {
   // Parse any bookmarklet hash-sync payload on mount and switch tabs right
   // away, but stash the actual data for the effect below to apply.
   useEffect(() => {
-    const hash = window.location.hash;
-    let hashInv: Record<string, number> | null = null;
-    let hashMasteries: Record<string, number> | null = null;
-    let hashMasteryProgress: Record<string, number> | null = null;
-    let hashBorgen: BorgenShopCapture | null = null;
-
-    if (hash.startsWith('#sync-inv=')) {
-      try {
-        const parsed = JSON.parse(decodeURIComponent(hash.slice('#sync-inv='.length)));
-        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-          hashInv = parsed as Record<string, number>;
-        }
-      } catch { /* ignore malformed hash */ }
+    const result = parseSyncHash(window.location.hash);
+    if (result) {
       history.replaceState(null, '', window.location.pathname + window.location.search);
-      setTab('inventory');
-    } else if (hash.startsWith('#sync-masteries=')) {
-      try {
-        const parsed = JSON.parse(decodeURIComponent(hash.slice('#sync-masteries='.length)));
-        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-          if ('levels' in parsed && 'progress' in parsed) {
-            // New format: {levels: {item: tier}, progress: {item: count}}
-            hashMasteries = parsed.levels as Record<string, number>;
-            hashMasteryProgress = parsed.progress as Record<string, number>;
-          } else {
-            // Old format: {item: tier}
-            hashMasteries = parsed as Record<string, number>;
-          }
-        }
-      } catch { /* ignore malformed hash */ }
-      history.replaceState(null, '', window.location.pathname + window.location.search);
-      setTab('milestones');
-    } else if (hash.startsWith('#sync-borgen=')) {
-      try {
-        const parsed = JSON.parse(decodeURIComponent(hash.slice('#sync-borgen='.length)));
-        if (parsed && (parsed.shop === 'mercantile' || parsed.shop === 'camp') && Array.isArray(parsed.items)) {
-          hashBorgen = parsed as BorgenShopCapture;
-        }
-      } catch { /* ignore malformed hash */ }
-      history.replaceState(null, '', window.location.pathname + window.location.search);
-      setTab('settings');
+      setTab(result.tab);
     }
-
-    hashDataRef.current = { inventory: hashInv, masteryLevels: hashMasteries, masteryProgress: hashMasteryProgress, borgen: hashBorgen };
+    hashDataRef.current = result ?? { inventory: null, masteryLevels: null, masteryProgress: null, borgen: null };
   }, []);
 
   // Apply the bookmarklet payload only after the initial cloud load finishes —
