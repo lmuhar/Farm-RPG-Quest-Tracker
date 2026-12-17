@@ -68,7 +68,7 @@ export function widgetSummary(state: SavedState, updatedAt: string): WidgetSumma
   // Mastery milestones closest to done (10K, 100K, then 1M). The saved level
   // wins over the count: a count stops updating once an item passes 1M (or
   // drops off the tracked list), so an item already mastered can keep an old
-  // count. Same rule as the app's Masteries page, which goes by level.
+  // count.
   const levels = state.masteryLevels ?? {};
   const mastery = Object.entries(state.masteryProgress ?? {})
     .flatMap(([item, count]) => {

@@ -17,8 +17,8 @@ import { ImportExport } from './components/ImportExport';
 import { SetupWizard } from './components/SetupWizard';
 import { BorgenSyncSection } from './components/BorgenSyncSection';
 import { toStock } from './borgenShop';
-import type { BorgenShopCapture } from './borgenShop';
-import { parseSyncHash } from './syncHash';
+import { parseSyncHash, EMPTY_SYNC_PAYLOAD } from './syncHash';
+import type { SyncPayload } from './syncHash';
 import { StatsTab } from './components/StatsTab';
 import { InventoryPage } from './components/InventoryPage';
 import { LocationsTab } from './components/LocationsTab';
@@ -61,13 +61,6 @@ const META_ITEMS: NavItem[] = [
   { id: 'settings', label: 'Settings', Icon: Settings },
 ];
 
-interface HashSyncPayload {
-  borgen?: BorgenShopCapture | null;
-  inventory: Record<string, number> | null;
-  masteryLevels: Record<string, number> | null;
-  masteryProgress: Record<string, number> | null;
-}
-
 export default function App() {
   const { player, questStatuses, towerLevel, importState } = useStore();
   const sync = useSync();
@@ -76,7 +69,7 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [globalSearch, setGlobalSearch] = useState('');
   const [showWizard, setShowWizard] = useState(false);
-  const hashDataRef = useRef<HashSyncPayload | null>(null);
+  const hashDataRef = useRef<SyncPayload | null>(null);
   const hashAppliedRef = useRef(false);
 
   // Parse any bookmarklet hash-sync payload on mount and switch tabs right
@@ -87,7 +80,7 @@ export default function App() {
       history.replaceState(null, '', window.location.pathname + window.location.search);
       setTab(result.tab);
     }
-    hashDataRef.current = result ?? { inventory: null, masteryLevels: null, masteryProgress: null, borgen: null };
+    hashDataRef.current = result ?? EMPTY_SYNC_PAYLOAD;
   }, []);
 
   // Apply the bookmarklet payload only after the initial cloud load finishes —
