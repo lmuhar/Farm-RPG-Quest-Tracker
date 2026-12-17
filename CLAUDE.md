@@ -28,7 +28,14 @@ Before saying a task is done, run:
 npm run lint && npm run build && npm run build:server
 ```
 
-Tests live next to the code as `*.test.ts` under `src/` and `server/` and run in the `node` environment; a file that needs a DOM opts in with `// @vitest-environment happy-dom` (see `src/hooks/useSync.test.ts`). React components and the extension are not unit tested, so keep logic in plain `.ts` modules. Coverage thresholds are a ratchet: raise them when coverage grows, never lower them to pass.
+Tests live next to the code as `*.test.ts` under `src/` and `server/` and run in the `node` environment; a file that needs a DOM opts in with `// @vitest-environment happy-dom` (see `src/hooks/useSync.test.ts`). React components and the extension are not unit tested, so keep logic in plain `.ts` modules.
+
+### Every change ships with its tests
+
+- Any new or changed logic in `src/` or `server/` (modules, hooks, server routes) gets tests in the same PR, written before it's called done. Don't leave tests for a follow-up.
+- Test behaviour, not just lines: the success path, missing or bad data, and each branch the change adds. A hook under `src/hooks/` gets a happy-dom test like `useSync.test.ts`.
+- Run `npm run test:coverage` before pushing and compare it with `main`. A PR must not lower overall statements, branches, functions or lines, and every file it adds or changes under `src/` or `server/` should be fully covered unless a line is unreachable (say which in the PR).
+- The thresholds in `vitest.config.ts` are a ratchet, set just under `main`'s coverage. When a PR raises coverage, raise them in the same PR. Never lower them to pass.
 
 ## Architecture
 
