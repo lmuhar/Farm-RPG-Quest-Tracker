@@ -326,8 +326,8 @@ function ratesAt(location: string): Map<string, number> {
   return rates;
 }
 
-// The headline numbers for the Milestone Plan page: crafting chains only.
-export function summarizeMilestones(crafts: CraftPlan[]) {
+// Milestones left and AP on offer across crafting chains (gathering milestones not included).
+export function summarizeCraftMilestones(crafts: CraftPlan[]) {
   return {
     tenK: crafts.filter((p) => p.pts === 10).length,
     hundredK: crafts.filter((p) => p.pts === 100).length,

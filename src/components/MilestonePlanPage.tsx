@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Target, Link2, ChevronDown, ChevronUp } from 'lucide-react';
 import { useStore } from '../store';
-import { buildMilestonePlan, summarizeMilestones } from '../milestonePlan';
+import { buildMilestonePlan, summarizeCraftMilestones } from '../milestonePlan';
 import type { CraftPlan, Material } from '../milestonePlan';
 import { itemLocations, formatRate, sourceHint } from '../data/itemSources';
 import { runLocations, RUN_VERB } from '../runLocations';
@@ -18,7 +18,6 @@ const SORTS: { id: SortMode; label: string; hint: string }[] = [
 
 const METHOD_LABELS: Record<string, string> = {
   crafting: 'Crafting', cooking: 'Cooking', steelworks: 'Steelworks', other: 'Other',
-  fishing: 'Fishing', exploring: 'Exploring', mining: 'Mining', farming: 'Farming',
 };
 
 const TIER_COLOR = { 10: '#cd7f32', 100: '#c0c0c0' } as Record<number, string>;
@@ -242,7 +241,7 @@ export function MilestonePlanPage({ onOpenLocation }: { onOpenLocation?: OpenLoc
 
   const crafts = useMemo(() => sortCrafts(plan.crafts.filter((p) => inTier(p, tier)), sort), [plan, sort, tier]);
 
-  const summary = useMemo(() => summarizeMilestones(plan.crafts), [plan]);
+  const summary = useMemo(() => summarizeCraftMilestones(plan.crafts), [plan]);
 
   const hasProgress = Object.keys(masteryProgress).length > 0;
   const hasInventory = Object.keys(inventory).length > 0;
@@ -330,7 +329,6 @@ export function MilestonePlanPage({ onOpenLocation }: { onOpenLocation?: OpenLoc
           </button>
         )}
       </section>
-
     </div>
   );
 }
