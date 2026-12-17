@@ -1,4 +1,5 @@
 import express from 'express';
+import compression from 'compression';
 import path from 'path';
 import { widgetSummary } from './widget';
 
@@ -43,6 +44,8 @@ export function createApp(opts: AppOptions) {
 
   const app = express();
   app.disable('x-powered-by');
+  // gzip JS, CSS, HTML and JSON (including /api/widget) for clients that accept it
+  app.use(compression());
 
   app.get('/api/widget', async (req, res) => {
     res.set('Cache-Control', 'no-store');

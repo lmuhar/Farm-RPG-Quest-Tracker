@@ -31,7 +31,7 @@ const recipeMap = new Map(RECIPES.map((r) => [r.name.toLowerCase(), r]));
 let nextId = 1;
 const quest = (name: string, itemsRequired: string): Quest => ({
   id: String(nextId++), name, npc: 'Rosalie', requiredNpcLevel: 0, itemsRequired, rewardItems: '',
-  questline: '', startDate: '', endDate: '', farmingLv: 0, fishingLv: 0, craftingLv: 0, exploringLv: 0, miningLv: 0, description: '',
+  questline: '', startDate: '', endDate: '', farmingLv: 0, fishingLv: 0, craftingLv: 0, exploringLv: 0, miningLv: 0,
 });
 
 const plan = (over: Partial<CraftworksPlanInput>) =>
