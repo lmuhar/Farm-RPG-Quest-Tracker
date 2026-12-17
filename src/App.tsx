@@ -64,7 +64,10 @@ const META_ITEMS: NavItem[] = [
 export default function App() {
   const { player, questStatuses, towerLevel, importState } = useStore();
   const sync = useSync();
-  const [tab, setTab] = useState<Tab>('dashboard');
+  // Read any bookmarklet hash-sync payload once, up front, so the first render
+  // already shows the right tab.
+  const [initialSync] = useState(() => parseSyncHash(window.location.hash));
+  const [tab, setTab] = useState<Tab>(initialSync?.tab ?? 'dashboard');
   const [plannerLocation, setPlannerLocation] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [globalSearch, setGlobalSearch] = useState('');
@@ -72,16 +75,13 @@ export default function App() {
   const hashDataRef = useRef<SyncPayload | null>(null);
   const hashAppliedRef = useRef(false);
 
-  // Parse any bookmarklet hash-sync payload on mount and switch tabs right
-  // away, but stash the actual data for the effect below to apply.
+  // Clear the hash on mount and stash the payload for the effect below to apply.
   useEffect(() => {
-    const result = parseSyncHash(window.location.hash);
-    if (result) {
+    if (initialSync) {
       history.replaceState(null, '', window.location.pathname + window.location.search);
-      setTab(result.tab);
     }
-    hashDataRef.current = result ?? EMPTY_SYNC_PAYLOAD;
-  }, []);
+    hashDataRef.current = initialSync ?? EMPTY_SYNC_PAYLOAD;
+  }, [initialSync]);
 
   // Apply the bookmarklet payload only after the initial cloud load finishes —
   // Supabase is the sole source of truth, so this must never race against it
