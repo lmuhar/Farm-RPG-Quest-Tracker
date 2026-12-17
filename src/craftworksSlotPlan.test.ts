@@ -205,3 +205,99 @@ describe('buildCraftworksRecipeMap', () => {
     expect(map.size).toBe(builtIn.size + 1);
   });
 });
+
+describe('planCraftworksSlots edge cases', () => {
+  it('returns every candidate, even past the slot count; the caller takes the first craftworksSlots', () => {
+    const result = plan({
+      quests: [quest('Lots', '1x Shiny Gem; 1x Glass Jar; 1x Rope; 1x Nail Box')],
+      craftworksSlots: 2,
+    });
+    expect(result).toHaveLength(4);
+    expect(result.every((c) => c.priority === 'active')).toBe(true);
+  });
+
+  it('lists a quest once when it asks for the same item twice, keeping the larger amount', () => {
+    const [rope] = plan({ quests: [quest('Twice', '2x Rope; 5x Rope')], noFiller: true });
+    expect(rope.questNames).toEqual(['Twice']);
+    expect(rope.needed).toBe(5);
+  });
+
+  it('keeps the first need when a later quest asks for less', () => {
+    const [rope] = plan({ quests: [quest('Big', '5x Rope'), quest('Small', '2x Rope')], noFiller: true });
+    expect(rope.needed).toBe(5);
+    expect(rope.questNames).toEqual(['Big', 'Small']);
+  });
+
+  it('gives a direct item with no label no quest names', () => {
+    const [rope] = plan({ directItems: [{ item: 'Rope', quantity: 3, label: '' }], noFiller: true });
+    expect(rope.questNames).toEqual([]);
+    expect(rope.priority).toBe('active');
+  });
+
+  it('scores a recipe with no ingredients as not passive, with no anchor', () => {
+    const custom = new Map(recipeMap);
+    custom.set('air', { id: 'x', name: 'Air', ingredients: [] });
+    const [air] = plan({ quests: [quest('Breathe', '1x Air')], recipeMap: custom, noFiller: true });
+    expect(air).toMatchObject({ item: 'Air', passiveScore: 0, passiveInputs: [], anchorMaterial: null });
+  });
+
+  it('within a shared component, puts active before next-up and quest items before intermediates', () => {
+    const custom = new Map(recipeMap);
+    custom.set('wood frame', { id: 'x', name: 'Wood Frame', ingredients: [{ item: 'Wood', quantity: 3 }] });
+    const result = plan({
+      quests: [quest('Now', '1x Board')],
+      nextUpQuests: [quest('Later', '1x Wood Frame')],
+      recipeMap: custom,
+      noFiller: true,
+    });
+    // All three share the Wood anchor, so they form one component.
+    expect(new Set(result.map((c) => c.componentId)).size).toBe(1);
+    expect(result.map((c) => [c.item, c.priority, c.isIntermediate])).toEqual([
+      ['Plank', 'active', true],
+      ['Board', 'active', false],
+      ['Wood Frame', 'nextup', false],
+    ]);
+  });
+
+  it('ranks next-up items in one component by their quest, unranked intermediates last', () => {
+    const custom = new Map(recipeMap);
+    custom.set('wood frame', { id: 'x', name: 'Wood Frame', ingredients: [{ item: 'Wood', quantity: 3 }] });
+    custom.set('wood chair', { id: 'x', name: 'Wood Chair', ingredients: [{ item: 'Wood', quantity: 5 }] });
+    const result = plan({
+      nextUpQuests: [quest('Soon', '1x Wood Chair'), quest('Later', '1x Board; 1x Wood Frame')],
+      recipeMap: custom,
+      noFiller: true,
+    });
+    expect(new Set(result.map((c) => c.componentId)).size).toBe(1);
+    const order = result.map((c) => c.item);
+    expect(order.indexOf('Wood Chair')).toBeLessThan(order.indexOf('Wood Frame'));
+    expect(order.indexOf('Plank')).toBeLessThan(order.indexOf('Board')); // ingredients still come first
+  });
+
+  it('puts fully passive items before part-passive ones in the same component', () => {
+    const custom = new Map(recipeMap);
+    custom.set('glass board', { id: 'x', name: 'Glass Board', ingredients: [{ item: 'Wood', quantity: 1 }, { item: 'Glass', quantity: 1 }] });
+    custom.set('wood frame', { id: 'x', name: 'Wood Frame', ingredients: [{ item: 'Wood', quantity: 3 }] });
+    for (const items of ['1x Glass Board; 1x Wood Frame', '1x Wood Frame; 1x Glass Board']) {
+      const result = plan({ quests: [quest('Mix', items)], recipeMap: custom, noFiller: true });
+      expect(result.map((c) => c.item)).toEqual(['Wood Frame', 'Glass Board']);
+    }
+  });
+
+  it('orders unrelated components of the same priority by name', () => {
+    const result = plan({ quests: [quest('Two', '1x Shiny Gem; 1x Glass Jar')], noFiller: true });
+    expect(result.map((c) => c.componentId)).toEqual(['glass jar', 'shiny gem']);
+  });
+
+  it('skips a next-up item that two quests need when it cannot be made', () => {
+    const result = plan({ nextUpQuests: [quest('A', '1x Apple'), quest('B', '2x Apple; 1x Rope')], noFiller: true });
+    expect(result.map((c) => c.item)).toEqual(['Rope']);
+  });
+
+  it('lists every candidate an ingredient feeds into', () => {
+    const custom = new Map(recipeMap);
+    custom.set('plank shelf', { id: 'x', name: 'Plank Shelf', ingredients: [{ item: 'Plank', quantity: 2 }] });
+    const result = plan({ quests: [quest('Both', '1x Board; 1x Plank Shelf')], recipeMap: custom, noFiller: true });
+    expect(result.find((c) => c.item === 'Plank')?.feedsInto).toEqual(['Board', 'Plank Shelf']);
+  });
+});

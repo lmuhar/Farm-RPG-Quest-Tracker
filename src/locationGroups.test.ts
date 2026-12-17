@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { itemLocations } from './data/itemSources';
 import { getLocationGroups, locksmithSources, petLootMap } from './locationGroups';
 
 // These use the real game data, so they check membership rather than exact
@@ -22,6 +23,18 @@ describe('getLocationGroups', () => {
     const groups = getLocationGroups(['Large Clam Shell']);
     expect(groups.get('Dog (pet)')).toEqual({ type: 'pet', items: ['Large Clam Shell'] });
     expect(groups.get('Shark (pet)')).toEqual({ type: 'pet', items: ['Large Clam Shell'] });
+  });
+
+  it('gives an item that only pets find nothing but pet groups', () => {
+    // Picked from the data, so a sync that adds a drop location can't break it.
+    const petOnly = Object.keys(petLootMap).find((item) => !itemLocations[item]?.length && !locksmithSources[item]?.length);
+    expect(petOnly).toBeDefined();
+    const groups = getLocationGroups([petOnly!]);
+    expect(groups.size).toBe(petLootMap[petOnly!].length);
+    for (const [name, group] of groups) {
+      expect(name).toMatch(/ \(pet\)$/);
+      expect(group).toEqual({ type: 'pet', items: [petOnly] });
+    }
   });
 
   it('adds locksmith chests that contain the item', () => {

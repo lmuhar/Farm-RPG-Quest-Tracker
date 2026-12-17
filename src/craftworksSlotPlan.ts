@@ -98,8 +98,8 @@ export function planCraftworksSlots({
       if (!isIntermediate && questName && !existing.questNames.includes(questName)) {
         existing.questNames.push(questName);
       }
-      if (priority === 'active') existing.priority = 'active';
-      else if (priority === 'nextup' && existing.priority === 'filler') existing.priority = 'nextup';
+      // Only the active-quest loop reaches an existing candidate (every other
+      // caller checks candidateMap first), so the priority is already 'active'.
       if (needed > existing.needed) {
         existing.needed = needed;
         existing.deficit = needed - existing.have;
@@ -158,9 +158,10 @@ export function planCraftworksSlots({
   }
 
   // Passive score helpers
+  // Every candidate has an entry in candidateRawMap and every raw material in
+  // rawFreq, so the lookups below can't miss.
   const passiveScoreOf = (item: string): number => {
-    const rawMats = candidateRawMap.get(item);
-    if (!rawMats) return 0;
+    const rawMats = candidateRawMap.get(item)!;
     let passiveQty = 0, totalQty = 0;
     for (const [raw, qty] of rawMats) {
       totalQty += qty;
@@ -170,8 +171,7 @@ export function planCraftworksSlots({
   };
 
   const passiveInputsOf = (item: string): string[] => {
-    const rawMats = candidateRawMap.get(item);
-    if (!rawMats) return [];
+    const rawMats = candidateRawMap.get(item)!;
     return [...rawMats.keys()].filter((r) => PASSIVE_INPUTS.has(r));
   };
 
@@ -212,24 +212,22 @@ export function planCraftworksSlots({
   }
 
   const clusterScore = (item: string) => {
-    const rawMats = candidateRawMap.get(item);
-    if (!rawMats) return 0;
-    return [...rawMats.keys()].reduce((s, raw) => s + (rawFreq.get(raw) ?? 0), 0);
+    const rawMats = candidateRawMap.get(item)!;
+    return [...rawMats.keys()].reduce((s, raw) => s + rawFreq.get(raw)!, 0);
   };
 
   const anchorOf = (item: string): string | null => {
-    const rawMats = candidateRawMap.get(item);
-    if (!rawMats) return null;
+    const rawMats = candidateRawMap.get(item)!;
     let bestPassive = '', bestPassiveFreq = 1;
     for (const raw of rawMats.keys()) {
       if (!PASSIVE_INPUTS.has(raw)) continue;
-      const f = rawFreq.get(raw) ?? 0;
+      const f = rawFreq.get(raw)!;
       if (f > bestPassiveFreq) { bestPassiveFreq = f; bestPassive = raw; }
     }
     if (bestPassive) return bestPassive;
     let best = '', bestFreq = 1;
     for (const raw of rawMats.keys()) {
-      const f = rawFreq.get(raw) ?? 0;
+      const f = rawFreq.get(raw)!;
       if (f > bestFreq) { bestFreq = f; best = raw; }
     }
     return best || null;
@@ -291,12 +289,9 @@ export function planCraftworksSlots({
   for (const c of candidateMap.values()) {
     const compId = ufFind(c.item.toLowerCase());
     if (!compRawCount.has(compId)) compRawCount.set(compId, new Map());
-    const rawMats = candidateRawMap.get(c.item);
-    if (rawMats) {
-      for (const raw of rawMats.keys()) {
-        const m = compRawCount.get(compId)!;
-        m.set(raw, (m.get(raw) ?? 0) + 1);
-      }
+    const m = compRawCount.get(compId)!;
+    for (const raw of candidateRawMap.get(c.item)!.keys()) {
+      m.set(raw, (m.get(raw) ?? 0) + 1);
     }
   }
   const componentMaterialsMap = new Map<string, string[]>();
@@ -316,7 +311,7 @@ export function planCraftworksSlots({
       passiveInputs: passiveInputsOf(c.item),
       componentId: compId,
       feedsInto: feedsIntoMap.get(c.item.toLowerCase()) ?? [],
-      componentMaterials: componentMaterialsMap.get(compId) ?? [],
+      componentMaterials: componentMaterialsMap.get(compId)!,
     };
   });
 
@@ -331,8 +326,7 @@ export function planCraftworksSlots({
     visited.add(key);
     for (const { item: dep } of c.recipe.ingredients) {
       if (itemKeys.has(dep.toLowerCase())) {
-        const depCand = allCandidates.find((x) => x.item.toLowerCase() === dep.toLowerCase());
-        if (depCand) visit(depCand);
+        visit(allCandidates.find((x) => x.item.toLowerCase() === dep.toLowerCase())!);
       }
     }
     result.push(c);
@@ -347,8 +341,8 @@ export function planCraftworksSlots({
   }
 
   const presorted = [...allCandidates].sort((a, b) => {
-    const cpA = compPriorityMap.get(a.componentId) ?? 2;
-    const cpB = compPriorityMap.get(b.componentId) ?? 2;
+    const cpA = compPriorityMap.get(a.componentId)!;
+    const cpB = compPriorityMap.get(b.componentId)!;
     if (cpA !== cpB) return cpA - cpB;
     // Keep same-component items adjacent
     if (a.componentId !== b.componentId) return a.componentId.localeCompare(b.componentId);
