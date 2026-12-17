@@ -1,10 +1,9 @@
 import { useMemo, useState } from 'react';
-import { Target, Link2, Compass, ChevronDown, ChevronUp } from 'lucide-react';
+import { Target, Link2, ChevronDown, ChevronUp } from 'lucide-react';
 import { useStore } from '../store';
-import { buildMilestonePlan } from '../milestonePlan';
-import type { CraftPlan, GatherPlan, Material } from '../milestonePlan';
+import { buildMilestonePlan, summarizeCraftMilestones } from '../milestonePlan';
+import type { CraftPlan, Material } from '../milestonePlan';
 import { itemLocations, formatRate, sourceHint } from '../data/itemSources';
-import { formatDuration } from '../utils';
 import { runLocations, RUN_VERB } from '../runLocations';
 
 type SortMode = 'farming' | 'easiest';
@@ -19,7 +18,6 @@ const SORTS: { id: SortMode; label: string; hint: string }[] = [
 
 const METHOD_LABELS: Record<string, string> = {
   crafting: 'Crafting', cooking: 'Cooking', steelworks: 'Steelworks', other: 'Other',
-  fishing: 'Fishing', exploring: 'Exploring', mining: 'Mining', farming: 'Farming',
 };
 
 const TIER_COLOR = { 10: '#cd7f32', 100: '#c0c0c0' } as Record<number, string>;
@@ -78,13 +76,6 @@ function WhereToGet({ item, onOpen }: { item: string; onOpen?: OpenLocation }) {
   return <>{sourceHint(item)}</>;
 }
 
-function formatLong(minutes: number) {
-  if (minutes < 1440) return formatDuration(minutes);
-  const days = Math.floor(minutes / 1440);
-  const hours = Math.round((minutes % 1440) / 60);
-  return hours > 0 ? `${days}d ${hours}h` : `${days}d`;
-}
-
 function TierBadge({ pts, level }: { pts: number; level: number }) {
   const color = TIER_COLOR[pts];
   return (
@@ -114,14 +105,6 @@ function DiffBadge({ d }: { d: number }) {
     >
       {d}
     </span>
-  );
-}
-
-function Bar({ pct, color }: { pct: number; color: string }) {
-  return (
-    <div className="h-1.5 rounded-full overflow-hidden" style={{ background: 'var(--border-default)' }}>
-      <div className="h-full rounded-full" style={{ width: `${Math.max(pct > 0 ? 2 : 0, Math.round(pct * 100))}%`, background: color }} />
-    </div>
   );
 }
 
@@ -244,36 +227,12 @@ function FarmingCost({ plan, onOpen }: { plan: CraftPlan; onOpen?: OpenLocation 
   );
 }
 
-function GatherRow({ plan, onOpen }: { plan: GatherPlan; onOpen?: OpenLocation }) {
-  const pct = Math.min(1, plan.progress.count / plan.target);
-  return (
-    <div className="px-4 py-2.5">
-      <div className="flex items-center justify-between gap-3 mb-1 flex-wrap">
-        <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
-          <span className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>{plan.item}</span>
-          <DiffBadge d={plan.difficulty} />
-          <TierBadge pts={plan.pts} level={plan.progress.level} />
-        </div>
-        <span className="text-xs flex-shrink-0" style={{ fontFamily: 'var(--font-mono)', color: 'var(--text-secondary)' }}>
-          {plan.progress.count.toLocaleString()}/{plan.target.toLocaleString()}
-        </span>
-      </div>
-      <Bar pct={pct} color={TIER_COLOR[plan.pts]} />
-      <p className="text-[11px] mt-1" style={{ color: 'var(--text-muted)' }}>
-        {METHOD_LABELS[plan.method]} · {plan.location && <LocationLink name={plan.location} onOpen={onOpen} />} · ≈ {plan.effortLabel}
-        {plan.minutes != null && <> · {formatLong(plan.minutes)}</>}
-      </p>
-    </div>
-  );
-}
-
 // How many crafts the drops keep fed, e.g. "≈ 75 crafts per 1,000 explores"
 export function MilestonePlanPage({ onOpenLocation }: { onOpenLocation?: OpenLocation }) {
   const { masteryLevels, masteryProgress, inventory, cropTimes, plotCount } = useStore();
   const [sort, setSort] = useState<SortMode>('easiest');
   const [tier, setTier] = useState<TierFilter>('all');
   const [craftLimit, setCraftLimit] = useState(12);
-  const [gatherLimit, setGatherLimit] = useState(10);
 
   const plan = useMemo(
     () => buildMilestonePlan({ masteryLevels, masteryProgress, inventory, cropTimes, plotCount }),
@@ -281,20 +240,8 @@ export function MilestonePlanPage({ onOpenLocation }: { onOpenLocation?: OpenLoc
   );
 
   const crafts = useMemo(() => sortCrafts(plan.crafts.filter((p) => inTier(p, tier)), sort), [plan, sort, tier]);
-  const gathers = useMemo(
-    () => plan.gathers.filter((p) => inTier(p, tier)).sort((a, b) => a.effort - b.effort),
-    [plan, tier]
-  );
 
-  const summary = useMemo(() => {
-    const all = [...plan.crafts, ...plan.gathers];
-    return {
-      tenK: all.filter((p) => p.pts === 10).length,
-      hundredK: all.filter((p) => p.pts === 100).length,
-      apOnOffer: all.reduce((sum, p) => sum + p.pts, 0),
-      noFarming: plan.crafts.filter((p) => p.attempts === 0 && p.other.length === 0 && p.remaining > 0).length,
-    };
-  }, [plan]);
+  const summary = useMemo(() => summarizeCraftMilestones(plan.crafts), [plan]);
 
   const hasProgress = Object.keys(masteryProgress).length > 0;
   const hasInventory = Object.keys(inventory).length > 0;
@@ -309,7 +256,7 @@ export function MilestonePlanPage({ onOpenLocation }: { onOpenLocation?: OpenLoc
           </h2>
         </div>
         <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
-          Every 10k (+10 AP) and 100k (+100 AP) mastery milestone you can still hit, by the farming it takes: inventory only
+          Every 10k (+10 AP) and 100k (+100 AP) crafting milestone you can still hit, by the farming it takes: inventory only
           gives a head start, so each shortfall becomes attempts at its best location (a crop counts as one).
           Crafts are planned as chains: ingredients that are masteries themselves get crafted fresh so they count too.
           The number badge is your mastery ranking (1 easy – 10 expert).
@@ -379,22 +326,6 @@ export function MilestonePlanPage({ onOpenLocation }: { onOpenLocation?: OpenLoc
         {crafts.length > craftLimit && (
           <button onClick={() => setCraftLimit((n) => n + 24)} className="w-full text-xs py-2 rounded-lg" style={{ color: 'var(--text-muted)', border: '1px solid var(--border-subtle)' }}>
             Show more ({crafts.length - craftLimit} left)
-          </button>
-        )}
-      </section>
-
-      <section className="rounded-xl overflow-hidden" style={{ border: '1px solid var(--border-subtle)' }}>
-        <div className="px-4 py-2.5 flex items-center gap-2" style={{ background: 'var(--surface-inset)', borderBottom: '1px solid var(--border-subtle)' }}>
-          <Compass size={13} style={{ color: 'var(--accent-blue)' }} />
-          <span className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>Gathering milestones</span>
-          <span className="text-[11px] ml-auto" style={{ color: 'var(--text-muted)' }}>fewest actions first · crops on {plotCount} plots</span>
-        </div>
-        <div className="divide-y" style={{ background: 'var(--surface-card)', borderColor: 'var(--border-subtle)' }}>
-          {gathers.slice(0, gatherLimit).map((p) => <GatherRow key={p.item} plan={p} onOpen={onOpenLocation} />)}
-        </div>
-        {gathers.length > gatherLimit && (
-          <button onClick={() => setGatherLimit((n) => n + 20)} className="w-full text-xs py-2" style={{ color: 'var(--text-muted)', background: 'var(--surface-card)', borderTop: '1px solid var(--border-subtle)' }}>
-            Show more ({gathers.length - gatherLimit} left)
           </button>
         )}
       </section>
