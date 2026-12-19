@@ -83,6 +83,13 @@ describe('RARE_ITEMS / WISHING_WELL_SOURCES', () => {
     expect(RARE_ITEMS.get('Buddystone')).toMatch(/^Exchange Center only/);
   });
 
+  it('lists Caterpillar, Ruby Scorpion, Crab Claw and Wooden Mask with where to find them', () => {
+    expect(RARE_ITEMS.get('Caterpillar')).toBe('Highland Hills');
+    expect(RARE_ITEMS.get('Ruby Scorpion')).toBe('Black Rock Canyon');
+    expect(RARE_ITEMS.get('Crab Claw')).toBe('Emerald Beach (fishing)');
+    expect(RARE_ITEMS.get('Wooden Mask')).toBe('Small Cave');
+  });
+
   it('renames wishing-well chance to pct, one entry per item', () => {
     const src = wishingWell as Record<string, { item: string; chance: number }[]>;
     expect(WISHING_WELL_SOURCES.size).toBe(Object.keys(src).length);

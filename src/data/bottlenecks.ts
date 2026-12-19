@@ -105,6 +105,10 @@ export const RARE_ITEMS = new Map<string, string>([
   ['Spooky Cookies',    'Locksmith (Treat Bag / Harvest Bundle / Borgen Bag 01)'],
   ['Lovely Cookies',    'Locksmith (Heart-shaped Box / Box of Chocolate / Harvest Bundle / Borgen Bag 01)'],
   ['Happy Cookies',     'Locksmith (Bag of Presents / Holiday Cheer Bundle / Tower Prep Pack / Borgen Bag 01)'],
+  ['Caterpillar',       'Highland Hills'],
+  ['Ruby Scorpion',     'Black Rock Canyon'],
+  ['Crab Claw',         'Emerald Beach (fishing)'],
+  ['Wooden Mask',       'Small Cave'],
 ]);
 
 // Wishing Well: items to throw in to get each carved item (highest → lowest drop %)
