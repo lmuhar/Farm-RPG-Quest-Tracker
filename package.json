@@ -17,7 +17,7 @@
     "build:extension": "tsc -p extension && node extension/build.mjs"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.120.0",
+    "@supabase/supabase-js": "^2.120.1",
     "@tailwindcss/vite": "^4.3.5",
     "compression": "^1.8.2",
     "express": "^5.3.0",
