@@ -1,9 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { craftworksSuggestions, isWorkshopCraft } from './craftworksSuggest';
+import { craftItemId, craftworksSuggestions, isWorkshopCraft } from './craftworksSuggest';
 import type { ItemNeed } from './itemNeeds';
 
 const need = (have: number, n: number): ItemNeed => ({ have, need: n, state: have >= n ? 'ok' : 'short', lines: [] });
 const lots = { Wood: 10_000, Iron: 10_000, Stone: 10_000, Straw: 10_000, Nails: 10_000 };
+
+describe('craftItemId', () => {
+  it("gives a recipe's game item id, and undefined for anything not crafted", () => {
+    expect(craftItemId('Board')).toBe('21');
+    expect(craftItemId('Wood')).toBeUndefined();
+  });
+});
 
 describe('isWorkshopCraft', () => {
   it('is true for Workshop recipes only', () => {
