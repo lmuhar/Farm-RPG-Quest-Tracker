@@ -167,12 +167,6 @@ export function formatDoneBy(totalMinutes: number): string {
   return `${doneAt.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })} ${time}`;
 }
 
-export function isCompletable(quest: Quest, inventory: Record<string, number>): boolean {
-  const items = parseItems(quest.itemsRequired);
-  if (items.length === 0) return true;
-  return items.every(({ item, quantity }) => (inventory[item] ?? 0) >= quantity);
-}
-
 export function statusColor(status: QuestStatus): string {
   switch (status) {
     case 'completed': return 'border-green-500/50 bg-green-500/5';

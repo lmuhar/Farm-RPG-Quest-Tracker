@@ -26,8 +26,6 @@ export const GATHER_VERB: Record<string, string> = { fishing: 'casts', explore: 
 // Materials that refill on their own (farm buildings, daily resets)
 export const PASSIVE_MATERIALS = new Set([...PASSIVE_INPUTS, 'Coal', 'Eggs', 'Milk', 'Feathers']);
 
-export const MILESTONE_PTS = [10, 100] as const;
-
 export interface Progress { level: number; count: number }
 
 function targetFor(level: number) { return level === 0 ? 10_000 : 100_000; }

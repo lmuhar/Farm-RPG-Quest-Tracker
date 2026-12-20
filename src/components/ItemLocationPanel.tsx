@@ -3,7 +3,7 @@ import { itemLocations as locations, itemSources, formatRate } from '../data/ite
 import { useStore } from '../store';
 import { RARE_ITEMS } from '../data/bottlenecks';
 import { borgenOffers, shortDate } from '../borgenShop';
-import { getLocationGroups, locksmithSources, petLootMap } from '../locationGroups';
+import { locksmithSources, petLootMap } from '../locationGroups';
 
 interface Props {
   item: string;
@@ -195,52 +195,6 @@ export function ItemLocationPanel({ item, allNeededItems }: Props) {
           </ul>
         </div>
       )}
-    </div>
-  );
-}
-
-interface LocationGroupPanelProps {
-  neededItems: string[];
-}
-
-export function LocationGroupPanel({ neededItems }: LocationGroupPanelProps) {
-  const groups = getLocationGroups(neededItems);
-  if (groups.size === 0) return null;
-
-  const sorted = [...groups.entries()].sort((a, b) => b[1].items.length - a[1].items.length);
-
-  return (
-    <div className="space-y-2">
-      {sorted.map(([locName, { type, items: locItems }]) => {
-        const isLocksmith = type === 'locksmith' || type === 'grab_bag';
-        const Icon = type === 'fishing' ? Fish : type === 'farming' ? Sprout : type === 'pet' ? PawPrint : type === 'mining' ? Gem : isLocksmith ? KeyRound : Compass;
-        const color = type === 'fishing' ? 'var(--accent-blue)' : type === 'farming' ? 'var(--accent-yellow)' : type === 'pet' ? 'var(--accent-orange)' : type === 'mining' ? 'var(--accent-red)' : isLocksmith ? 'var(--accent-purple)' : 'var(--accent-green)';
-        const bg = type === 'fishing' ? 'var(--accent-blue-bg)' : type === 'farming' ? 'var(--accent-yellow-bg)' : type === 'pet' ? 'var(--accent-orange-bg)' : type === 'mining' ? 'var(--accent-red-bg)' : isLocksmith ? 'var(--accent-purple-bg)' : 'var(--accent-green-bg)';
-        const border = type === 'fishing' ? 'var(--accent-blue-border)' : type === 'farming' ? 'var(--accent-yellow-border)' : type === 'pet' ? 'var(--accent-orange-border)' : type === 'mining' ? 'var(--accent-red-border)' : isLocksmith ? 'var(--accent-purple-border)' : 'var(--accent-green-border)';
-
-        return (
-          <div key={locName} className="rounded-lg px-3 py-2" style={{ background: bg, border: `1px solid ${border}` }}>
-            <div className="flex items-center gap-1.5 mb-1">
-              <Icon size={11} style={{ color, flexShrink: 0 }} />
-              <span className="text-xs font-semibold" style={{ color }}>{locName}</span>
-              <span className="text-[10px]" style={{ color, opacity: 0.7 }}>
-                {type === 'grab_bag' ? 'grab bag' : type === 'locksmith' ? 'locksmith' : type === 'farming' ? 'farming' : type}
-              </span>
-            </div>
-            <div className="flex flex-wrap gap-1">
-              {locItems.map((it) => (
-                <span
-                  key={it}
-                  className="text-[11px] px-1.5 py-0.5 rounded"
-                  style={{ background: 'oklch(0 0 0 / 0.15)', color }}
-                >
-                  {it}
-                </span>
-              ))}
-            </div>
-          </div>
-        );
-      })}
     </div>
   );
 }

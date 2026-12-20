@@ -10,7 +10,6 @@ import {
   getQuestStatus,
   HONEY_PER_RUN,
   HONEY_RADISHES_PER_RUN,
-  isCompletable,
   isLimitedTime,
   npcColor,
   resolveRawIngredients,
@@ -195,18 +194,6 @@ describe('calcHoneyRuns / calcCutlassRuns', () => {
   it('needs no runs for no deficit', () => {
     expect(calcHoneyRuns(0)).toEqual({ runs: 0, radishes: 0 });
     expect(calcCutlassRuns(0)).toEqual({ runs: 0, tribalStaff: 0 });
-  });
-});
-
-describe('isCompletable', () => {
-  it('is true for a quest that needs nothing', () => {
-    expect(isCompletable(quest({ itemsRequired: 'None' }), {})).toBe(true);
-  });
-  it('requires every item at its full quantity', () => {
-    const q = quest({ itemsRequired: '2x Apple; 3x Pear' });
-    expect(isCompletable(q, { Apple: 2, Pear: 3 })).toBe(true);
-    expect(isCompletable(q, { Apple: 2, Pear: 2 })).toBe(false);
-    expect(isCompletable(q, { Apple: 2 })).toBe(false);
   });
 });
 

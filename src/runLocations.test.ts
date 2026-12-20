@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { runLocationByName, runLocations, RUN_VERB } from './runLocations';
+import { runLocations, RUN_VERB } from './runLocations';
 import { itemLocations } from './data/itemSources';
 import { bestRunLocation } from './questNeeds';
 
 describe('runLocations', () => {
+  const runLocationByName = new Map(runLocations.map((l) => [l.name, l]));
+
   it('only contains explore/fishing/mining locations, each with a verb', () => {
     expect(runLocations.length).toBeGreaterThan(0);
     for (const l of runLocations) {
@@ -22,7 +24,7 @@ describe('runLocations', () => {
     }
   });
 
-  it('has unique names that runLocationByName resolves', () => {
+  it('has unique names', () => {
     expect(runLocationByName.size).toBe(runLocations.length);
     for (const l of runLocations) expect(runLocationByName.get(l.name)).toBe(l);
     expect(runLocationByName.get('Nowhere At All')).toBeUndefined();

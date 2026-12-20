@@ -21,5 +21,3 @@ export const runLocations: RunLocation[] = (() => {
   for (const loc of byName.values()) loc.drops.sort((a, b) => a.rate - b.rate);
   return [...byName.values()].sort((a, b) => a.name.localeCompare(b.name));
 })();
-
-export const runLocationByName = new Map(runLocations.map((l) => [l.name, l]));
