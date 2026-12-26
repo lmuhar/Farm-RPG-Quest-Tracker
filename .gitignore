@@ -10,3 +10,6 @@ dist/
 dist-server/
 extension/release/
 coverage/
+
+# graphify knowledge graph (rebuilt locally with `graphify update .`)
+graphify-out/
