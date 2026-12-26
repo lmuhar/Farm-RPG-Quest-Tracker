@@ -1,11 +1,9 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Search, X, CheckSquare, Square } from 'lucide-react';
-import questsData from '../data/quests.json';
+import { allQuests } from '../data/quests';
 import type { Quest } from '../types';
 import { useStore } from '../store';
 import { compareQuests } from '../utils';
-
-const allQuests = questsData as Quest[];
 
 interface Props {
   onClose: () => void;

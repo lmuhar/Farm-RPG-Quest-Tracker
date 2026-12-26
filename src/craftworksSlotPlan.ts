@@ -3,24 +3,13 @@
 // it can be tested; the extension's own suggestion engine is craftworksSuggest.ts.
 import type { Quest } from './types';
 import { parseItems, resolveRawIngredients } from './utils';
-import recipesData from './data/recipes.json';
-import masteriesData from './data/masteries.json';
+import { allMasteries } from './data/masteries';
+import type { Recipe } from './recipeMap';
 import { PASSIVE_INPUTS } from './data/passiveMaterials';
 
-export interface Recipe {
-  id: string;
-  name: string;
-  ingredients: { item: string; quantity: number }[];
-}
-
-interface Mastery { name: string; difficulty: number; method: string }
-const allMasteries = masteriesData as Mastery[];
 const cookingItemNames = new Set(
   allMasteries.filter((m) => m.method === 'cooking').map((m) => m.name.toLowerCase())
 );
-
-const allRecipes = recipesData as Recipe[];
-const builtInRecipeMap = new Map<string, Recipe>(allRecipes.map((r) => [r.name.toLowerCase(), r]));
 
 export interface CraftworksCandidate {
   item: string;
@@ -56,18 +45,6 @@ export interface CraftworksPlanInput {
   craftworksSlots: number;
   questlineOnly: boolean;
   noFiller: boolean;
-}
-
-// Built-in recipes keyed by lower-cased name, with the user's own crafting
-// recipes layered on top.
-export function buildCraftworksRecipeMap(
-  customRecipes: Record<string, { item: string; quantity: number }[]>,
-): Map<string, Recipe> {
-  const map = new Map<string, Recipe>(builtInRecipeMap);
-  Object.entries(customRecipes).forEach(([item, ings]) => {
-    map.set(item.toLowerCase(), { id: 'custom', name: item, ingredients: ings });
-  });
-  return map;
 }
 
 // Every candidate, ingredients before the things they feed, related items

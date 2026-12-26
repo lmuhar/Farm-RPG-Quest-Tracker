@@ -4,7 +4,8 @@ import type { Quest } from '../types';
 import { useStore } from '../store';
 import { ItemIcon } from './ItemIcon';
 import { PASSIVE_INPUTS } from '../data/passiveMaterials';
-import { buildCraftworksRecipeMap, planCraftworksSlots, type DirectItem } from '../craftworksSlotPlan';
+import { planCraftworksSlots, type DirectItem } from '../craftworksSlotPlan';
+import { buildRecipeMap } from '../recipeMap';
 
 // Stable defaults, so the planning memo doesn't rerun on every render.
 const NO_QUESTS: Quest[] = [];
@@ -32,7 +33,7 @@ export function CraftworksSuggestions({ quests, nextUpQuests = NO_QUESTS, questl
       return next;
     });
 
-  const recipeMap = useMemo(() => buildCraftworksRecipeMap(craftingRecipes), [craftingRecipes]);
+  const recipeMap = useMemo(() => buildRecipeMap(craftingRecipes), [craftingRecipes]);
 
   const suggestions = useMemo(
     () => planCraftworksSlots({

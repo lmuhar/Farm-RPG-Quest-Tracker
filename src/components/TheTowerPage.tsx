@@ -3,7 +3,7 @@ import { ChevronUp, ChevronDown, Layers, CheckCircle2, Circle, Gem, ChevronRight
 import towerLevelsData from '../data/tower-levels.json';
 import { nextTowerUnlock } from '../questUnlocks';
 import towerArtifactsData from '../data/tower-artifacts.json';
-import masteriesData from '../data/masteries.json';
+import { allMasteries } from '../data/masteries';
 import { useStore, ENRICHED_SOIL_FLOOR } from '../store';
 import { ItemIcon } from './ItemIcon';
 import { towerMasteryByLevel, type TowerMasteryStatus } from '../towerMastery';
@@ -23,9 +23,6 @@ interface Artifact {
   description: string;
   notes?: string;
 }
-
-interface MasteryItem { name: string; difficulty: number; method: string }
-const allMasteries = masteriesData as MasteryItem[];
 
 const allLevels = towerLevelsData as TowerLevelData[];
 const artifactByFloor = new Map<number, Artifact>(

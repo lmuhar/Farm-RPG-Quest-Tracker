@@ -8,6 +8,7 @@ import { LocationPlanner } from './LocationPlanner';
 import { questShortfalls } from '../questNeeds';
 import { runLocations } from '../runLocations';
 import { buildMilestonePlan, buildFarmLadder, apWithin } from '../milestonePlan';
+import { formatCompact as fmt } from '../utils';
 
 // Generated from buddy.farm by `npm run sync:buddyfarm`: item → what to throw in (% chance)
 const WISHING_WELL_OUTPUTS = Object.entries(wishingWellData as Record<string, { item: string; chance: number }[]>)
@@ -24,12 +25,6 @@ interface Props {
 
 type TypeFilter = 'all' | 'fishing' | 'explore' | 'mining';
 type Sort = 'quests' | 'mastery';
-
-function fmt(n: number): string {
-  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
-  if (n >= 1_000) return `${(n / 1_000).toFixed(n >= 10_000 ? 0 : 1)}K`;
-  return Math.ceil(n).toLocaleString();
-}
 
 function Pills<T extends string>({ value, options, onChange }: { value: T; options: [T, string][]; onChange: (v: T) => void }) {
   return (

@@ -1,5 +1,5 @@
-import masteriesData from './data/masteries.json';
-import recipesData from './data/recipes.json';
+import { allMasteries as masteries, type Mastery } from './data/masteries';
+import { recipeByName } from './recipeMap';
 import { itemLocations } from './data/itemSources';
 import { PASSIVE_INPUTS, CRAFTWORKS_SKIP } from './data/passiveMaterials';
 import type { CropTime } from './types';
@@ -12,16 +12,11 @@ import type { CropTime } from './types';
 // of 100k get crafted (or gathered) fresh so they pick up progress on the way,
 // and the plan counts every milestone that progress crosses.
 
-interface Mastery { name: string; difficulty: number; method: string; estimated?: boolean }
-interface Recipe { name: string; ingredients: { item: string; quantity: number }[] }
-
-const masteries = masteriesData as Mastery[];
 const masteryByName = new Map(masteries.map((m) => [m.name, m]));
-const recipeByName = new Map((recipesData as Recipe[]).map((r) => [r.name.toLowerCase(), r]));
 
 const CRAFT_METHODS = new Set(['crafting', 'cooking', 'steelworks', 'other']);
 const GATHER_TYPE: Record<string, string> = { fishing: 'fishing', exploring: 'explore', mining: 'mining' };
-export const GATHER_VERB: Record<string, string> = { fishing: 'casts', explore: 'explores', mining: 'digs' };
+const GATHER_VERB: Record<string, string> = { fishing: 'casts', explore: 'explores', mining: 'digs' };
 
 // Materials that refill on their own (farm buildings, daily resets)
 export const PASSIVE_MATERIALS = new Set([...PASSIVE_INPUTS, 'Coal', 'Eggs', 'Milk', 'Feathers']);

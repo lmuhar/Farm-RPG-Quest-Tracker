@@ -1,11 +1,9 @@
 import { useMemo } from 'react';
 import { BarChart2 } from 'lucide-react';
-import questsData from '../data/quests.json';
+import { allQuests } from '../data/quests';
 import type { Quest } from '../types';
 import { getQuestStatus } from '../utils';
 import { useStore } from '../store';
-
-const allQuests = questsData as Quest[];
 
 interface Props {
   questlineGroups: { name: string; quests: Quest[] }[];

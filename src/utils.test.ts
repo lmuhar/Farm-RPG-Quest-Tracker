@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { compareQuests, parseItems, parseRoman, questSortKey } from './utils';
+import { compareQuests, formatCompact, parseItems, parseRoman, questSortKey } from './utils';
 
 describe('parseRoman', () => {
   it('reads numerals used in quest names', () => {
@@ -48,5 +48,26 @@ describe('parseItems', () => {
     expect(parseItems('')).toEqual([]);
     expect(parseItems('None')).toEqual([]);
     expect(parseItems('  ')).toEqual([]);
+  });
+});
+
+describe('formatCompact', () => {
+  it('rounds up small counts and keeps thousands separators off below 1K', () => {
+    expect(formatCompact(0)).toBe('0');
+    expect(formatCompact(12.2)).toBe('13');
+    expect(formatCompact(999)).toBe('999');
+  });
+
+  it('uses one decimal for 1K to 10K and whole K from 10K', () => {
+    expect(formatCompact(1_000)).toBe('1.0K');
+    expect(formatCompact(3_450)).toBe('3.5K');
+    expect(formatCompact(9_999)).toBe('10.0K');
+    expect(formatCompact(10_000)).toBe('10K');
+    expect(formatCompact(45_600)).toBe('46K');
+  });
+
+  it('switches to M with one decimal from a million', () => {
+    expect(formatCompact(1_000_000)).toBe('1.0M');
+    expect(formatCompact(2_345_678)).toBe('2.3M');
   });
 });

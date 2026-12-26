@@ -5,7 +5,7 @@ import {
   LayoutDashboard, Target,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import questsData from './data/quests.json';
+import { allQuests } from './data/quests';
 import type { Quest } from './types';
 import { getQuestStatus, compareQuests } from './utils';
 import { useStore } from './store';
@@ -34,8 +34,6 @@ import { QuestlinesTab } from './components/QuestlinesTab';
 import { BookmarkletSection } from './components/BookmarkletSection';
 import { MasterySyncSection } from './components/MasterySyncSection';
 import { WidgetKeySection } from './components/WidgetKeySection';
-
-const allQuests = questsData as Quest[];
 
 type Tab =
   | 'dashboard' | 'locations' | 'tower' | 'the-tower' | 'inventory'

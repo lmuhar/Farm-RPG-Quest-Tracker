@@ -1,8 +1,8 @@
 import petsData from './pets.json';
 import itemLocationsData from './item-locations.json';
-import recipesData from './recipes.json';
 import towerLevelsData from './tower-levels.json';
-import masteriesData from './masteries.json';
+import { allMasteries } from './masteries';
+import { allRecipes } from '../recipeMap';
 import wishingWellData from './wishing-well.json';
 
 interface TowerLevelRow { level: number; items: { item: string; quantity: number }[] }
@@ -17,9 +17,6 @@ export function findTowerLevel(item: string, currentLevel: number, window = 10):
   }
   return undefined;
 }
-
-interface Recipe { id: string; name: string; ingredients: { item: string; quantity: number }[] }
-const allRecipes = recipesData as Recipe[];
 
 const _itemLocKeys = new Set(Object.keys(itemLocationsData as Record<string, unknown>).map(k => k.toLowerCase()));
 const _recipeKeys = new Set(allRecipes.map(r => r.name.toLowerCase()));
@@ -39,7 +36,7 @@ export const PET_ONLY_ITEMS = new Set<string>(
 // since they're absent from item-locations.json/recipes.json but present in pet
 // loot tables; without this, an untracked crop reads as a real bottleneck.
 const _farmingItemNames = new Set<string>(
-  (masteriesData as { name: string; method: string }[])
+  allMasteries
     .filter(m => m.method === 'farming')
     .map(m => m.name.toLowerCase())
 );

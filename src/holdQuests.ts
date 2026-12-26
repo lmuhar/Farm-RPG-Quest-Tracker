@@ -5,7 +5,7 @@
 // lines at once (the need is the larger of the two, not the sum), and
 // anything you craft or hand to another quest must come out of stock above
 // that held amount.
-import questsData from './data/quests.json';
+import { allQuests } from './data/quests';
 import type { Quest, QuestStatus } from './types';
 import { compareQuests, parseItems } from './utils';
 import { recipeFor } from './questNeeds';
@@ -18,8 +18,6 @@ export interface HoldLine {
   npc: string;
   quests: Quest[];     // in order I, II, III…
 }
-
-const allQuests = questsData as Quest[];
 
 function lineQuests(match: RegExp): Quest[] {
   return allQuests
