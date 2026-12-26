@@ -1,10 +1,9 @@
-import questsData from './data/quests.json';
+import { allQuests } from './data/quests';
 import type { Quest } from './types';
 
 // Quest unlock chains from buddy.farm: each quest's `prereqId` is the quest that
 // unlocks it. Chains can cross questlines (e.g. Dig In III → Hello Hollow Holler I).
 
-const allQuests = questsData as Quest[];
 const questById = new Map(allQuests.map((q) => [q.id, q]));
 const unlocksById = new Map<string, Quest[]>();
 for (const q of allQuests) {

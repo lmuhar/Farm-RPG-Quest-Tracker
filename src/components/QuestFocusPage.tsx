@@ -13,24 +13,18 @@ import { useStore } from '../store';
 import { getPrereq, getUnlocks, chainLabel } from '../questChains';
 import { splitQuestNumber } from '../questNeeds';
 import { getQuestBlockers, describeBlockers } from '../questUnlocks';
-import recipesData from '../data/recipes.json';
+import { recipeByName } from '../recipeMap';
 import { resolveRawIngredients } from '../utils';
 import { ItemLocationPanel } from './ItemLocationPanel';
 import { CraftworksSuggestions } from './CraftworksSuggestions';
-import questsData from '../data/quests.json';
+import { allQuests } from '../data/quests';
 import { itemLocations, bestDrop, formatRate, sourceHint } from '../data/itemSources';
 import { borgenOffers } from '../borgenShop';
 import { RARE_ITEMS, PET_ONLY_ITEMS, findTowerLevel, isFarmableItem } from '../data/bottlenecks';
 import { BottleneckPanel } from './BottleneckPanel';
 import { ItemIcon } from './ItemIcon';
 
-const allQuestsData = questsData as Quest[];
 
-
-interface Recipe { id: string; name: string; ingredients: { item: string; quantity: number }[] }
-const recipeByName = new Map<string, Recipe>(
-  (recipesData as Recipe[]).map((r) => [r.name.toLowerCase(), r])
-);
 
 type QuestFilter = 'active' | 'upcoming' | 'completed';
 
@@ -1062,7 +1056,7 @@ export function QuestFocusPage() {
   // already stocked (having it already means it's not blocking anything).
   const activeQuestlineNames = useMemo(() => {
     const active = new Set<string>();
-    for (const q of allQuestsData) {
+    for (const q of allQuests) {
       if (q.questline && getQuestStatus(q, player, questStatuses, towerLevel) === 'active') {
         active.add(q.questline);
       }
@@ -1078,7 +1072,7 @@ export function QuestFocusPage() {
     const isBottleneck = (item: string) => (RARE_ITEMS.has(item) || PET_ONLY_ITEMS.has(item)) && !isFarmableItem(item, cropTimes);
 
     const withBottleneckInfo = [...active].map((name) => {
-      const lineQuests = allQuestsData
+      const lineQuests = allQuests
         .filter((q) => q.questline === name)
         .sort((a, b) => compareQuests(a.name, b.name));
       const startIdx = lineQuests.findIndex((q) => getQuestStatus(q, player, questStatuses, towerLevel) !== 'completed');
@@ -1115,13 +1109,13 @@ export function QuestFocusPage() {
   // an active quest, keyed by item. Active quests come first.
   const otherLineRewards = useMemo(() => {
     const activeLines = new Set<string>();
-    for (const q of allQuestsData) {
+    for (const q of allQuests) {
       if (q.questline && q.questline !== trackedQuestline && getQuestStatus(q, player, questStatuses, towerLevel) === 'active') {
         activeLines.add(q.questline);
       }
     }
     const map = new Map<string, RewardSource[]>();
-    const lineQuests = allQuestsData
+    const lineQuests = allQuests
       .filter((q) => activeLines.has(q.questline))
       .sort((a, b) => compareQuests(a.name, b.name));
     for (const q of lineQuests) {
@@ -1139,7 +1133,7 @@ export function QuestFocusPage() {
 
   const quests = useMemo(
     () =>
-      allQuestsData
+      allQuests
         .filter(q => q.questline === trackedQuestline)
         .sort((a, b) => compareQuests(a.name, b.name)),
     [trackedQuestline]

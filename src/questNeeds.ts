@@ -5,7 +5,7 @@
 // items, and each quest's list repeats the one before, so across those the
 // need is the largest single amount, not the sum.
 import recipesData from './data/recipes.json';
-import masteriesData from './data/masteries.json';
+import { allMasteries } from './data/masteries';
 import { runLocations } from './runLocations';
 import { PASSIVE_MATERIALS } from './milestonePlan';
 import { parseItems } from './utils';
@@ -70,7 +70,7 @@ const recipes = new Map<string, { item: string; quantity: number }[]>(
   (recipesData as { name: string; ingredients: { item: string; quantity: number }[] }[]).map((r) => [r.name, r.ingredients]),
 );
 const cookedNames = new Set(
-  (masteriesData as { name: string; method: string }[]).filter((m) => m.method === 'cooking').map((m) => m.name),
+  allMasteries.filter((m) => m.method === 'cooking').map((m) => m.name),
 );
 
 export function recipeFor(item: string) { return recipes.get(item); }

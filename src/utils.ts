@@ -80,7 +80,7 @@ export function getQuestStatus(
 export function resolveRawIngredients(
   item: string,
   quantity: number,
-  recipeMap: Map<string, { ingredients: { item: string; quantity: number }[] }>,
+  recipeMap: ReadonlyMap<string, { ingredients: { item: string; quantity: number }[] }>,
   visited = new Set<string>()
 ): Map<string, number> {
   const recipe = recipeMap.get(item.toLowerCase());
@@ -100,6 +100,13 @@ export function resolveRawIngredients(
 
 export function isLimitedTime(quest: Quest): boolean {
   return quest.startDate !== '' || quest.endDate !== '';
+}
+
+// Short count for tight spaces: 1.2M, 45K, 3.4K, 512. Whole K from 10K up.
+export function formatCompact(n: number): string {
+  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
+  if (n >= 1_000) return `${(n / 1_000).toFixed(n >= 10_000 ? 0 : 1)}K`;
+  return Math.ceil(n).toLocaleString();
 }
 
 export function formatDuration(minutes: number): string {

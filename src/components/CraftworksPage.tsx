@@ -4,20 +4,16 @@ import { compareQuests, getQuestStatus, parseItems } from '../utils';
 import { useStore } from '../store';
 import { CraftworksSuggestions } from './CraftworksSuggestions';
 import type { DirectItem } from '../craftworksSlotPlan';
-import questsData from '../data/quests.json';
-import masteriesData from '../data/masteries.json';
+import { allQuests } from '../data/quests';
+import { allMasteries } from '../data/masteries';
 import itemLocationsData from '../data/item-locations.json';
-import recipesData from '../data/recipes.json';
+import { recipeByName as rawRecipeMap } from '../recipeMap';
 import { RARE_ITEMS, PET_ONLY_ITEMS, isFarmableItem } from '../data/bottlenecks';
 import { resolveRawIngredients } from '../utils';
 import { Fish, AlertTriangle, TrendingUp, Compass, Link2 } from 'lucide-react';
 import { ItemIcon } from './ItemIcon';
 import { PASSIVE_INPUTS } from '../data/passiveMaterials';
 
-const allQuestsData = questsData as Quest[];
-
-interface Mastery { name: string; difficulty: number; method: string }
-const allMasteries = masteriesData as Mastery[];
 // Steelworks (Steel, Steel Wire, Belt Drive, ...) uses the same 10k/100k/1M
 // mastery progression and has real recipes — track it alongside crafting.
 const craftingMasteries = allMasteries.filter((m) => m.method === 'crafting' || m.method === 'steelworks');
@@ -69,9 +65,6 @@ const PASSIVE_MASTERY_ITEMS: { name: string; difficulty: number }[] = [
   { name: 'Wooden Table', difficulty: 2 },
 ];
 
-interface RawRecipe { id: string; name: string; ingredients: { item: string; quantity: number }[] }
-const allRawRecipes = recipesData as RawRecipe[];
-const rawRecipeMap = new Map<string, RawRecipe>(allRawRecipes.map((r) => [r.name.toLowerCase(), r]));
 
 
 // Every crafting mastery with a known recipe — the resolvable set for material/location guidance
@@ -114,7 +107,7 @@ export function CraftworksPage({ activeQuests, nextUpQuests }: Props) {
   // ── Tab 2: quest focus (tracked questline) ────────────────────────────────
   const focusQuests = useMemo(
     () =>
-      allQuestsData
+      allQuests
         .filter((q) => q.questline === trackedQuestline)
         .sort((a, b) => compareQuests(a.name, b.name)),
     [trackedQuestline]

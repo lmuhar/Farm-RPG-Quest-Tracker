@@ -1,5 +1,5 @@
 import towerMasteryData from './data/tower-mastery-items.json';
-import recipesData from './data/recipes.json';
+import { recipeByName as recipeMap } from './recipeMap';
 import { PASSIVE_INPUTS } from './data/passiveMaterials';
 import { resolveRawIngredients } from './utils';
 
@@ -63,8 +63,6 @@ export function upcomingTowerMasteries(state: {
     .filter((r) => r.level > state.towerLevel && !r.done);
 }
 
-type Recipe = { name: string; ingredients: { item: string; quantity: number }[] };
-const recipeMap = new Map((recipesData as Recipe[]).map((r) => [r.name.toLowerCase(), r]));
 const passiveCache = new Map<string, boolean>();
 
 // True when an item can be mastered on passive materials alone (Wood, Nails,

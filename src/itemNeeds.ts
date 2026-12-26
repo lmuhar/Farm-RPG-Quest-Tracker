@@ -2,13 +2,11 @@
 // everywhere in the app: quests that take their items add up,
 // STARMAPS/PAMRATS only check you hold them (so the larger amount counts), and
 // crafting a held item from another held item comes on top.
-import questsData from './data/quests.json';
+import { allQuests } from './data/quests';
 import { isHoldQuest, questLabel } from './questNeeds';
 import { buildHoldPlan } from './holdQuests';
 import { parseItems } from './utils';
 import type { Quest, QuestStatus } from './types';
-
-const allQuests = questsData as Quest[];
 
 export interface NeedLine { label: string; qty: number; kind: 'quest' | 'hold' | 'craft' }
 

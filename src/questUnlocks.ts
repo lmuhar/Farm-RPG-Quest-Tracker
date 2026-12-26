@@ -1,4 +1,4 @@
-import questsData from './data/quests.json';
+import { allQuests } from './data/quests';
 import type { PlayerProfile, Quest, QuestStatus } from './types';
 import { getPrereq, getUnlocks } from './questChains';
 import { isLimitedTime } from './utils';
@@ -7,8 +7,6 @@ import { isLimitedTime } from './utils';
 // active quest, climb the Tower) that are the last thing holding quests back.
 // A quest only counts when that step is its *only* blocker, so a quest that
 // would still be short on a skill or NPC level afterwards isn't promised.
-
-const allQuests = questsData as Quest[];
 
 interface Ctx {
   player: PlayerProfile;

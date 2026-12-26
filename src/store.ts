@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import type { AppState, GrowQueueItem, ParsedItem, PlayerProfile, Quest, QuestStatus } from './types';
-import questsData from './data/quests.json';
+import { allQuests } from './data/quests';
 import { compareQuests } from './utils';
 import { cropTimesForTower, mergeCropTimes } from './cropTimes';
 
@@ -13,8 +13,6 @@ export const getPendingExpandId = () => {
   _pendingExpandId = null;
   return id;
 };
-
-const allQuests = questsData as Quest[];
 
 // Build questline groups sorted by Roman numeral order, for auto-advance
 const questlineMap = new Map<string, Quest[]>();

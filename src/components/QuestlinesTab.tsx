@@ -1,13 +1,13 @@
 import { useState, useMemo } from 'react';
 import { Search, X } from 'lucide-react';
 import type { Quest } from '../types';
-import questsData from '../data/quests.json';
+import { allQuests } from '../data/quests';
 import { useStore } from '../store';
 import { getQuestStatus, compareQuests } from '../utils';
 import { QuestLineView } from './QuestLineView';
 import { QuestCard } from './QuestCard';
 
-const standaloneQuests = (questsData as Quest[])
+const standaloneQuests = allQuests
   .filter((q) => !q.questline)
   .sort((a, b) => compareQuests(a.name, b.name));
 

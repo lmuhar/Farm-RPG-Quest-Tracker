@@ -5,17 +5,11 @@ import { ItemIcon } from './ItemIcon';
 import { buildMilestonePlan, buildFarmLadder, buildLocationGuide } from '../milestonePlan';
 import { bestRunLocation, type Shortfalls } from '../questNeeds';
 import type { RunLocation } from '../runLocations';
+import { formatCompact as fmt } from '../utils';
 
 // What to do at one location: the quest items you're short that drop there,
 // the mastery milestones it leads to, and what to keep Craftworks making while
 // you farm.
-
-function fmt(n: number): string {
-  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
-  if (n >= 10_000) return `${Math.round(n / 1_000)}K`;
-  if (n >= 1_000) return `${(n / 1_000).toFixed(1)}K`;
-  return Math.ceil(n).toLocaleString();
-}
 
 interface CraftLine { item: string; kind: 'quest' | 'mastery'; note: string }
 

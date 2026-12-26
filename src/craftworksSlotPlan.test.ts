@@ -1,12 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import type { Quest } from './types';
 import {
-  buildCraftworksRecipeMap,
   planCraftworksSlots,
   type CraftworksCandidate,
   type CraftworksPlanInput,
-  type Recipe,
 } from './craftworksSlotPlan';
+import type { Recipe } from './recipeMap';
 
 // Characterisation tests: these pin what the Craftworks panel suggested before
 // the calculation moved out of the component, so the move can't change it.
@@ -183,26 +182,6 @@ describe('planCraftworksSlots', () => {
     custom.set('mystery box', { id: 'custom', name: 'Mystery Box', ingredients: [{ item: 'Stone', quantity: 1 }] });
     const result = plan({ quests: [quest('Box', '2x mystery box')], recipeMap: custom, noFiller: true });
     expect(result.map((c) => [c.item, c.recipe.name])).toEqual([['mystery box', 'Mystery Box']]);
-  });
-});
-
-describe('buildCraftworksRecipeMap', () => {
-  it('includes the built-in recipes, keyed by lower-cased name', () => {
-    const map = buildCraftworksRecipeMap({});
-    expect(map.size).toBeGreaterThan(0);
-    for (const [key, recipe] of map) expect(key).toBe(recipe.name.toLowerCase());
-  });
-
-  it('layers custom recipes over the built-in ones', () => {
-    const builtIn = buildCraftworksRecipeMap({});
-    const [key, original] = [...builtIn][0];
-    const map = buildCraftworksRecipeMap({
-      [original.name]: [{ item: 'Stone', quantity: 9 }],
-      'Brand New Thing': [{ item: 'Wood', quantity: 1 }],
-    });
-    expect(map.get(key)).toEqual({ id: 'custom', name: original.name, ingredients: [{ item: 'Stone', quantity: 9 }] });
-    expect(map.get('brand new thing')?.name).toBe('Brand New Thing');
-    expect(map.size).toBe(builtIn.size + 1);
   });
 });
 

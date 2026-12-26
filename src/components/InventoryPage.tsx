@@ -1,12 +1,10 @@
 import { useMemo, useState } from 'react';
 import { Package, Plus, Trash2, Search, X, Lock, ChevronDown } from 'lucide-react';
-import questsData from '../data/quests.json';
+import { allQuests } from '../data/quests';
 import type { Quest } from '../types';
 import { useStore } from '../store';
 import { parseItems, getQuestStatus, compareQuests } from '../utils';
 import { ItemIcon } from './ItemIcon';
-
-const allQuests = questsData as Quest[];
 
 // Inline badge component
 function Badge({ tone, children }: { tone: 'deficit' | 'success' | 'locked' | 'future'; children: React.ReactNode }) {

@@ -2,12 +2,12 @@
 // quest: the "next up" tier used by Bottlenecks and Crops for crafting. Only
 // saved 'active'/'completed' statuses matter, so the widget server can work it
 // out from the saved state alone.
-import questsData from './data/quests.json';
+import { allQuests } from './data/quests';
 import { compareQuests } from './utils';
 import type { Quest, QuestStatus } from './types';
 
 const questlines = new Map<string, Quest[]>();
-for (const q of questsData as Quest[]) {
+for (const q of allQuests) {
   if (!q.questline) continue;
   questlines.set(q.questline, [...(questlines.get(q.questline) ?? []), q]);
 }

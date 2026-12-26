@@ -5,7 +5,7 @@
 // ingredients yet (it's something to aim for). Furthest from done comes first.
 // Shared with the Chrome extension, so no React or DOM here.
 import recipesData from './data/recipes.json';
-import masteriesData from './data/masteries.json';
+import { allMasteries } from './data/masteries';
 import type { ItemNeed } from './itemNeeds';
 
 type Ingredient = { item: string; quantity: number };
@@ -17,7 +17,7 @@ const recipeIds = new Map(recipeList.map((r) => [r.name, r.id]));
 export const craftItemId = (item: string) => recipeIds.get(item);
 // Craftworks only runs Workshop recipes: not cooking or steelworks
 const notWorkshop = new Set(
-  (masteriesData as { name: string; method: string }[])
+  allMasteries
     .filter((m) => m.method === 'cooking' || m.method === 'steelworks')
     .map((m) => m.name),
 );
