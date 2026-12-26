@@ -6,3 +6,4 @@ dist-server
 .dockerignore
 *.local
 .DS_Store
+graphify-out
