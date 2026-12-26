@@ -37,7 +37,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "cd \"$CLAUDE_PROJECT_DIR\" && if command -v graphify >/dev/null 2>&1 && [ ! -f graphify-out/graph.json ]; then graphify update . >/dev/null 2>&1; fi; exit 0",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && if command -v graphify >/dev/null 2>&1; then graphify update . >/dev/null 2>&1; fi; exit 0",
             "timeout": 120
           }
         ]

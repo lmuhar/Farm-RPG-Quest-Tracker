@@ -126,7 +126,7 @@ Single-context: one `CONTEXT.md` and `docs/adr/` at the repo root, created lazil
 
 ### Graphify (code knowledge graph)
 
-[Graphify](https://github.com/Graphify-Labs/graphify) builds a graph of the codebase in `graphify-out/` (gitignored, rebuilt locally in a few seconds with `graphify update .`, no LLM). Install the CLI once per machine with `uv tool install graphifyy` (PyPI name has two y's; other `graphify*` packages are unrelated). The `/graphify` skill lives in `.claude/skills/graphify/`, and `.claude/settings.json` runs its hooks only when the CLI is on `PATH`, building the graph at session start if it's missing. Re-running `graphify claude install` rewrites those hooks with an absolute path, so put the `command -v graphify` guards back afterwards. The rules below are written by graphify itself.
+[Graphify](https://github.com/Graphify-Labs/graphify) builds a graph of the codebase in `graphify-out/` (gitignored, rebuilt locally in a few seconds with `graphify update .`, no LLM). Install the CLI once per machine with `uv tool install graphifyy` (PyPI name has two y's; other `graphify*` packages are unrelated). The `/graphify` skill lives in `.claude/skills/graphify/`, and `.claude/settings.json` runs its hooks only when the CLI is on `PATH`, refreshing the graph at the start of each session. Re-running `graphify claude install` rewrites those hooks with an absolute path, so put the `command -v graphify` guards back afterwards. The rules below are written by graphify itself.
 
 ## graphify
 
@@ -137,4 +137,3 @@ Rules:
 - If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
 - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
-- A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
