@@ -24,7 +24,6 @@ interface Artifact {
   notes?: string;
 }
 
-
 const allLevels = towerLevelsData as TowerLevelData[];
 const artifactByFloor = new Map<number, Artifact>(
   (towerArtifactsData as Artifact[]).map((a) => [a.floor, a])

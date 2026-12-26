@@ -11,7 +11,6 @@ const cookingItemNames = new Set(
   allMasteries.filter((m) => m.method === 'cooking').map((m) => m.name.toLowerCase())
 );
 
-
 export interface CraftworksCandidate {
   item: string;
   needed: number;
