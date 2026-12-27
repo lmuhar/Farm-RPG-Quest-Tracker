@@ -5326,5 +5326,23 @@
         "quantity": 50
       }
     ]
+  },
+  {
+    "id": "1335",
+    "name": "Re'taw Pail",
+    "ingredients": [
+      {
+        "item": "Mushroom Paste",
+        "quantity": 4
+      },
+      {
+        "item": "Re'taw",
+        "quantity": 5
+      },
+      {
+        "item": "Bucket",
+        "quantity": 1
+      }
+    ]
   }
 ]
