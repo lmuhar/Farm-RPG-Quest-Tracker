@@ -119,7 +119,7 @@
     {
       "name": "Small Spring",
       "type": "explore",
-      "rate": 85.6
+      "rate": 85.4
     },
     {
       "name": "Whispering Creek",
@@ -173,7 +173,7 @@
     {
       "name": "Small Spring",
       "type": "explore",
-      "rate": 1099.9
+      "rate": 1098.9
     }
   ],
   "Fish Bones": [
@@ -557,7 +557,7 @@
     {
       "name": "Small Spring",
       "type": "explore",
-      "rate": 511
+      "rate": 511.9
     }
   ],
   "Grab Bag 02": [
@@ -630,7 +630,7 @@
     {
       "name": "Small Spring",
       "type": "explore",
-      "rate": 7335.3
+      "rate": 7280.7
     }
   ],
   "Thorns": [
@@ -1080,14 +1080,14 @@
     {
       "name": "Large Island",
       "type": "fishing",
-      "rate": 3279.9
+      "rate": 3265.7
     }
   ],
   "Spiral Shell": [
     {
       "name": "Large Island",
       "type": "fishing",
-      "rate": 9.2
+      "rate": 9.3
     }
   ],
   "Octopus": [
@@ -1101,7 +1101,7 @@
     {
       "name": "Small Spring",
       "type": "explore",
-      "rate": 72516.3
+      "rate": 73964.5
     }
   ],
   "Amber": [
@@ -1362,7 +1362,7 @@
     {
       "name": "Large Island",
       "type": "fishing",
-      "rate": 9745.6
+      "rate": 9633
     }
   ],
   "Gold Jelly": [
@@ -1938,7 +1938,7 @@
     {
       "name": "Small Spring",
       "type": "explore",
-      "rate": 1097
+      "rate": 1098.9
     }
   ],
   "Wooden Mask": [
@@ -2418,7 +2418,7 @@
     {
       "name": "Small Spring",
       "type": "explore",
-      "rate": 291.2
+      "rate": 291.6
     },
     {
       "name": "Highland Hills",
@@ -2746,6 +2746,20 @@
       "name": "Santa's Coal Mine",
       "type": "mining",
       "rate": 6.5
+    }
+  ],
+  "Dancer": [
+    {
+      "name": "Small Spring",
+      "type": "explore",
+      "rate": 36523
+    }
+  ],
+  "Donner": [
+    {
+      "name": "Large Island",
+      "type": "fishing",
+      "rate": 1590
     }
   ]
 }
