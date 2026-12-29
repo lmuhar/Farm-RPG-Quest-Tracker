@@ -109,6 +109,24 @@ function withChainFields(quest, towerLv, prereqId) {
   };
 }
 
+// Markdown table of newly added quests, for the sync PR's description.
+const mdCell = text => String(text || '–').replace(/[|[\]<]/g, '\\$&').replace(/\s*\n\s*/g, ' ');
+function newQuestsMarkdown(quests) {
+  const rows = quests.map(q => {
+    const link = `[${mdCell(q.name)}](https://buddy.farm/q/${slugify(q.name)}/)`;
+    const dates = q.startDate || q.endDate ? `${q.startDate || '?'} → ${q.endDate || '?'}` : '';
+    const needs = q.itemsRequired.split('; ').filter(Boolean).join(', ');
+    return `| ${q.id} | ${link} | ${mdCell(q.npc)} | ${mdCell(q.questline)} | ${mdCell(needs)} | ${mdCell(dates)} |`;
+  });
+  return [
+    `### New quests (${quests.length})`,
+    '',
+    '| ID | Quest | NPC | Questline | Needs | Dates |',
+    '| --- | --- | --- | --- | --- | --- |',
+    ...rows,
+  ].join('\n');
+}
+
 async function syncQuests() {
   console.log('Quests: fetching buddy.farm listing…');
   const listing = (await fetchPage('quests')).data.farmrpg.quests.filter(q => !q.isHidden);
@@ -181,8 +199,13 @@ async function syncQuests() {
   });
   console.log(`  ${newQuests.length} added, ${changed} updated (tower level / prerequisite)`);
   if (process.env.GITHUB_OUTPUT && newQuests.length) {
-    // Used by the scheduled workflow for the PR title
-    writeFileSync(process.env.GITHUB_OUTPUT, `new_quests=${newQuests.length}\n`, { flag: 'a' });
+    // Used by the scheduled workflow for the PR title and summary
+    const delim = `EOF_${Date.now()}`;
+    writeFileSync(
+      process.env.GITHUB_OUTPUT,
+      `new_quests=${newQuests.length}\nnew_quests_md<<${delim}\n${newQuestsMarkdown(newQuests)}\n${delim}\n`,
+      { flag: 'a' },
+    );
   }
   if (newQuests.length || changed) writeJson('quests.json', updated);
 }
