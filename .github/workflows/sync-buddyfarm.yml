@@ -60,4 +60,6 @@ jobs:
 
             The app and server build passed in the workflow run before this PR was opened.
             Review the diff, then squash-merge to deploy.
+
+            ${{ steps.sync.outputs.new_quests_md }}
           add-paths: src/data/*.json
