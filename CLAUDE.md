@@ -100,7 +100,7 @@ The sync fails loudly instead of writing bad data: every file it writes must mat
 
 The sync never deletes recipes or drop locations. Instead it logs, and adds to the sync PR's description, every recipe buddy.farm no longer has as a recipe and every drop location it no longer lists (`src/data/staleData.ts`), for a person to remove. A hand-curated location buddy.farm will never list gets `"manual": true` in `item-locations.json` so it isn't reported.
 
-The `Sync from buddy.farm` GitHub Action (`.github/workflows/sync-buddyfarm.yml`) runs this weekly and on demand ("Run workflow" in the Actions tab) on Node 24, runs the `src/data` tests, builds the app, and opens a PR from `sync/buddyfarm` when anything changed. The script only writes files whose content changed, so a run with nothing new opens no PR.
+The `Sync from buddy.farm` GitHub Action (`.github/workflows/sync-buddyfarm.yml`) runs this weekly and on demand ("Run workflow" in the Actions tab) on Node 24, runs the `src/data` tests, builds the app, and opens a PR from `sync/buddyfarm` when anything changed. `src/data/itemSourceGaps.test.ts` (needed items with no source, against its `KNOWN_GAPS` list) is left out of that test step so a gap doesn't block the PR: it runs separately and lists the gaps under "Item source gaps need attention" in the PR description, and CI on the PR fails until the list is updated. The script only writes files whose content changed, so a run with nothing new opens no PR.
 
 ### Tower mastery items
 

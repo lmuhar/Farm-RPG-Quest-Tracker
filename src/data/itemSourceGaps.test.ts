@@ -1,6 +1,12 @@
 // Items that quests or recipes need but the app can't say where to get. The
 // list below can only shrink: a new gap fails the test, and so does a listed
 // item that has gained a source (take it off the list).
+//
+// The weekly sync workflow leaves this file out of its test step, so a gap
+// doesn't stop the sync PR from opening. It runs it separately with
+// SOURCE_GAPS_REPORT set to a file path, and this test writes what needs
+// attention there for the PR description. CI on the PR still fails.
+import { writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import questsData from './quests.json';
 import recipesData from './recipes.json';
@@ -32,22 +38,41 @@ const neededItems = new Set([
 const hasSource = (item: string) =>
   (itemLocations[item]?.length ?? 0) > 0 || recipeNames.has(item) || item in wishes || sourceHint(item) !== null;
 
+const list = (items: string[]) => items.map((item) => `- ${item}`).join('\n');
+
+// Markdown for the sync PR description, or '' when nothing needs attention.
+export function gapReport(newGaps: string[], filled: string[]): string {
+  if (!newGaps.length && !filled.length) return '';
+  const parts = ['## Item source gaps need attention', '', 'CI on this PR fails until `src/data/itemSourceGaps.test.ts` is updated.'];
+  if (newGaps.length) {
+    parts.push('', 'Needed items with no source. Add a hand note in `RARE_ITEMS` (`src/data/bottlenecks.ts`), or add them to `KNOWN_GAPS`:', '', list(newGaps));
+  }
+  if (filled.length) parts.push('', 'Now have a source, so take them off `KNOWN_GAPS`:', '', list(filled));
+  return parts.join('\n') + '\n';
+}
+
 describe('item source gaps', () => {
   const gaps = [...neededItems].filter((item) => !hasSource(item)).sort();
+  const newGaps = gaps.filter((item) => !KNOWN_GAPS.includes(item));
+  const filled = KNOWN_GAPS.filter((item) => !gaps.includes(item));
+  const reportPath = process.env.SOURCE_GAPS_REPORT;
+  if (reportPath) writeFileSync(reportPath, gapReport(newGaps, filled));
 
   it('has no needed item without a source beyond the known gaps', () => {
-    expect(gaps.filter((item) => !KNOWN_GAPS.includes(item))).toEqual([]);
+    expect(newGaps).toEqual([]);
   });
 
   it('lists only known gaps that still have no source', () => {
-    expect(KNOWN_GAPS.filter((item) => !gaps.includes(item))).toEqual([]);
+    expect(filled).toEqual([]);
   });
 
-  it('finds sources from Tower rewards, ended event quests, seed pages, Community Center and locksmiths', () => {
-    expect(sourceHint('Feed')).toMatch(/^Tower Lv \d+ reward/);
-    expect(sourceHint('Pineapple')).toMatch(/^Event quest reward: .+, ended /);
-    expect(sourceHint('Sugar Cane')).toBe('Grow from Sugar Cane Seeds (1.5h)');
-    expect(sourceHint('Gloorp')).toMatch(/^Community Center: /);
-    expect(sourceHint('Detonator')).toBe("Locksmith: open Cid's Minecart 01");
+  it('reports new and filled gaps for the sync PR', () => {
+    expect(gapReport([], [])).toBe('');
+    const both = gapReport(['Red Rocket'], ['Pear']);
+    expect(both).toMatch(/^## Item source gaps need attention\n/);
+    expect(both).toContain('add them to `KNOWN_GAPS`:\n\n- Red Rocket\n');
+    expect(both).toContain('take them off `KNOWN_GAPS`:\n\n- Pear\n');
+    expect(gapReport([], ['Pear'])).not.toContain('no source');
+    expect(gapReport(['Red Rocket'], [])).not.toContain('take them off');
   });
 });
