@@ -4,19 +4,7 @@ import { useStore } from '../store';
 import { borgenOffers } from '../borgenShop';
 import { ItemIcon } from './ItemIcon';
 
-export interface BottleneckEntry {
-  item: string;
-  have: number;
-  need: number;
-  location: string;
-  towerLv?: { level: number; levelsAway: number };
-  /** How many active quests need this item (Dashboard) */
-  activeCount?: number;
-  /** How many next-up quests need this item (Dashboard) */
-  nextupCount?: number;
-  /** How many quests in the questline need this item (QuestFocus) */
-  questCount?: number;
-}
+import type { BottleneckEntry } from '../dashboardNeeds';
 
 interface Props {
   entries: BottleneckEntry[];

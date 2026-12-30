@@ -5,90 +5,26 @@ import {
 } from 'lucide-react';
 import type { Quest } from '../types';
 import {
-  parseItems, formatDuration, formatDoneBy, calcGrowsNeeded, compareQuests,
-  calcHoneyRuns, calcCutlassRuns,
+  parseItems, formatDuration, formatDoneBy, compareQuests,
 } from '../utils';
 import { getQuestStatus } from '../utils';
 import { useStore } from '../store';
 import { getPrereq, getUnlocks, chainLabel } from '../questChains';
 import { splitQuestNumber } from '../questNeeds';
-import { getQuestBlockers, describeBlockers } from '../questUnlocks';
-import { recipeByName } from '../recipeMap';
-import { resolveRawIngredients } from '../utils';
+import {
+  getItemTierData, collectingTier, itemTiers, remainingNeeds, gatherHint, baseMaterials, locationGroups,
+  rankFocusQuestlines, otherLineRewards, nextBlocked, itemsGatheredPct, overCapItems, focusBottlenecks, filterQuests,
+} from '../questFocus';
+import type { ItemData, Tier, RewardSource, QuestFilter } from '../questFocus';
 import { ItemLocationPanel } from './ItemLocationPanel';
 import { CraftworksSuggestions } from './CraftworksSuggestions';
 import { allQuests } from '../data/quests';
-import { itemLocations, bestDrop, formatRate, sourceHint } from '../data/itemSources';
+import { bestDrop, formatRate, sourceHint } from '../data/itemSources';
 import { borgenOffers } from '../borgenShop';
-import { RARE_ITEMS, PET_ONLY_ITEMS, findTowerLevel, isFarmableItem } from '../data/bottlenecks';
 import { BottleneckPanel } from './BottleneckPanel';
 import { ItemIcon } from './ItemIcon';
 
 
-
-type QuestFilter = 'active' | 'upcoming' | 'completed';
-
-function getItemTierData(
-  item: string,
-  quantity: number,
-  inventory: Record<string, number>,
-  cropTimes: { item: string; growMinutes: number }[],
-  plotCount: number,
-) {
-  const have = inventory[item] ?? 0;
-  const deficit = Math.max(0, quantity - have);
-  const pct = quantity > 0 ? Math.min(1, have / quantity) : 1;
-  const done = have >= quantity;
-  const isHoney = item.toLowerCase() === 'honey';
-  const isCutlass = item.toLowerCase() === 'cutlass';
-  const recipe = !isHoney && !isCutlass ? recipeByName.get(item.toLowerCase()) : undefined;
-  const directIngredients = recipe && deficit > 0
-    ? new Map(recipe.ingredients.map(({ item: ing, quantity: qty }) => [ing, qty * deficit]))
-    : null;
-  const isDirectCraftNow = !!recipe && !!directIngredients && deficit > 0 &&
-    [...directIngredients.entries()].every(([ing, qty]) => (inventory[ing] ?? 0) >= qty);
-  const rawMaterials = recipe && deficit > 0 ? resolveRawIngredients(item, deficit, recipeByName) : null;
-  const isRawCraftNow = !isDirectCraftNow && !!recipe && !!rawMaterials && deficit > 0 &&
-    [...rawMaterials.entries()].every(([ri, rq]) => (inventory[ri] ?? 0) >= rq);
-  const isCraftNow = isDirectCraftNow || isRawCraftNow;
-  const cropTime = !isHoney && !isCutlass
-    ? cropTimes.find(c => c.item.toLowerCase() === item.toLowerCase())
-    : undefined;
-  const grows = cropTime && deficit > 0 ? calcGrowsNeeded(deficit, plotCount) : null;
-  const totalTime = grows && cropTime ? grows * cropTime.growMinutes : null;
-  const seedsHave = cropTime && grows ? (inventory[`${item} Seeds`] ?? 0) : 0;
-  const seedsToBuy = cropTime && grows ? Math.max(0, grows * plotCount - seedsHave) : 0;
-  const honey = isHoney && deficit > 0 ? calcHoneyRuns(deficit) : null;
-  const honeyRadishHave = honey ? (inventory['Radish'] ?? 0) : 0;
-  const honeyGrows = honey ? calcGrowsNeeded(Math.max(0, honey.radishes - honeyRadishHave), plotCount) : 0;
-  const cutlass = isCutlass && deficit > 0 ? calcCutlassRuns(deficit) : null;
-  const cutlassStaffHave = cutlass ? (inventory['Tribal Staff'] ?? 0) : 0;
-  const allLocs = itemLocations[item] ?? [];
-  const fishingSources = allLocs.filter(l => l.type === 'fishing').map(l => l.name);
-  const exploreSources = allLocs.filter(l => l.type === 'explore').map(l => l.name);
-  const farmingSources = allLocs.filter(l => l.type === 'farming').map(l => l.name);
-  const miningSources = allLocs.filter(l => l.type === 'mining').map(l => l.name);
-  return {
-    item, quantity, have, deficit, pct, done,
-    recipe, directIngredients, rawMaterials,
-    isDirectCraftNow, isRawCraftNow, isCraftNow,
-    cropTime, grows, totalTime, seedsHave, seedsToBuy,
-    isHoney, isCutlass, honey, honeyRadishHave, honeyGrows, cutlass, cutlassStaffHave,
-    fishingSources, exploreSources, farmingSources, miningSources,
-  };
-}
-
-type ItemData = ReturnType<typeof getItemTierData>;
-type Tier = 'directCraft' | 'rawCraft' | 'craftingQueue' | 'crop' | 'collecting' | 'temple' | 'fishing' | 'explore' | 'mining' | 'farming';
-
-function collectingTier(d: ItemData): Tier {
-  if (d.isHoney || d.isCutlass) return 'temple';
-  if (d.fishingSources.length > 0) return 'fishing';
-  if (d.exploreSources.length > 0) return 'explore';
-  if (d.miningSources.length > 0) return 'mining';
-  if (d.farmingSources.length > 0) return 'farming';
-  return 'collecting';
-}
 
 const ATTEMPT_NOUN: Record<string, string> = { fishing: 'catches', explore: 'explores', mining: 'digs' };
 
@@ -107,7 +43,6 @@ function DropEstimate({ item, type, deficit }: { item: string; type: string; def
 
 // Items the tracked questline needs that a quest in another active questline
 // gives as a reward — so you know it'll turn up there rather than farming it.
-interface RewardSource { questName: string; questline: string; quantity: number; isActive: boolean }
 const OtherLineRewardsContext = createContext<Map<string, RewardSource[]>>(new Map());
 
 function OtherLineRewardHint({ item, className = 'mt-0.5' }: { item: string; className?: string }) {
@@ -137,22 +72,6 @@ function OtherLineRewardHint({ item, className = 'mt-0.5' }: { item: string; cla
 // list (Quests tab), where comparing an item's amount to the inventory cap makes sense.
 interface CraftContextValue { usedBy: Map<string, string[]>; perQuest: boolean }
 const CraftContext = createContext<CraftContextValue>({ usedBy: new Map(), perQuest: false });
-
-function craftUsage(items: ItemData[]): Map<string, string[]> {
-  const crafting = new Set(items.filter((d) => d.recipe).map((d) => d.item));
-  const usedBy = new Map<string, string[]>();
-  for (const d of items) {
-    for (const { item: ing } of d.recipe?.ingredients ?? []) {
-      if (ing !== d.item && crafting.has(ing)) usedBy.set(ing, [...(usedBy.get(ing) ?? []), d.item]);
-    }
-  }
-  return usedBy;
-}
-
-// Ingredients of other queued items first, then the original order
-function craftFirst(list: ItemData[], usedBy: Map<string, string[]>): ItemData[] {
-  return [...list].sort((a, b) => (usedBy.get(b.item)?.length ?? 0) - (usedBy.get(a.item)?.length ?? 0));
-}
 
 function TierHeader({ label, hint, accent, icon }: { label: string; hint?: string; accent: string; icon: React.ReactNode }) {
   return (
@@ -434,36 +353,11 @@ function TierItemRow({
 
 // ── Base materials for the crafting queue ─────────────────────────────────────
 
-const LOCATION_NOUN: Record<string, string> = { fishing: 'catches', explore: 'explores', mining: 'digs' };
-
-// Where to gather a base material: its best drop location with an estimate,
-// otherwise the general "where to get it" hint.
-function gatherHint(item: string, shortfall: number): string | null {
-  let best: { name: string; type: string; rate: number } | null = null;
-  for (const loc of itemLocations[item] ?? []) {
-    if (loc.rate && LOCATION_NOUN[loc.type] && (!best || loc.rate < best.rate)) best = { name: loc.name, type: loc.type, rate: loc.rate };
-  }
-  if (best) return `${best.name} · ~${Math.ceil(shortfall * best.rate).toLocaleString()} ${LOCATION_NOUN[best.type]}`;
-  const loc = (itemLocations[item] ?? [])[0];
-  return loc ? loc.name : sourceHint(item);
-}
-
 // One combined list of the base materials every queued craft still needs,
 // minus what's in inventory, biggest shortfall first.
 function ShoppingList({ items, inventory }: { items: ItemData[]; inventory: Record<string, number> }) {
   const [showAll, setShowAll] = useState(false);
-  const { short, stocked } = useMemo(() => {
-    const need = new Map<string, number>();
-    for (const d of items) for (const [raw, qty] of d.rawMaterials ?? []) need.set(raw, (need.get(raw) ?? 0) + qty);
-    const rows = [...need.entries()].map(([item, total]) => {
-      const have = inventory[item] ?? 0;
-      return { item, total, have, shortfall: Math.max(0, total - have) };
-    });
-    return {
-      short: rows.filter((r) => r.shortfall > 0).sort((a, b) => b.shortfall - a.shortfall),
-      stocked: rows.filter((r) => r.shortfall === 0).length,
-    };
-  }, [items, inventory]);
+  const { short, stocked } = useMemo(() => baseMaterials(items, inventory), [items, inventory]);
   if (short.length === 0) return null;
   const shown = showAll ? short : short.slice(0, 10);
   return (
@@ -580,30 +474,10 @@ function SummaryPanel({
     return next;
   });
 
-  const tiers = useMemo(() => {
-    const itemMap = new Map<string, number>();
-    questsWithStatus
-      .filter(({ status }) => status !== 'completed')
-      .forEach(({ quest }) => {
-        parseItems(quest.itemsRequired).forEach(({ item, quantity }) => {
-          itemMap.set(item, (itemMap.get(item) ?? 0) + quantity);
-        });
-      });
-    const all = [...itemMap.entries()].map(([item, quantity]) =>
-      getItemTierData(item, quantity, inventory, cropTimes, plotCount)
-    );
-    const usedBy = craftUsage(all.filter(i => !i.done));
-    return {
-      usedBy,
-      done:         all.filter(i => i.done),
-      directCraft:  craftFirst(all.filter(i => !i.done && i.isDirectCraftNow), usedBy),
-      rawCraft:     craftFirst(all.filter(i => !i.done && i.isRawCraftNow), usedBy),
-      craftingQueue:craftFirst(all.filter(i => !i.done && !i.isCraftNow && i.recipe && !i.isHoney && !i.isCutlass), usedBy),
-      crops:        all.filter(i => !i.done && !i.isCraftNow && !i.recipe && i.cropTime && !i.isHoney && !i.isCutlass)
-                       .sort((a, b) => (a.cropTime!.growMinutes) - (b.cropTime!.growMinutes)),
-      collecting:   all.filter(i => !i.done && !i.isCraftNow && !i.recipe && !i.cropTime),
-    };
-  }, [questsWithStatus, inventory, cropTimes, plotCount]);
+  const tiers = useMemo(() => itemTiers(
+    [...remainingNeeds(questsWithStatus)].map(([item, quantity]) =>
+      getItemTierData(item, quantity, inventory, cropTimes, plotCount)),
+  ), [questsWithStatus, inventory, cropTimes, plotCount]);
 
   const totalNeeded = tiers.directCraft.length + tiers.rawCraft.length + tiers.craftingQueue.length + tiers.crops.length + tiers.collecting.length;
 
@@ -700,32 +574,9 @@ function GatheringPanel({
     return next;
   });
 
-  const locationGroups = useMemo(() => {
-    const itemMap = new Map<string, number>();
-    questsWithStatus
-      .filter(({ status }) => status !== 'completed')
-      .forEach(({ quest }) => {
-        parseItems(quest.itemsRequired).forEach(({ item, quantity }) => {
-          itemMap.set(item, (itemMap.get(item) ?? 0) + quantity);
-        });
-      });
+  const groups = useMemo(() => locationGroups(questsWithStatus, inventory), [questsWithStatus, inventory]);
 
-    const locMap = new Map<string, { type: string; items: { item: string; quantity: number; have: number; rate?: number }[] }>();
-    for (const [item, quantity] of itemMap) {
-      const have = inventory[item] ?? 0;
-      if (have >= quantity) continue;
-      for (const loc of itemLocations[item] ?? []) {
-        if (!locMap.has(loc.name)) locMap.set(loc.name, { type: loc.type, items: [] });
-        locMap.get(loc.name)!.items.push({ item, quantity, have, rate: loc.rate });
-      }
-    }
-
-    return [...locMap.entries()]
-      .map(([name, { type, items }]) => ({ name, type, items: items.sort((a, b) => a.item.localeCompare(b.item)) }))
-      .sort((a, b) => b.items.length - a.items.length);
-  }, [questsWithStatus, inventory]);
-
-  if (locationGroups.length === 0) {
+  if (groups.length === 0) {
     return (
       <div className="rounded-xl px-5 py-8 text-center" style={{ background: 'var(--surface-card)', border: '1px solid var(--border-subtle)' }}>
         <CheckCircle2 size={24} className="mx-auto mb-2" style={{ color: 'var(--accent-green)' }} />
@@ -736,7 +587,7 @@ function GatheringPanel({
 
   return (
     <div className="space-y-3">
-      {locationGroups.map(({ name, type, items }) => {
+      {groups.map(({ name, type, items }) => {
         const accent = type === 'fishing' ? 'blue' : type === 'mining' ? 'red' : 'purple';
         return (
           <div key={name} className="rounded-xl overflow-hidden" style={{ background: 'var(--surface-card)', border: '1px solid var(--border-subtle)' }}>
@@ -828,22 +679,13 @@ function QuestSection({
   );
 
   const { tiers, canComplete, stockedCount, usedBy } = useMemo(() => {
-    const all = items.map(({ item, quantity }) =>
-      getItemTierData(item, quantity, inventory, cropTimes, plotCount)
-    );
-    const done = all.filter(i => i.done);
-    const usedBy = craftUsage(all.filter(i => !i.done));
-    const directCraft = craftFirst(all.filter(i => !i.done && i.isDirectCraftNow), usedBy);
-    const rawCraft = craftFirst(all.filter(i => !i.done && i.isRawCraftNow), usedBy);
-    const craftingQueue = craftFirst(all.filter(i => !i.done && !i.isCraftNow && i.recipe && !i.isHoney && !i.isCutlass), usedBy);
-    const crops = all.filter(i => !i.done && !i.isCraftNow && !i.recipe && i.cropTime && !i.isHoney && !i.isCutlass)
-                     .sort((a, b) => (a.cropTime!.growMinutes) - (b.cropTime!.growMinutes));
-    const collecting = all.filter(i => !i.done && !i.isCraftNow && !i.recipe && !i.cropTime);
+    const all = items.map(({ item, quantity }) => getItemTierData(item, quantity, inventory, cropTimes, plotCount));
+    const tiers = itemTiers(all);
     return {
-      tiers: { done, directCraft, rawCraft, craftingQueue, crops, collecting },
-      usedBy,
-      canComplete: done.length === all.length && all.length > 0,
-      stockedCount: done.length,
+      tiers,
+      usedBy: tiers.usedBy,
+      canComplete: tiers.done.length === all.length && all.length > 0,
+      stockedCount: tiers.done.length,
     };
   }, [items, inventory, cropTimes, plotCount]);
 
@@ -1043,93 +885,24 @@ function QuestSection({
 
 // ── Page ──────────────────────────────────────────────────────────────────────
 
-type TowerSubTab = 'summary' | 'quests' | 'gathering' | 'craftworks';
+type FocusSubTab = 'summary' | 'quests' | 'gathering' | 'craftworks';
 
 export function QuestFocusPage() {
   const { inventory, cropTimes, plotCount, player, questStatuses, setQuestStatus, trackedQuestline, setTrackedQuestline, inventoryMax, towerLevel } = useStore();
   const [filter, setFilter] = useState<QuestFilter>('active');
-  const [towerSubTab, setTowerSubTab] = useState<TowerSubTab>('summary');
+  const [focusSubTab, setFocusSubTab] = useState<FocusSubTab>('summary');
 
-  // Questlines with an active quest, ordered: no-bottleneck lines first, then
-  // bottlenecked lines ranked by how much runway is left before the wall —
-  // a "bottleneck" here is a rare/pet-only item a quest needs that isn't
-  // already stocked (having it already means it's not blocking anything).
-  const activeQuestlineNames = useMemo(() => {
-    const active = new Set<string>();
-    for (const q of allQuests) {
-      if (q.questline && getQuestStatus(q, player, questStatuses, towerLevel) === 'active') {
-        active.add(q.questline);
-      }
-    }
-    // Always include the currently selected questline so the control never has a missing option
-    if (trackedQuestline) active.add(trackedQuestline);
+  // Questlines with an active quest, no-bottleneck lines first (see rankFocusQuestlines)
+  const activeQuestlineNames = useMemo(
+    () => rankFocusQuestlines({ player, questStatuses, towerLevel, trackedQuestline, inventory, cropTimes, inventoryMax }),
+    [player, questStatuses, towerLevel, trackedQuestline, inventory, cropTimes, inventoryMax],
+  );
 
-    // A crop is never a bottleneck — it can always just be grown. PET_ONLY_ITEMS is
-    // derived from "not in item-locations.json or recipes.json", which sweeps up
-    // ordinary crops (Corn, Tomato, Potato, ...) that live in cropTimes instead.
-    // isFarmableItem also checks masteries.json's farming list, so this still holds
-    // even if the player hasn't personally configured that crop's grow time.
-    const isBottleneck = (item: string) => (RARE_ITEMS.has(item) || PET_ONLY_ITEMS.has(item)) && !isFarmableItem(item, cropTimes);
-
-    const withBottleneckInfo = [...active].map((name) => {
-      const lineQuests = allQuests
-        .filter((q) => q.questline === name)
-        .sort((a, b) => compareQuests(a.name, b.name));
-      const startIdx = lineQuests.findIndex((q) => getQuestStatus(q, player, questStatuses, towerLevel) !== 'completed');
-      // Blocked by inventory: the very next quest needs more of an item than the
-      // player's inventory can ever hold at once — no amount of collecting fixes this.
-      const blockedByInventory = startIdx >= 0 &&
-        parseItems(lineQuests[startIdx].itemsRequired).some(({ quantity }) => quantity > inventoryMax);
-      let questsUntilBottleneck: number | null = null;
-      if (startIdx >= 0) {
-        for (let i = startIdx; i < lineQuests.length; i++) {
-          const blocked = parseItems(lineQuests[i].itemsRequired).some(
-            ({ item, quantity }) => isBottleneck(item) && (inventory[item] ?? 0) < quantity
-          );
-          if (blocked) { questsUntilBottleneck = i - startIdx; break; }
-        }
-      }
-      return { name, questsUntilBottleneck, blockedByInventory };
-    });
-
-    return withBottleneckInfo.sort((a, b) => {
-      if (a.blockedByInventory !== b.blockedByInventory) return a.blockedByInventory ? 1 : -1;
-      if (a.blockedByInventory && b.blockedByInventory) return a.name.localeCompare(b.name);
-      const aNone = a.questsUntilBottleneck === null;
-      const bNone = b.questsUntilBottleneck === null;
-      if (aNone !== bNone) return aNone ? -1 : 1;
-      if (!aNone && !bNone && a.questsUntilBottleneck !== b.questsUntilBottleneck) {
-        return b.questsUntilBottleneck! - a.questsUntilBottleneck!;
-      }
-      return a.name.localeCompare(b.name);
-    });
-  }, [player, questStatuses, towerLevel, trackedQuestline, inventory, cropTimes, inventoryMax]);
-
-  // Rewards from the not-yet-completed quests of every other questline that has
-  // an active quest, keyed by item. Active quests come first.
-  const otherLineRewards = useMemo(() => {
-    const activeLines = new Set<string>();
-    for (const q of allQuests) {
-      if (q.questline && q.questline !== trackedQuestline && getQuestStatus(q, player, questStatuses, towerLevel) === 'active') {
-        activeLines.add(q.questline);
-      }
-    }
-    const map = new Map<string, RewardSource[]>();
-    const lineQuests = allQuests
-      .filter((q) => activeLines.has(q.questline))
-      .sort((a, b) => compareQuests(a.name, b.name));
-    for (const q of lineQuests) {
-      const status = getQuestStatus(q, player, questStatuses, towerLevel);
-      if (status === 'completed') continue;
-      for (const { item, quantity } of parseItems(q.rewardItems)) {
-        const list = map.get(item) ?? [];
-        list.push({ questName: q.name, questline: q.questline, quantity, isActive: status === 'active' });
-        map.set(item, list);
-      }
-    }
-    for (const list of map.values()) list.sort((a, b) => Number(b.isActive) - Number(a.isActive));
-    return map;
-  }, [trackedQuestline, player, questStatuses, towerLevel]);
+  // Rewards from the not-yet-completed quests of every other active questline
+  const otherRewards = useMemo(
+    () => otherLineRewards({ player, questStatuses, towerLevel, trackedQuestline }),
+    [trackedQuestline, player, questStatuses, towerLevel],
+  );
 
   const quests = useMemo(
     () =>
@@ -1154,52 +927,23 @@ export function QuestFocusPage() {
   }, [quests]);
 
   // What's holding back the next quest in this line that isn't active yet
-  // (an active quest it waits on is skipped — finishing that is already the plan)
-  const nextBlocked = useMemo(() => {
-    const next = quests.find((q) => questStatuses[q.id] !== 'completed' && questStatuses[q.id] !== 'active');
-    if (!next) return undefined;
-    const blockers = getQuestBlockers(next, { player, questStatuses, towerLevel });
-    if (blockers.prereq && questStatuses[blockers.prereq.id] === 'active') blockers.prereq = undefined;
-    const steps = describeBlockers(blockers, towerLevel, trackedQuestline);
-    return steps.length > 0 ? { quest: next, steps } : undefined;
-  }, [quests, player, questStatuses, towerLevel, trackedQuestline]);
+  const blockedNext = useMemo(
+    () => nextBlocked(quests, { player, questStatuses, towerLevel }, trackedQuestline),
+    [quests, player, questStatuses, towerLevel, trackedQuestline],
+  );
 
-  // Share of the remaining quests' items already gathered (each item counts
-  // equally, so one 3,000-stack doesn't drown out everything else)
-  const itemsGatheredPct = useMemo(() => {
-    const need = new Map<string, number>();
-    for (const { quest, status } of questsWithStatus) {
-      if (status === 'completed') continue;
-      for (const { item, quantity } of parseItems(quest.itemsRequired)) need.set(item, (need.get(item) ?? 0) + quantity);
-    }
-    if (need.size === 0) return null;
-    let sum = 0;
-    for (const [item, n] of need) sum += Math.min(1, (inventory[item] ?? 0) / n);
-    return Math.round((sum / need.size) * 100);
-  }, [questsWithStatus, inventory]);
+  // Share of the remaining quests' items already gathered
+  const gatheredPct = useMemo(() => itemsGatheredPct(questsWithStatus, inventory), [questsWithStatus, inventory]);
 
   // Items in the next unfinished quest that need more than the inventory can hold
-  const overCap = useMemo(() => {
-    const next = questsWithStatus.find(({ status }) => status !== 'completed');
-    if (!next) return null;
-    const items = parseItems(next.quest.itemsRequired).filter(({ quantity }) => quantity > inventoryMax);
-    return items.length ? { quest: next.quest.name, items } : null;
-  }, [questsWithStatus, inventoryMax]);
+  const overCap = useMemo(() => overCapItems(questsWithStatus, inventoryMax), [questsWithStatus, inventoryMax]);
 
   const completedCount = questsWithStatus.filter(({ status }) => status === 'completed').length;
   const activeCount    = questsWithStatus.filter(({ status }) => status === 'active').length;
   const upcomingCount  = questsWithStatus.filter(({ status }) => status !== 'completed' && status !== 'active').length;
   const progress = Math.round((completedCount / quests.length) * 100);
 
-  const allNeededItems = useMemo(() => {
-    const items = new Set<string>();
-    questsWithStatus.forEach(({ quest, status }) => {
-      if (status !== 'completed') {
-        parseItems(quest.itemsRequired).forEach(({ item }) => items.add(item));
-      }
-    });
-    return [...items];
-  }, [questsWithStatus]);
+  const allNeededItems = useMemo(() => [...remainingNeeds(questsWithStatus).keys()], [questsWithStatus]);
 
   const activeQuestsForCraftworks = useMemo(
     () => questsWithStatus.filter(({ status }) => status === 'active').map(({ quest }) => quest),
@@ -1213,54 +957,15 @@ export function QuestFocusPage() {
     [questsWithStatus]
   );
 
-  const focusBottlenecks = useMemo(() => {
-    const itemMap = new Map<string, number>();
-    const itemQuestCount = new Map<string, number>();
-    questsWithStatus
-      .filter(({ status }) => status !== 'completed')
-      .forEach(({ quest }) => {
-        parseItems(quest.itemsRequired).forEach(({ item, quantity }) => {
-          itemMap.set(item, (itemMap.get(item) ?? 0) + quantity);
-          itemQuestCount.set(item, (itemQuestCount.get(item) ?? 0) + 1);
-        });
-      });
-    const entries: { item: string; have: number; need: number; location: string; questCount: number; towerLv?: { level: number; levelsAway: number } }[] = [];
-    for (const [item, totalNeeded] of itemMap.entries()) {
-      const have = inventory[item] ?? 0;
-      if (have >= totalNeeded) continue;
-      if (isFarmableItem(item, cropTimes)) continue;
-      let location: string | undefined;
-      if (RARE_ITEMS.has(item)) location = RARE_ITEMS.get(item)!;
-      else if (PET_ONLY_ITEMS.has(item)) location = 'Pet drops';
-      else continue;
-      entries.push({ item, have, need: totalNeeded, location, questCount: itemQuestCount.get(item) ?? 1, towerLv: findTowerLevel(item, towerLevel) });
-    }
-    return entries.sort((a, b) => b.questCount - a.questCount).slice(0, 10);
-  }, [questsWithStatus, inventory, cropTimes, towerLevel]);
+  const bottlenecks = useMemo(
+    () => focusBottlenecks(questsWithStatus, inventory, cropTimes, towerLevel),
+    [questsWithStatus, inventory, cropTimes, towerLevel],
+  );
 
-  const filtered = useMemo(() => {
-    if (filter === 'upcoming')  return questsWithStatus.filter(({ status }) => status !== 'completed' && status !== 'active');
-    if (filter === 'completed') return questsWithStatus.filter(({ status }) => status === 'completed');
-    return questsWithStatus.filter(({ status }) => status === 'active');
-  }, [questsWithStatus, filter]);
-
-  const sortedFiltered = useMemo(() => {
-    if (filter === 'completed' || filter === 'upcoming') return filtered;
-    return [...filtered].sort((a, b) => {
-      const score = (quest: typeof a['quest']) => {
-        const items = parseItems(quest.itemsRequired);
-        if (items.length === 0) return 1;
-        const total = items.reduce((sum, { item, quantity }) => {
-          return sum + Math.min(inventory[item] ?? 0, quantity) / quantity;
-        }, 0);
-        return total / items.length;
-      };
-      return score(b.quest) - score(a.quest);
-    });
-  }, [filtered, inventory, filter]);
+  const sortedFiltered = useMemo(() => filterQuests(questsWithStatus, filter, inventory), [questsWithStatus, filter, inventory]);
 
   return (
-    <OtherLineRewardsContext.Provider value={otherLineRewards}>
+    <OtherLineRewardsContext.Provider value={otherRewards}>
     <div className="space-y-4">
       {/* Header card */}
       <div className="rounded-xl p-5" style={{ background: 'var(--surface-card)', border: '1px solid var(--border-subtle)' }}>
@@ -1270,7 +975,7 @@ export function QuestFocusPage() {
               <Building2 size={18} style={{ color: 'var(--accent-yellow)', flexShrink: 0 }} />
               <select
                 value={trackedQuestline}
-                onChange={(e) => { setTrackedQuestline(e.target.value); setFilter('active'); setTowerSubTab('summary'); }}
+                onChange={(e) => { setTrackedQuestline(e.target.value); setFilter('active'); setFocusSubTab('summary'); }}
                 className="flex-1 min-w-0 text-xl font-bold rounded-lg px-2 py-0.5 focus:outline-none"
                 style={{
                   fontFamily: 'var(--font-display)',
@@ -1295,8 +1000,8 @@ export function QuestFocusPage() {
             </div>
             <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
               {completedCount} of {quests.length} quests completed
-              {itemsGatheredPct !== null && completedCount < quests.length && (
-                <> · <span style={{ color: 'var(--text-secondary)' }}>{itemsGatheredPct}% of items gathered</span></>
+              {gatheredPct !== null && completedCount < quests.length && (
+                <> · <span style={{ color: 'var(--text-secondary)' }}>{gatheredPct}% of items gathered</span></>
               )}
             </p>
             {overCap && (
@@ -1316,9 +1021,9 @@ export function QuestFocusPage() {
                 {leadsTo.length > 0 && <>Leads to <span style={{ color: 'var(--accent-purple)' }}>{leadsTo.join(', ')}</span></>}
               </p>
             )}
-            {nextBlocked && (
+            {blockedNext && (
               <p className="text-xs mt-1" style={{ color: 'var(--text-muted)' }}>
-                🔓 To open {nextBlocked.quest.name}: <span style={{ color: 'var(--accent-purple)' }}>{nextBlocked.steps.join(' · ')}</span>
+                🔓 To open {blockedNext.quest.name}: <span style={{ color: 'var(--accent-purple)' }}>{blockedNext.steps.join(' · ')}</span>
               </p>
             )}
           </div>
@@ -1342,10 +1047,10 @@ export function QuestFocusPage() {
           { id: 'gathering',  label: 'Fishing & Explore' },
           { id: 'craftworks', label: 'Craftworks' },
         ] as const).map(({ id, label }) => (
-          <button key={id} onClick={() => setTowerSubTab(id)}
+          <button key={id} onClick={() => setFocusSubTab(id)}
             className="px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap"
             style={
-              towerSubTab === id
+              focusSubTab === id
                 ? { background: 'var(--accent-purple)', color: '#fff', fontFamily: 'var(--font-body)' }
                 : { color: 'var(--text-muted)', fontFamily: 'var(--font-body)' }
             }
@@ -1356,9 +1061,9 @@ export function QuestFocusPage() {
       </div>
 
       {/* Summary sub-tab — aggregate resource view */}
-      {towerSubTab === 'summary' && (
+      {focusSubTab === 'summary' && (
         <>
-          <BottleneckPanel entries={focusBottlenecks} hint="— entire questline" />
+          <BottleneckPanel entries={bottlenecks} hint="— entire questline" />
           <SummaryPanel
             questsWithStatus={questsWithStatus}
             inventory={inventory}
@@ -1371,7 +1076,7 @@ export function QuestFocusPage() {
       )}
 
       {/* Gathering sub-tab — fishing & explore items */}
-      {towerSubTab === 'gathering' && (
+      {focusSubTab === 'gathering' && (
         <GatheringPanel
           questsWithStatus={questsWithStatus}
           inventory={inventory}
@@ -1380,7 +1085,7 @@ export function QuestFocusPage() {
       )}
 
       {/* Craftworks sub-tab */}
-      {towerSubTab === 'craftworks' && (
+      {focusSubTab === 'craftworks' && (
         activeQuestsForCraftworks.length === 0 && upcomingQuestsForCraftworks.length === 0 ? (
           <div className="rounded-xl px-5 py-8 text-center" style={{ background: 'var(--surface-card)', border: '1px solid var(--border-subtle)' }}>
             <p className="text-sm" style={{ color: 'var(--text-muted)' }}>All quests in this questline are complete — nothing left to craft.</p>
@@ -1391,7 +1096,7 @@ export function QuestFocusPage() {
       )}
 
       {/* Quests sub-tab — filter pills + accordions */}
-      {towerSubTab === 'quests' && (
+      {focusSubTab === 'quests' && (
         <>
           {/* Filter pills */}
           <div className="flex gap-1 p-1 rounded-lg"
