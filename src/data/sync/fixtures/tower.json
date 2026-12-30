@@ -1,0 +1,140 @@
+{
+ "data": {
+  "farmrpg": {
+   "towerRewards": [
+    {
+     "level": 1,
+     "order": 1,
+     "silver": null,
+     "gold": null,
+     "item": {
+      "__typename": "FarmRPG_Item",
+      "name": "Apple",
+      "image": "/img/items/8297.png"
+     },
+     "itemQuantity": 100
+    },
+    {
+     "level": 1,
+     "order": 2,
+     "silver": null,
+     "gold": null,
+     "item": {
+      "__typename": "FarmRPG_Item",
+      "name": "Orange Juice",
+      "image": "/img/items/orangejuice.png"
+     },
+     "itemQuantity": 100
+    },
+    {
+     "level": 1,
+     "order": 3,
+     "silver": null,
+     "gold": 100,
+     "item": null,
+     "itemQuantity": null
+    },
+    {
+     "level": 2,
+     "order": 1,
+     "silver": null,
+     "gold": null,
+     "item": {
+      "__typename": "FarmRPG_Item",
+      "name": "Apple Cider",
+      "image": "/img/items/8984.png"
+     },
+     "itemQuantity": 100
+    },
+    {
+     "level": 2,
+     "order": 2,
+     "silver": null,
+     "gold": null,
+     "item": {
+      "__typename": "FarmRPG_Item",
+      "name": "Ancient Coin",
+      "image": "/img/items/6019.PNG"
+     },
+     "itemQuantity": 100
+    },
+    {
+     "level": 2,
+     "order": 3,
+     "silver": 1000000,
+     "gold": null,
+     "item": null,
+     "itemQuantity": null
+    },
+    {
+     "level": 101,
+     "order": 1,
+     "silver": null,
+     "gold": null,
+     "item": {
+      "__typename": "FarmRPG_Item",
+      "name": "Apple",
+      "image": "/img/items/8297.png"
+     },
+     "itemQuantity": 1000
+    },
+    {
+     "level": 101,
+     "order": 2,
+     "silver": null,
+     "gold": null,
+     "item": {
+      "__typename": "FarmRPG_Item",
+      "name": "Orange Juice",
+      "image": "/img/items/orangejuice.png"
+     },
+     "itemQuantity": 1000
+    },
+    {
+     "level": 101,
+     "order": 3,
+     "silver": null,
+     "gold": null,
+     "item": {
+      "__typename": "FarmRPG_Item",
+      "name": "Lemonade",
+      "image": "/img/items/lemonade.png"
+     },
+     "itemQuantity": 1000
+    },
+    {
+     "level": 102,
+     "order": 1,
+     "silver": null,
+     "gold": null,
+     "item": {
+      "__typename": "FarmRPG_Item",
+      "name": "Apple Cider",
+      "image": "/img/items/8984.png"
+     },
+     "itemQuantity": 1000
+    },
+    {
+     "level": 102,
+     "order": 2,
+     "silver": null,
+     "gold": null,
+     "item": {
+      "__typename": "FarmRPG_Item",
+      "name": "Ancient Coin",
+      "image": "/img/items/6019.PNG"
+     },
+     "itemQuantity": 1000
+    },
+    {
+     "level": 102,
+     "order": 3,
+     "silver": 10000000,
+     "gold": null,
+     "item": null,
+     "itemQuantity": null
+    }
+   ]
+  }
+ }
+}

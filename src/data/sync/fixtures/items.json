@@ -1,0 +1,1874 @@
+{
+ "apple": {
+  "data": {
+   "farmrpg": {
+    "items": [
+     {
+      "__typename": "FarmRPG_Item",
+      "id": 44,
+      "name": "Apple",
+      "image": "/img/items/8297.png",
+      "isHidden": false,
+      "type": "item",
+      "description": "Adds 15 stamina",
+      "manualFishingOnly": false,
+      "canBuy": false,
+      "canMail": true,
+      "canCraft": false,
+      "canCook": false,
+      "canFleaMarket": false,
+      "craftingLevel": 1,
+      "cookingLevel": 1,
+      "buyPrice": 0,
+      "fleaMarketPrice": 1,
+      "fleaMarketRotate": true,
+      "baseYieldMinutes": 0,
+      "locksmithGrabBag": false,
+      "locksmithGold": 0,
+      "requiredForQuests": [
+       {
+        "quantity": 200,
+        "quest": {
+         "__typename": "FarmRPG_Quest",
+         "id": 7552821,
+         "name": "12 Days of Sweet Treats VIII",
+         "image": "/img/items/npc_bunny1.png",
+         "endDate": "2027-01-04T05:59:59+00:00",
+         "isHidden": false
+        }
+       },
+       {
+        "quantity": 7,
+        "quest": {
+         "__typename": "FarmRPG_Quest",
+         "id": 195,
+         "name": "50,000 Players!",
+         "image": "/img/items/a_098.png",
+         "endDate": "2021-09-08T04:59:59+00:00",
+         "isHidden": false
+        }
+       },
+       {
+        "quantity": 1000,
+        "quest": {
+         "__typename": "FarmRPG_Quest",
+         "id": 901,
+         "name": "Giamics' Jubilee III",
+         "image": "/img/items/a_098.png",
+         "endDate": null,
+         "isHidden": false
+        }
+       }
+      ],
+      "rewardForQuests": [
+       {
+        "quantity": 15,
+        "quest": {
+         "__typename": "FarmRPG_Quest",
+         "id": 132,
+         "name": "You Must Build A Boat I",
+         "image": "/img/items/a_047.png",
+         "endDate": null,
+         "isHidden": false
+        }
+       },
+       {
+        "quantity": 250,
+        "quest": {
+         "__typename": "FarmRPG_Quest",
+         "id": 716,
+         "name": "Fine Fishing VII",
+         "image": "/img/items/a_048.png",
+         "endDate": null,
+         "isHidden": false
+        }
+       },
+       {
+        "quantity": 20,
+        "quest": {
+         "__typename": "FarmRPG_Quest",
+         "id": 711,
+         "name": "Fine Fishing II",
+         "image": "/img/items/a_048.png",
+         "endDate": null,
+         "isHidden": false
+        }
+       }
+      ],
+      "petItems": [
+       {
+        "level": 1,
+        "pet": {
+         "__typename": "FarmRPG_Pet",
+         "name": "Owl",
+         "image": "/img/pets/pet_owl.png"
+        }
+       }
+      ],
+      "dropRates": [],
+      "dropRatesItems": [
+       {
+        "rate": 1.433231108602256,
+        "dropRates": {
+         "ironDepot": null,
+         "manualFishing": true,
+         "runecube": false,
+         "frozen": true,
+         "location": {
+          "__typename": "FarmRPG_Location",
+          "name": "Apple Bobbing",
+          "image": "/img/items/apple_bobbing.png",
+          "type": "fishing",
+          "baseDropRate": null
+         },
+         "seed": null
+        }
+       },
+       {
+        "rate": 1.3886360799758843,
+        "dropRates": {
+         "ironDepot": null,
+         "manualFishing": false,
+         "runecube": true,
+         "frozen": true,
+         "location": {
+          "__typename": "FarmRPG_Location",
+          "name": "Apple Bobbing",
+          "image": "/img/items/apple_bobbing.png",
+          "type": "fishing",
+          "baseDropRate": null
+         },
+         "seed": null
+        }
+       },
+       {
+        "rate": 72.66146346000326,
+        "dropRates": {
+         "ironDepot": true,
+         "manualFishing": null,
+         "runecube": true,
+         "frozen": null,
+         "location": {
+          "__typename": "FarmRPG_Location",
+          "name": "Small Spring",
+          "image": "/img/items/spring.png",
+          "type": "explore",
+          "baseDropRate": 0.3333333333333333
+         },
+         "seed": null
+        }
+       },
+       {
+        "rate": 72.77960346760847,
+        "dropRates": {
+         "ironDepot": false,
+         "manualFishing": null,
+         "runecube": true,
+         "frozen": null,
+         "location": {
+          "__typename": "FarmRPG_Location",
+          "name": "Small Spring",
+          "image": "/img/items/spring.png",
+          "type": "explore",
+          "baseDropRate": 0.3333333333333333
+         },
+         "seed": null
+        }
+       },
+       {
+        "rate": 72.4459191213759,
+        "dropRates": {
+         "ironDepot": false,
+         "manualFishing": null,
+         "runecube": true,
+         "frozen": null,
+         "location": {
+          "__typename": "FarmRPG_Location",
+          "name": "Whispering Creek",
+          "image": "/img/items/creek.png",
+          "type": "explore",
+          "baseDropRate": 0.26666666666666666
+         },
+         "seed": null
+        }
+       },
+       {
+        "rate": 77.89130984311444,
+        "dropRates": {
+         "ironDepot": true,
+         "manualFishing": null,
+         "runecube": false,
+         "frozen": null,
+         "location": {
+          "__typename": "FarmRPG_Location",
+          "name": "Whispering Creek",
+          "image": "/img/items/creek.png",
+          "type": "explore",
+          "baseDropRate": 0.26666666666666666
+         },
+         "seed": null
+        }
+       },
+       {
+        "rate": 1.4334276767649257,
+        "dropRates": {
+         "ironDepot": null,
+         "manualFishing": false,
+         "runecube": false,
+         "frozen": false,
+         "location": {
+          "__typename": "FarmRPG_Location",
+          "name": "Apple Bobbing",
+          "image": "/img/items/apple_bobbing.png",
+          "type": "fishing",
+          "baseDropRate": null
+         },
+         "seed": null
+        }
+       },
+       {
+        "rate": 1.4332859976299757,
+        "dropRates": {
+         "ironDepot": null,
+         "manualFishing": true,
+         "runecube": false,
+         "frozen": false,
+         "location": {
+          "__typename": "FarmRPG_Location",
+          "name": "Apple Bobbing",
+          "image": "/img/items/apple_bobbing.png",
+          "type": "fishing",
+          "baseDropRate": null
+         },
+         "seed": null
+        }
+       }
+      ],
+      "quizRewards": [
+       {
+        "quantity": 30,
+        "score": 100,
+        "quiz": {
+         "__typename": "FarmRPG_Quiz",
+         "name": "Getting Started"
+        }
+       },
+       {
+        "quantity": 50,
+        "score": 80,
+        "quiz": {
+         "__typename": "FarmRPG_Quiz",
+         "name": "Runestones I"
+        }
+       },
+       {
+        "quantity": 10,
+        "score": 80,
+        "quiz": {
+         "__typename": "FarmRPG_Quiz",
+         "name": "General Studies Trivia"
+        }
+       }
+      ],
+      "npcItems": [
+       {
+        "relationship": "loves",
+        "specialXp": null,
+        "npc": {
+         "__typename": "FarmRPG_NPC",
+         "name": "Charles Horsington III",
+         "image": "/img/items/npc_horse.png",
+         "isAvailable": true
+        }
+       },
+       {
+        "relationship": "likes",
+        "specialXp": null,
+        "npc": {
+         "__typename": "FarmRPG_NPC",
+         "name": "Rosalie",
+         "image": "/img/items/a_098.png",
+         "isAvailable": true
+        }
+       },
+       {
+        "relationship": "hates",
+        "specialXp": null,
+        "npc": {
+         "__typename": "FarmRPG_NPC",
+         "name": "Leafy McLucky",
+         "image": "/img/items/buddyl.png",
+         "isAvailable": false
+        }
+       }
+      ],
+      "npcRewards": [
+       {
+        "level": 10,
+        "quantity": 25,
+        "npc": {
+         "__typename": "FarmRPG_NPC",
+         "name": "Charles Horsington III",
+         "image": "/img/items/npc_horse.png"
+        }
+       },
+       {
+        "level": 20,
+        "quantity": 50,
+        "npc": {
+         "__typename": "FarmRPG_NPC",
+         "name": "Rosalie",
+         "image": "/img/items/a_098.png"
+        }
+       },
+       {
+        "level": 10,
+        "quantity": 25,
+        "npc": {
+         "__typename": "FarmRPG_NPC",
+         "name": "Gary Bearson V",
+         "image": "/img/items/bear_01.png"
+        }
+       }
+      ],
+      "passwordItems": [
+       {
+        "quantity": 5,
+        "password": {
+         "id": 26,
+         "password": "snow white"
+        }
+       },
+       {
+        "quantity": 175,
+        "password": {
+         "id": 160,
+         "password": "175000"
+        }
+       },
+       {
+        "quantity": 5,
+        "password": {
+         "id": 114,
+         "password": "charles horsington iii neigh frank"
+        }
+       }
+      ],
+      "wishingWellInputItems": [],
+      "wishingWellOutputItems": [
+       {
+        "chance": 0.25,
+        "inputItem": {
+         "__typename": "FarmRPG_Item",
+         "id": 358,
+         "name": "Candy",
+         "image": "/img/items/candy_t_09.png",
+         "isHidden": false
+        }
+       }
+      ],
+      "recipeItems": [],
+      "recipeIngredientItems": [
+       {
+        "quantity": 25,
+        "item": {
+         "__typename": "FarmRPG_Item",
+         "id": 653,
+         "name": "Fruit Punch",
+         "image": "/img/items/fruitpunch.png",
+         "isHidden": false,
+         "cookingLevel": 1,
+         "canCraft": true,
+         "canCook": false
+        }
+       },
+       {
+        "quantity": 40,
+        "item": {
+         "__typename": "FarmRPG_Item",
+         "id": 379,
+         "name": "Apple Cider",
+         "image": "/img/items/8984.png",
+         "isHidden": false,
+         "cookingLevel": 1,
+         "canCraft": true,
+         "canCook": false
+        }
+       }
+      ],
+      "locksmithItems": [],
+      "locksmithOutputItems": [
+       {
+        "quantityMax": 25,
+        "quantityMin": 25,
+        "item": {
+         "__typename": "FarmRPG_Item",
+         "id": 610,
+         "name": "Backpack",
+         "image": "/img/items/BagsAndBoxes_64_t.png",
+         "isHidden": false
+        }
+       },
+       {
+        "quantityMax": 25,
+        "quantityMin": 25,
+        "item": {
+         "__typename": "FarmRPG_Item",
+         "id": 656,
+         "name": "Treat Bag 04",
+         "image": "/img/items/bag_t_03.png",
+         "isHidden": false
+        }
+       },
+       {
+        "quantityMax": 25,
+        "quantityMin": 25,
+        "item": {
+         "__typename": "FarmRPG_Item",
+         "id": 329,
+         "name": "Gift Basket 01",
+         "image": "/img/items/giftbasket.png",
+         "isHidden": false
+        }
+       }
+      ],
+      "cookingRecipeItem": null,
+      "cookingRecipeCookable": null,
+      "locksmithKey": null,
+      "locksmithKeyItems": [],
+      "manualProductions": [
+       {
+        "image": "/img/items/orchard_sm.png",
+        "lineOne": "Orchard",
+        "lineTwo": "Building",
+        "value": "Daily",
+        "sort": 3600
+       }
+      ],
+      "exchangeCenterInputs": [],
+      "exchangeCenterOutputs": [
+       {
+        "lastSeen": "2022-05-21T05:00:00+00:00",
+        "oneshot": true,
+        "inputQuantity": 100,
+        "outputQuantity": 50,
+        "inputItem": {
+         "__typename": "FarmRPG_Item",
+         "id": 108,
+         "name": "Arrowhead",
+         "image": "/img/items/5910.png",
+         "isHidden": false
+        }
+       },
+       {
+        "lastSeen": "2026-12-29T18:00:00+00:00",
+        "oneshot": false,
+        "inputQuantity": 100,
+        "outputQuantity": 50,
+        "inputItem": {
+         "__typename": "FarmRPG_Item",
+         "id": 108,
+         "name": "Arrowhead",
+         "image": "/img/items/5910.png",
+         "isHidden": false
+        }
+       }
+      ],
+      "cardsTrades": [],
+      "towerRewards": [
+       {
+        "level": 321,
+        "itemQuantity": 3210
+       },
+       {
+        "level": 262,
+        "itemQuantity": 2620
+       },
+       {
+        "level": 211,
+        "itemQuantity": 2100
+       }
+      ],
+      "skillLevelRewards": [
+       {
+        "skill": "exploring",
+        "level": 10,
+        "itemQuantity": 5
+       },
+       {
+        "skill": "exploring",
+        "level": 60,
+        "itemQuantity": 100
+       }
+      ],
+      "communityCenterOutputs": [
+       {
+        "date": "2026-08-20",
+        "inputItem": {
+         "__typename": "FarmRPG_Item",
+         "id": 188,
+         "name": "4-leaf Clover",
+         "image": "/img/items/fourleaf.png",
+         "isHidden": false
+        },
+        "inputQuantity": 6813400,
+        "progress": 8904956,
+        "outputQuantity": 100
+       },
+       {
+        "date": "2026-07-31",
+        "inputItem": {
+         "__typename": "FarmRPG_Item",
+         "id": 237,
+         "name": "Axe",
+         "image": "/img/items/5875.png?1",
+         "isHidden": false
+        },
+        "inputQuantity": 3068700,
+        "progress": 6436331,
+        "outputQuantity": 100
+       },
+       {
+        "date": "2026-03-25",
+        "inputItem": {
+         "__typename": "FarmRPG_Item",
+         "id": 40,
+         "name": "Stone",
+         "image": "/img/items/6174.PNG",
+         "isHidden": false
+        },
+        "inputQuantity": 63250600,
+        "progress": 68005352,
+        "outputQuantity": 100
+       }
+      ],
+      "templeRewardItems": [
+       {
+        "id": 1,
+        "quantity": 25,
+        "templeReward": {
+         "inputQuantity": 100,
+         "inputItem": {
+          "__typename": "FarmRPG_Item",
+          "id": 13,
+          "name": "Eggplant",
+          "image": "/img/items/eggplant.png",
+          "isHidden": false
+         }
+        }
+       },
+       {
+        "id": 29,
+        "quantity": 20,
+        "templeReward": {
+         "inputQuantity": 800,
+         "inputItem": {
+          "__typename": "FarmRPG_Item",
+          "id": 48,
+          "name": "Potato",
+          "image": "/img/items/potato.png",
+          "isHidden": false
+         }
+        }
+       },
+       {
+        "id": 6,
+        "quantity": 25,
+        "templeReward": {
+         "inputQuantity": 100,
+         "inputItem": {
+          "__typename": "FarmRPG_Item",
+          "id": 178,
+          "name": "Emberstone",
+          "image": "/img/items/8166.png",
+          "isHidden": false
+         }
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "pageContext": {
+   "id": 44,
+   "name": "Apple"
+  }
+ },
+ "wooden-box": {
+  "data": {
+   "farmrpg": {
+    "items": [
+     {
+      "__typename": "FarmRPG_Item",
+      "id": 37,
+      "name": "Wooden Box",
+      "image": "/img/items/5736.PNG",
+      "isHidden": false,
+      "type": "item",
+      "description": "It is a box made of wood",
+      "manualFishingOnly": false,
+      "canBuy": false,
+      "canMail": true,
+      "canCraft": true,
+      "canCook": false,
+      "canFleaMarket": false,
+      "craftingLevel": 1,
+      "cookingLevel": 1,
+      "buyPrice": 0,
+      "fleaMarketPrice": 0,
+      "fleaMarketRotate": false,
+      "baseYieldMinutes": 0,
+      "locksmithGrabBag": false,
+      "locksmithGold": 0,
+      "requiredForQuests": [
+       {
+        "quantity": 1000,
+        "quest": {
+         "__typename": "FarmRPG_Quest",
+         "id": 3946454,
+         "name": "My Cabbages I",
+         "image": "/img/items/merchant.png",
+         "endDate": null,
+         "isHidden": false
+        }
+       },
+       {
+        "quantity": 150,
+        "quest": {
+         "__typename": "FarmRPG_Quest",
+         "id": 348,
+         "name": "Pet Spider IV",
+         "image": "/img/items/a_034.png",
+         "endDate": null,
+         "isHidden": false
+        }
+       },
+       {
+        "quantity": 50,
+        "quest": {
+         "__typename": "FarmRPG_Quest",
+         "id": 323,
+         "name": "Fishing Tournament VIII",
+         "image": "/img/items/a_028.png",
+         "endDate": null,
+         "isHidden": false
+        }
+       }
+      ],
+      "rewardForQuests": [
+       {
+        "quantity": 1,
+        "quest": {
+         "__typename": "FarmRPG_Quest",
+         "id": 3768372,
+         "name": "Secretly A Society Summons You IX",
+         "image": "/img/items/buddy.png",
+         "endDate": null,
+         "isHidden": false
+        }
+       }
+      ],
+      "petItems": [],
+      "dropRates": [],
+      "dropRatesItems": [],
+      "quizRewards": [],
+      "npcItems": [
+       {
+        "relationship": "loves",
+        "specialXp": null,
+        "npc": {
+         "__typename": "FarmRPG_NPC",
+         "name": "Borgen",
+         "image": "/img/items/borgen.png",
+         "isAvailable": true
+        }
+       },
+       {
+        "relationship": "likes",
+        "specialXp": null,
+        "npc": {
+         "__typename": "FarmRPG_NPC",
+         "name": "Vincent",
+         "image": "/img/items/a_047.png",
+         "isAvailable": true
+        }
+       }
+      ],
+      "npcRewards": [],
+      "passwordItems": [],
+      "wishingWellInputItems": [
+       {
+        "chance": 0.25,
+        "outputItem": {
+         "__typename": "FarmRPG_Item",
+         "id": 1054,
+         "name": "Carved Chicken",
+         "image": "/img/items/carved_chicken.png",
+         "isHidden": false
+        }
+       },
+       {
+        "chance": 0.25,
+        "outputItem": {
+         "__typename": "FarmRPG_Item",
+         "id": 1057,
+         "name": "Carved Fox",
+         "image": "/img/items/carved_fox.png",
+         "isHidden": false
+        }
+       },
+       {
+        "chance": 0.25,
+        "outputItem": {
+         "__typename": "FarmRPG_Item",
+         "id": 252,
+         "name": "Treasure Chest",
+         "image": "/img/items/4917.png",
+         "isHidden": false
+        }
+       }
+      ],
+      "wishingWellOutputItems": [],
+      "recipeItems": [
+       {
+        "quantity": 6,
+        "item": {
+         "__typename": "FarmRPG_Item",
+         "id": 36,
+         "name": "Wooden Plank",
+         "image": "/img/items/5733.PNG",
+         "isHidden": false
+        }
+       },
+       {
+        "quantity": 6,
+        "item": {
+         "__typename": "FarmRPG_Item",
+         "id": 38,
+         "name": "Nails",
+         "image": "/img/items/5860.png",
+         "isHidden": false
+        }
+       }
+      ],
+      "recipeIngredientItems": [
+       {
+        "quantity": 1,
+        "item": {
+         "__typename": "FarmRPG_Item",
+         "id": 1452,
+         "name": "Sugar Cube",
+         "image": "/img/items/sugar_cube.png",
+         "isHidden": false,
+         "cookingLevel": 1,
+         "canCraft": true,
+         "canCook": false
+        }
+       }
+      ],
+      "locksmithItems": [],
+      "locksmithOutputItems": [],
+      "cookingRecipeItem": null,
+      "cookingRecipeCookable": null,
+      "locksmithKey": null,
+      "locksmithKeyItems": [],
+      "manualProductions": [],
+      "exchangeCenterInputs": [],
+      "exchangeCenterOutputs": [],
+      "cardsTrades": [],
+      "towerRewards": [],
+      "skillLevelRewards": [],
+      "communityCenterOutputs": [],
+      "templeRewardItems": []
+     }
+    ]
+   }
+  },
+  "pageContext": {
+   "id": 37,
+   "name": "Wooden Box"
+  }
+ },
+ "wooden-plank": {
+  "data": {
+   "farmrpg": {
+    "items": [
+     {
+      "__typename": "FarmRPG_Item",
+      "id": 36,
+      "name": "Wooden Plank",
+      "image": "/img/items/5733.PNG",
+      "isHidden": false,
+      "type": "item",
+      "description": "Like wood, but in plank form",
+      "manualFishingOnly": false,
+      "canBuy": false,
+      "canMail": false,
+      "canCraft": true,
+      "canCook": false,
+      "canFleaMarket": false,
+      "craftingLevel": 1,
+      "cookingLevel": 1,
+      "buyPrice": 0,
+      "fleaMarketPrice": 0,
+      "fleaMarketRotate": false,
+      "baseYieldMinutes": 0,
+      "locksmithGrabBag": false,
+      "locksmithGold": 0,
+      "requiredForQuests": [
+       {
+        "quantity": 1000,
+        "quest": {
+         "__typename": "FarmRPG_Quest",
+         "id": 899,
+         "name": "Giamics' Jubilee",
+         "image": "/img/items/a_098.png",
+         "endDate": null,
+         "isHidden": false
+        }
+       },
+       {
+        "quantity": 1,
+        "quest": {
+         "__typename": "FarmRPG_Quest",
+         "id": 101,
+         "name": "A Study of Color V",
+         "image": "/img/items/a_034.png",
+         "endDate": null,
+         "isHidden": false
+        }
+       },
+       {
+        "quantity": 2000,
+        "quest": {
+         "__typename": "FarmRPG_Quest",
+         "id": 3958662,
+         "name": "My Cabbages XI",
+         "image": "/img/items/merchant.png",
+         "endDate": null,
+         "isHidden": false
+        }
+       }
+      ],
+      "rewardForQuests": [
+       {
+        "quantity": 50,
+        "quest": {
+         "__typename": "FarmRPG_Quest",
+         "id": 67,
+         "name": "Big Finale",
+         "image": "/img/items/a_098.png",
+         "endDate": null,
+         "isHidden": false
+        }
+       },
+       {
+        "quantity": 25,
+        "quest": {
+         "__typename": "FarmRPG_Quest",
+         "id": 7559273,
+         "name": "One Stop Workshop",
+         "image": "/img/items/a_024.png",
+         "endDate": null,
+         "isHidden": false
+        }
+       },
+       {
+        "quantity": 20,
+        "quest": {
+         "__typename": "FarmRPG_Quest",
+         "id": 7559271,
+         "name": "Broiler Room",
+         "image": "/img/items/a_028h.png",
+         "endDate": null,
+         "isHidden": false
+        }
+       }
+      ],
+      "petItems": [],
+      "dropRates": [],
+      "dropRatesItems": [],
+      "quizRewards": [
+       {
+        "quantity": 25,
+        "score": 90,
+        "quiz": {
+         "__typename": "FarmRPG_Quiz",
+         "name": "Locations 101"
+        }
+       }
+      ],
+      "npcItems": [],
+      "npcRewards": [
+       {
+        "level": 30,
+        "quantity": 100,
+        "npc": {
+         "__typename": "FarmRPG_NPC",
+         "name": "Baba Gec",
+         "image": "/img/items/merchant.png"
+        }
+       }
+      ],
+      "passwordItems": [],
+      "wishingWellInputItems": [],
+      "wishingWellOutputItems": [],
+      "recipeItems": [
+       {
+        "quantity": 4,
+        "item": {
+         "__typename": "FarmRPG_Item",
+         "id": 38,
+         "name": "Nails",
+         "image": "/img/items/5860.png",
+         "isHidden": false
+        }
+       },
+       {
+        "quantity": 4,
+        "item": {
+         "__typename": "FarmRPG_Item",
+         "id": 21,
+         "name": "Board",
+         "image": "/img/items/5885.png",
+         "isHidden": false
+        }
+       }
+      ],
+      "recipeIngredientItems": [
+       {
+        "quantity": 6,
+        "item": {
+         "__typename": "FarmRPG_Item",
+         "id": 37,
+         "name": "Wooden Box",
+         "image": "/img/items/5736.PNG",
+         "isHidden": false,
+         "cookingLevel": 1,
+         "canCraft": true,
+         "canCook": false
+        }
+       },
+       {
+        "quantity": 6,
+        "item": {
+         "__typename": "FarmRPG_Item",
+         "id": 55,
+         "name": "Sturdy Box",
+         "image": "/img/items/5812.PNG",
+         "isHidden": false,
+         "cookingLevel": 1,
+         "canCraft": true,
+         "canCook": false
+        }
+       },
+       {
+        "quantity": 1,
+        "item": {
+         "__typename": "FarmRPG_Item",
+         "id": 167,
+         "name": "Sturdy Shield",
+         "image": "/img/items/5847.png",
+         "isHidden": false,
+         "cookingLevel": 1,
+         "canCraft": true,
+         "canCook": false
+        }
+       }
+      ],
+      "locksmithItems": [],
+      "locksmithOutputItems": [
+       {
+        "quantityMax": 10,
+        "quantityMin": 10,
+        "item": {
+         "__typename": "FarmRPG_Item",
+         "id": 333,
+         "name": "Small Chest 02",
+         "image": "/img/items/4493.png",
+         "isHidden": false
+        }
+       }
+      ],
+      "cookingRecipeItem": null,
+      "cookingRecipeCookable": null,
+      "locksmithKey": null,
+      "locksmithKeyItems": [],
+      "manualProductions": [],
+      "exchangeCenterInputs": [],
+      "exchangeCenterOutputs": [],
+      "cardsTrades": [],
+      "towerRewards": [],
+      "skillLevelRewards": [
+       {
+        "skill": "crafting",
+        "level": 20,
+        "itemQuantity": 25
+       },
+       {
+        "skill": "crafting",
+        "level": 30,
+        "itemQuantity": 75
+       }
+      ],
+      "communityCenterOutputs": [],
+      "templeRewardItems": []
+     }
+    ]
+   }
+  },
+  "pageContext": {
+   "id": 36,
+   "name": "Wooden Plank"
+  }
+ },
+ "nails": {
+  "data": {
+   "farmrpg": {
+    "items": [
+     {
+      "__typename": "FarmRPG_Item",
+      "id": 38,
+      "name": "Nails",
+      "image": "/img/items/5860.png",
+      "isHidden": false,
+      "type": "item",
+      "description": "Thankfully, no chalkboards here",
+      "manualFishingOnly": false,
+      "canBuy": true,
+      "canMail": false,
+      "canCraft": false,
+      "canCook": false,
+      "canFleaMarket": false,
+      "craftingLevel": 1,
+      "cookingLevel": 1,
+      "buyPrice": 1,
+      "fleaMarketPrice": 0,
+      "fleaMarketRotate": false,
+      "baseYieldMinutes": 0,
+      "locksmithGrabBag": false,
+      "locksmithGold": 0,
+      "requiredForQuests": [
+       {
+        "quantity": 9,
+        "quest": {
+         "__typename": "FarmRPG_Quest",
+         "id": 5460898,
+         "name": "Happy Homunculus II",
+         "image": "/img/items/a_098.png",
+         "endDate": "2026-11-01T04:59:59+00:00",
+         "isHidden": false
+        }
+       },
+       {
+        "quantity": 64,
+        "quest": {
+         "__typename": "FarmRPG_Quest",
+         "id": 279,
+         "name": "Parts Unknown VIII",
+         "image": "/img/items/a_047.png",
+         "endDate": null,
+         "isHidden": false
+        }
+       },
+       {
+        "quantity": 250,
+        "quest": {
+         "__typename": "FarmRPG_Quest",
+         "id": 216,
+         "name": "Islands Are Hard To Catch IV",
+         "image": "/img/items/a_048.png",
+         "endDate": null,
+         "isHidden": false
+        }
+       }
+      ],
+      "rewardForQuests": [
+       {
+        "quantity": 1,
+        "quest": {
+         "__typename": "FarmRPG_Quest",
+         "id": 98,
+         "name": "Shark Week I",
+         "image": "/img/items/a_048.png",
+         "endDate": null,
+         "isHidden": false
+        }
+       },
+       {
+        "quantity": 5,
+        "quest": {
+         "__typename": "FarmRPG_Quest",
+         "id": 1,
+         "name": "Fake Fishing I",
+         "image": "/img/items/a_048.png",
+         "endDate": null,
+         "isHidden": false
+        }
+       },
+       {
+        "quantity": 6,
+        "quest": {
+         "__typename": "FarmRPG_Quest",
+         "id": 93,
+         "name": "Welcome to your Farm",
+         "image": "/img/items/a_088.png",
+         "endDate": null,
+         "isHidden": false
+        }
+       }
+      ],
+      "petItems": [],
+      "dropRates": [],
+      "dropRatesItems": [
+       {
+        "rate": 8.973849305738149,
+        "dropRates": {
+         "ironDepot": false,
+         "manualFishing": null,
+         "runecube": false,
+         "frozen": null,
+         "location": {
+          "__typename": "FarmRPG_Location",
+          "name": "Small Cave",
+          "image": "/img/items/cave.png",
+          "type": "explore",
+          "baseDropRate": 0.4
+         },
+         "seed": null
+        }
+       },
+       {
+        "rate": 9.062770013904101,
+        "dropRates": {
+         "ironDepot": false,
+         "manualFishing": null,
+         "runecube": true,
+         "frozen": null,
+         "location": {
+          "__typename": "FarmRPG_Location",
+          "name": "Small Cave",
+          "image": "/img/items/cave.png",
+          "type": "explore",
+          "baseDropRate": 0.4
+         },
+         "seed": null
+        }
+       },
+       {
+        "rate": 25.48585033473177,
+        "dropRates": {
+         "ironDepot": false,
+         "manualFishing": null,
+         "runecube": false,
+         "frozen": null,
+         "location": {
+          "__typename": "FarmRPG_Location",
+          "name": "Santa's Workshop",
+          "image": "/img/items/santa_ws.png",
+          "type": "explore",
+          "baseDropRate": 0.42857143
+         },
+         "seed": null
+        }
+       },
+       {
+        "rate": 26.35964450128086,
+        "dropRates": {
+         "ironDepot": false,
+         "manualFishing": null,
+         "runecube": true,
+         "frozen": null,
+         "location": {
+          "__typename": "FarmRPG_Location",
+          "name": "Santa's Workshop",
+          "image": "/img/items/santa_ws.png",
+          "type": "explore",
+          "baseDropRate": 0.42857143
+         },
+         "seed": null
+        }
+       }
+      ],
+      "quizRewards": [],
+      "npcItems": [],
+      "npcRewards": [],
+      "passwordItems": [
+       {
+        "quantity": 9,
+        "password": {
+         "id": 11,
+         "password": "nin"
+        }
+       }
+      ],
+      "wishingWellInputItems": [],
+      "wishingWellOutputItems": [],
+      "recipeItems": [],
+      "recipeIngredientItems": [
+       {
+        "quantity": 8,
+        "item": {
+         "__typename": "FarmRPG_Item",
+         "id": 736,
+         "name": "Fancy Chair",
+         "image": "/img/items/195.png",
+         "isHidden": false,
+         "cookingLevel": 1,
+         "canCraft": true,
+         "canCook": false
+        }
+       },
+       {
+        "quantity": 6,
+        "item": {
+         "__typename": "FarmRPG_Item",
+         "id": 37,
+         "name": "Wooden Box",
+         "image": "/img/items/5736.PNG",
+         "isHidden": false,
+         "cookingLevel": 1,
+         "canCraft": true,
+         "canCook": false
+        }
+       },
+       {
+        "quantity": 5,
+        "item": {
+         "__typename": "FarmRPG_Item",
+         "id": 628,
+         "name": "Machine Press",
+         "image": "/img/items/press.png",
+         "isHidden": false,
+         "cookingLevel": 1,
+         "canCraft": true,
+         "canCook": false
+        }
+       }
+      ],
+      "locksmithItems": [],
+      "locksmithOutputItems": [
+       {
+        "quantityMax": 8,
+        "quantityMin": 8,
+        "item": {
+         "__typename": "FarmRPG_Item",
+         "id": 888,
+         "name": "Welcome Card",
+         "image": "/img/items/card_welcome.png",
+         "isHidden": false
+        }
+       }
+      ],
+      "cookingRecipeItem": null,
+      "cookingRecipeCookable": null,
+      "locksmithKey": null,
+      "locksmithKeyItems": [],
+      "manualProductions": [
+       {
+        "image": "/img/items/ironworks_sm.png",
+        "lineOne": "Ironworks",
+        "lineTwo": "Building",
+        "value": "3 Minutes",
+        "sort": 3
+       },
+       {
+        "image": "/img/items/store.png",
+        "lineOne": "Iron Depot",
+        "lineTwo": "Perk",
+        "value": "Automatically",
+        "sort": 4
+       }
+      ],
+      "exchangeCenterInputs": [],
+      "exchangeCenterOutputs": [],
+      "cardsTrades": [],
+      "towerRewards": [],
+      "skillLevelRewards": [],
+      "communityCenterOutputs": [],
+      "templeRewardItems": []
+     }
+    ]
+   }
+  },
+  "pageContext": {
+   "id": 38,
+   "name": "Nails"
+  }
+ },
+ "carrot": {
+  "data": {
+   "farmrpg": {
+    "items": [
+     {
+      "__typename": "FarmRPG_Item",
+      "id": 19,
+      "name": "Carrot",
+      "image": "/img/items/8391.PNG",
+      "isHidden": false,
+      "type": "crop",
+      "description": "Rabbit food",
+      "manualFishingOnly": false,
+      "canBuy": false,
+      "canMail": true,
+      "canCraft": false,
+      "canCook": false,
+      "canFleaMarket": false,
+      "craftingLevel": 1,
+      "cookingLevel": 1,
+      "buyPrice": 0,
+      "fleaMarketPrice": 0,
+      "fleaMarketRotate": false,
+      "baseYieldMinutes": 2,
+      "locksmithGrabBag": false,
+      "locksmithGold": 0,
+      "requiredForQuests": [
+       {
+        "quantity": 10,
+        "quest": {
+         "__typename": "FarmRPG_Quest",
+         "id": 195,
+         "name": "50,000 Players!",
+         "image": "/img/items/a_098.png",
+         "endDate": "2021-09-08T04:59:59+00:00",
+         "isHidden": false
+        }
+       },
+       {
+        "quantity": 1,
+        "quest": {
+         "__typename": "FarmRPG_Quest",
+         "id": 736,
+         "name": "Hoptimistic III",
+         "image": "/img/items/npc_bunny1.png",
+         "endDate": null,
+         "isHidden": false
+        }
+       },
+       {
+        "quantity": 10,
+        "quest": {
+         "__typename": "FarmRPG_Quest",
+         "id": 1626138,
+         "name": "Remember To Be Thankful I",
+         "image": "/img/items/a_028.png",
+         "endDate": "2026-12-06T05:59:59+00:00",
+         "isHidden": false
+        }
+       }
+      ],
+      "rewardForQuests": [
+       {
+        "quantity": 100,
+        "quest": {
+         "__typename": "FarmRPG_Quest",
+         "id": 676,
+         "name": "Lost Reindeer IV",
+         "image": "/img/items/lornsanta.png",
+         "endDate": "2027-01-04T05:59:59+00:00",
+         "isHidden": false
+        }
+       },
+       {
+        "quantity": 2000,
+        "quest": {
+         "__typename": "FarmRPG_Quest",
+         "id": 2450220,
+         "name": "Breaking The Ice Even Icier III",
+         "image": "/img/items/captainlogan.png",
+         "endDate": null,
+         "isHidden": false
+        }
+       }
+      ],
+      "petItems": [],
+      "dropRates": [],
+      "dropRatesItems": [
+       {
+        "rate": 1.007542503482772,
+        "dropRates": {
+         "ironDepot": null,
+         "manualFishing": null,
+         "runecube": false,
+         "frozen": null,
+         "location": null,
+         "seed": {
+          "__typename": "FarmRPG_Item",
+          "name": "Carrot Seeds",
+          "image": "/img/items/seeds_carrots.png"
+         }
+        }
+       },
+       {
+        "rate": 1.009434783144135,
+        "dropRates": {
+         "ironDepot": null,
+         "manualFishing": null,
+         "runecube": true,
+         "frozen": null,
+         "location": null,
+         "seed": {
+          "__typename": "FarmRPG_Item",
+          "name": "Carrot Seeds",
+          "image": "/img/items/seeds_carrots.png"
+         }
+        }
+       }
+      ],
+      "quizRewards": [],
+      "npcItems": [
+       {
+        "relationship": "likes",
+        "specialXp": null,
+        "npc": {
+         "__typename": "FarmRPG_NPC",
+         "name": "Charles Horsington III",
+         "image": "/img/items/npc_horse.png",
+         "isAvailable": true
+        }
+       },
+       {
+        "relationship": "likes",
+        "specialXp": null,
+        "npc": {
+         "__typename": "FarmRPG_NPC",
+         "name": "Rosalie",
+         "image": "/img/items/a_098.png",
+         "isAvailable": true
+        }
+       },
+       {
+        "relationship": "loves",
+        "specialXp": null,
+        "npc": {
+         "__typename": "FarmRPG_NPC",
+         "name": "frank",
+         "image": "/img/items/npc_bunny1.png",
+         "isAvailable": true
+        }
+       }
+      ],
+      "npcRewards": [
+       {
+        "level": 10,
+        "quantity": 50,
+        "npc": {
+         "__typename": "FarmRPG_NPC",
+         "name": "Charles Horsington III",
+         "image": "/img/items/npc_horse.png"
+        }
+       }
+      ],
+      "passwordItems": [],
+      "wishingWellInputItems": [],
+      "wishingWellOutputItems": [],
+      "recipeItems": [],
+      "recipeIngredientItems": [
+       {
+        "quantity": 25,
+        "item": {
+         "__typename": "FarmRPG_Item",
+         "id": 1612,
+         "name": "Miner's Delight",
+         "image": "/img/items/632.png",
+         "isHidden": false,
+         "cookingLevel": 20,
+         "canCraft": false,
+         "canCook": true
+        }
+       },
+       {
+        "quantity": 60,
+        "item": {
+         "__typename": "FarmRPG_Item",
+         "id": 634,
+         "name": "Mushroom Stew",
+         "image": "/img/items/mushroomstew.png",
+         "isHidden": false,
+         "cookingLevel": 20,
+         "canCraft": false,
+         "canCook": true
+        }
+       },
+       {
+        "quantity": 50,
+        "item": {
+         "__typename": "FarmRPG_Item",
+         "id": 654,
+         "name": "Neigh",
+         "image": "/img/items/vegsoup4.png",
+         "isHidden": false,
+         "cookingLevel": 30,
+         "canCraft": false,
+         "canCook": true
+        }
+       }
+      ],
+      "locksmithItems": [],
+      "locksmithOutputItems": [
+       {
+        "quantityMax": 60,
+        "quantityMin": 60,
+        "item": {
+         "__typename": "FarmRPG_Item",
+         "id": 433,
+         "name": "Christmas Present 06",
+         "image": "/img/items/7468.png",
+         "isHidden": false
+        }
+       },
+       {
+        "quantityMax": 10,
+        "quantityMin": 1,
+        "item": {
+         "__typename": "FarmRPG_Item",
+         "id": 1652,
+         "name": "White Elephant Bag",
+         "image": "/img/items/white_elephant.png",
+         "isHidden": true
+        }
+       }
+      ],
+      "cookingRecipeItem": null,
+      "cookingRecipeCookable": null,
+      "locksmithKey": null,
+      "locksmithKeyItems": [],
+      "manualProductions": [],
+      "exchangeCenterInputs": [],
+      "exchangeCenterOutputs": [],
+      "cardsTrades": [],
+      "towerRewards": [],
+      "skillLevelRewards": [],
+      "communityCenterOutputs": [],
+      "templeRewardItems": []
+     }
+    ]
+   }
+  },
+  "pageContext": {
+   "id": 19,
+   "name": "Carrot"
+  }
+ },
+ "iron": {
+  "data": {
+   "farmrpg": {
+    "items": [
+     {
+      "__typename": "FarmRPG_Item",
+      "id": 22,
+      "name": "Iron",
+      "image": "/img/items/5779.PNG",
+      "isHidden": false,
+      "type": "item",
+      "description": "A pressing need",
+      "manualFishingOnly": false,
+      "canBuy": true,
+      "canMail": false,
+      "canCraft": false,
+      "canCook": false,
+      "canFleaMarket": false,
+      "craftingLevel": 1,
+      "cookingLevel": 1,
+      "buyPrice": 50,
+      "fleaMarketPrice": 0,
+      "fleaMarketRotate": false,
+      "baseYieldMinutes": 0,
+      "locksmithGrabBag": false,
+      "locksmithGold": 0,
+      "requiredForQuests": [
+       {
+        "quantity": 250,
+        "quest": {
+         "__typename": "FarmRPG_Quest",
+         "id": 178,
+         "name": "Fire Alarm",
+         "image": "/img/items/a_034.png",
+         "endDate": null,
+         "isHidden": false
+        }
+       },
+       {
+        "quantity": 10,
+        "quest": {
+         "__typename": "FarmRPG_Quest",
+         "id": 138,
+         "name": "Return Our Lost Friend III",
+         "image": "/img/items/a_088.png",
+         "endDate": null,
+         "isHidden": false
+        }
+       },
+       {
+        "quantity": 30,
+        "quest": {
+         "__typename": "FarmRPG_Quest",
+         "id": 100,
+         "name": "Of Planks and Cannonballs",
+         "image": "/img/items/buddy.png",
+         "endDate": null,
+         "isHidden": false
+        }
+       }
+      ],
+      "rewardForQuests": [
+       {
+        "quantity": 20,
+        "quest": {
+         "__typename": "FarmRPG_Quest",
+         "id": 476252,
+         "name": "Schoolhouse Rocks I",
+         "image": "/img/items/a_047.png",
+         "endDate": null,
+         "isHidden": false
+        }
+       },
+       {
+        "quantity": 40,
+        "quest": {
+         "__typename": "FarmRPG_Quest",
+         "id": 95,
+         "name": "Lorn's Advice II",
+         "image": "/img/items/a_088.png",
+         "endDate": null,
+         "isHidden": false
+        }
+       },
+       {
+        "quantity": 50,
+        "quest": {
+         "__typename": "FarmRPG_Quest",
+         "id": 266,
+         "name": "Feathers III",
+         "image": "/img/items/feathers.png",
+         "endDate": null,
+         "isHidden": false
+        }
+       }
+      ],
+      "petItems": [
+       {
+        "level": 1,
+        "pet": {
+         "__typename": "FarmRPG_Pet",
+         "name": "Snake",
+         "image": "/img/pets/pet_snake.png"
+        }
+       }
+      ],
+      "dropRates": [],
+      "dropRatesItems": [
+       {
+        "rate": 13.87531934047462,
+        "dropRates": {
+         "ironDepot": false,
+         "manualFishing": null,
+         "runecube": false,
+         "frozen": null,
+         "location": {
+          "__typename": "FarmRPG_Location",
+          "name": "Mount Banon",
+          "image": "/img/items/mountain.png",
+          "type": "explore",
+          "baseDropRate": 0.3333333333333333
+         },
+         "seed": null
+        }
+       },
+       {
+        "rate": 14.884225286244739,
+        "dropRates": {
+         "ironDepot": false,
+         "manualFishing": null,
+         "runecube": true,
+         "frozen": null,
+         "location": {
+          "__typename": "FarmRPG_Location",
+          "name": "Mount Banon",
+          "image": "/img/items/mountain.png",
+          "type": "explore",
+          "baseDropRate": 0.3333333333333333
+         },
+         "seed": null
+        }
+       },
+       {
+        "rate": 17.082179289770814,
+        "dropRates": {
+         "ironDepot": false,
+         "manualFishing": null,
+         "runecube": false,
+         "frozen": null,
+         "location": {
+          "__typename": "FarmRPG_Location",
+          "name": "Cane Pole Ridge",
+          "image": "/img/items/ridge.png",
+          "type": "explore",
+          "baseDropRate": 0.2857142857142857
+         },
+         "seed": null
+        }
+       },
+       {
+        "rate": 17.528564548788705,
+        "dropRates": {
+         "ironDepot": false,
+         "manualFishing": null,
+         "runecube": true,
+         "frozen": null,
+         "location": {
+          "__typename": "FarmRPG_Location",
+          "name": "Cane Pole Ridge",
+          "image": "/img/items/ridge.png",
+          "type": "explore",
+          "baseDropRate": 0.2857142857142857
+         },
+         "seed": null
+        }
+       },
+       {
+        "rate": 25.476631292970588,
+        "dropRates": {
+         "ironDepot": false,
+         "manualFishing": null,
+         "runecube": false,
+         "frozen": null,
+         "location": {
+          "__typename": "FarmRPG_Location",
+          "name": "Santa's Workshop",
+          "image": "/img/items/santa_ws.png",
+          "type": "explore",
+          "baseDropRate": 0.42857143
+         },
+         "seed": null
+        }
+       },
+       {
+        "rate": 26.356908144392584,
+        "dropRates": {
+         "ironDepot": false,
+         "manualFishing": null,
+         "runecube": true,
+         "frozen": null,
+         "location": {
+          "__typename": "FarmRPG_Location",
+          "name": "Santa's Workshop",
+          "image": "/img/items/santa_ws.png",
+          "type": "explore",
+          "baseDropRate": 0.42857143
+         },
+         "seed": null
+        }
+       }
+      ],
+      "quizRewards": [],
+      "npcItems": [],
+      "npcRewards": [],
+      "passwordItems": [],
+      "wishingWellInputItems": [],
+      "wishingWellOutputItems": [],
+      "recipeItems": [],
+      "recipeIngredientItems": [
+       {
+        "quantity": 1,
+        "item": {
+         "__typename": "FarmRPG_Item",
+         "id": 23,
+         "name": "Bucket",
+         "image": "/img/items/8263.PNG?1",
+         "isHidden": false,
+         "cookingLevel": 1,
+         "canCraft": true,
+         "canCook": false
+        }
+       },
+       {
+        "quantity": 10,
+        "item": {
+         "__typename": "FarmRPG_Item",
+         "id": 145,
+         "name": "Steel",
+         "image": "/img/items/6150.png",
+         "isHidden": false,
+         "cookingLevel": 1,
+         "canCraft": true,
+         "canCook": false
+        }
+       },
+       {
+        "quantity": 2,
+        "item": {
+         "__typename": "FarmRPG_Item",
+         "id": 55,
+         "name": "Sturdy Box",
+         "image": "/img/items/5812.PNG",
+         "isHidden": false,
+         "cookingLevel": 1,
+         "canCraft": true,
+         "canCook": false
+        }
+       }
+      ],
+      "locksmithItems": [],
+      "locksmithOutputItems": [
+       {
+        "quantityMax": 8,
+        "quantityMin": 8,
+        "item": {
+         "__typename": "FarmRPG_Item",
+         "id": 888,
+         "name": "Welcome Card",
+         "image": "/img/items/card_welcome.png",
+         "isHidden": false
+        }
+       }
+      ],
+      "cookingRecipeItem": null,
+      "cookingRecipeCookable": null,
+      "locksmithKey": null,
+      "locksmithKeyItems": [],
+      "manualProductions": [
+       {
+        "image": "/img/items/ironworks_sm.png",
+        "lineOne": "Ironworks",
+        "lineTwo": "Building",
+        "value": "3 Minutes",
+        "sort": 3
+       },
+       {
+        "image": "/img/items/store.png",
+        "lineOne": "Iron Depot",
+        "lineTwo": "Perk",
+        "value": "Automatically",
+        "sort": 4
+       }
+      ],
+      "exchangeCenterInputs": [],
+      "exchangeCenterOutputs": [],
+      "cardsTrades": [],
+      "towerRewards": [],
+      "skillLevelRewards": [
+       {
+        "skill": "crafting",
+        "level": 10,
+        "itemQuantity": 50
+       },
+       {
+        "skill": "crafting",
+        "level": 20,
+        "itemQuantity": 100
+       }
+      ],
+      "communityCenterOutputs": [],
+      "templeRewardItems": []
+     }
+    ]
+   }
+  },
+  "pageContext": {
+   "id": 22,
+   "name": "Iron"
+  }
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "data": {
+  "farmrpg": {
+   "quests": [
+    {
+     "__typename": "FarmRPG_Quest",
+     "name": "The Rocket’s Red Glare XI",
+     "image": "/img/items/a_098.png",
+     "npc": "Rosalie",
+     "author": "ThEN Francis hOpkinsOn",
+     "cleanDescription": "Rosalie needs a lot more corn for the refreshments tables. Will you help her get more corn?",
+     "completedCount": 17189,
+     "isHidden": false,
+     "startDate": "2026-07-01T05:00:00+00:00",
+     "endDate": "2026-08-01T04:59:59+00:00",
+     "pred": {
+      "__typename": "FarmRPG_Quest",
+      "id": 43966,
+      "name": "The Rocket’s Red Glare X",
+      "npcImg": "/img/items/a_011.png",
+      "endDate": "2026-08-01T04:59:59+00:00"
+     },
+     "dependentQuests": [
+      {
+       "__typename": "FarmRPG_Quest",
+       "id": 51372,
+       "name": "The Rocket’s Red Glare XII",
+       "npcImg": "/img/items/a_024.png",
+       "endDate": "2026-08-01T04:59:59+00:00"
+      }
+     ],
+     "requiredFarmingLevel": 99,
+     "requiredFishingLevel": 99,
+     "requiredCraftingLevel": 99,
+     "requiredExploringLevel": 99,
+     "requiredCookingLevel": 0,
+     "requiredTowerLevel": 30,
+     "requiredNpc": null,
+     "requiredNpcLevel": 0,
+     "requiredSilver": 0,
+     "requiredItems": [
+      {
+       "item": {
+        "__typename": "FarmRPG_Item",
+        "name": "Corn",
+        "image": "/img/items/8288.png"
+       },
+       "quantity": 2000
+      }
+     ],
+     "rewardSilver": 100000000,
+     "rewardGold": 0,
+     "rewardItems": [
+      {
+       "item": {
+        "__typename": "FarmRPG_Item",
+        "name": "Corn Prize Bag",
+        "image": "/img/items/bagofcorn.png"
+       },
+       "quantity": 1
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pageContext": {
+  "id": 43974,
+  "name": "The Rocket’s Red Glare XI"
+ }
+}

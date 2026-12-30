@@ -21,10 +21,10 @@ export default defineConfig({
       exclude: ['**/*.test.ts', '**/*.d.ts'],
       reporter: ['text', 'json-summary'],
       // A ratchet, not a target: set just under main's coverage (statements
-      // 99.68, lines 100, functions 100, branches 98.55) so it can't quietly
+      // 99.73, lines 100, functions 100, branches 98.73) so it can't quietly
       // fall. Raise these as tests are added, in the same PR; never lower them
       // (see CLAUDE.md).
-      thresholds: { statements: 99.66, lines: 99.9, functions: 99.9, branches: 98.5 },
+      thresholds: { statements: 99.72, lines: 99.9, functions: 99.9, branches: 98.7 },
     },
   },
 });

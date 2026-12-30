@@ -1,0 +1,80 @@
+{
+ "data": {
+  "farmrpg": {
+   "quests": [
+    {
+     "__typename": "FarmRPG_Quest",
+     "id": 1,
+     "name": "Fake Fishing I",
+     "image": "/img/items/a_048.png",
+     "npc": "Thomas",
+     "requiredFarmingLevel": 3,
+     "requiredFishingLevel": 3,
+     "requiredCraftingLevel": 0,
+     "requiredExploringLevel": 0,
+     "requiredCookingLevel": 0,
+     "requiredTowerLevel": 0,
+     "requiredNpc": null,
+     "requiredNpcLevel": 0,
+     "cleanDescription": "Thomas is actually terrible at fishing but wants everybody to think he isn't.  So if you give him some fish, he'll give you some materials you can use to craft things.",
+     "startDate": null,
+     "endDate": null,
+     "isHidden": false,
+     "questlines": [
+      {
+       "questline": {
+        "title": "Fake Fishing"
+       }
+      }
+     ]
+    },
+    {
+     "__typename": "FarmRPG_Quest",
+     "id": 2,
+     "name": "Hot Peppers",
+     "image": "/img/items/a_098.png",
+     "npc": "Rosalie",
+     "requiredFarmingLevel": 1,
+     "requiredFishingLevel": 0,
+     "requiredCraftingLevel": 0,
+     "requiredExploringLevel": 0,
+     "requiredCookingLevel": 0,
+     "requiredTowerLevel": 0,
+     "requiredNpc": null,
+     "requiredNpcLevel": 0,
+     "cleanDescription": "Rosalie is looking for peppers for a special meal.",
+     "startDate": null,
+     "endDate": null,
+     "isHidden": false,
+     "questlines": []
+    },
+    {
+     "__typename": "FarmRPG_Quest",
+     "id": 43974,
+     "name": "The Rocket’s Red Glare XI",
+     "image": "/img/items/a_098.png",
+     "npc": "Rosalie",
+     "requiredFarmingLevel": 99,
+     "requiredFishingLevel": 99,
+     "requiredCraftingLevel": 99,
+     "requiredExploringLevel": 99,
+     "requiredCookingLevel": 0,
+     "requiredTowerLevel": 30,
+     "requiredNpc": null,
+     "requiredNpcLevel": 0,
+     "cleanDescription": "Rosalie needs a lot more corn for the refreshments tables. Will you help her get more corn?",
+     "startDate": "2026-07-01T05:00:00+00:00",
+     "endDate": "2026-08-01T04:59:59+00:00",
+     "isHidden": false,
+     "questlines": [
+      {
+       "questline": {
+        "title": "The Rocket’s Red Glare"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
