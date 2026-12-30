@@ -563,7 +563,8 @@
   "Grab Bag 02": [
     {
       "name": "Small Cave",
-      "type": "explore"
+      "type": "explore",
+      "rate": 864.6
     }
   ],
   "Shiny Beetle": [
@@ -590,7 +591,8 @@
   "Grab Bag 01": [
     {
       "name": "Forest Pond",
-      "type": "fishing"
+      "type": "fishing",
+      "rate": 329.3
     }
   ],
   "Lima Bean": [
@@ -676,7 +678,8 @@
   "Piece 30": [
     {
       "name": "Gary's Crushroom",
-      "type": "explore"
+      "type": "explore",
+      "rate": 12994.4
     }
   ],
   "Candy": [
@@ -783,7 +786,8 @@
   "Raptor Egg": [
     {
       "name": "Whispering Creek",
-      "type": "explore"
+      "type": "explore",
+      "rate": 134024.3
     }
   ],
   "Candy Roll": [
@@ -803,7 +807,8 @@
   "Treat Bag 03": [
     {
       "name": "Haunted House",
-      "type": "explore"
+      "type": "explore",
+      "rate": 1967.4
     }
   ],
   "Medium Chest 02": [
@@ -823,7 +828,8 @@
   "Mystical Chest 02": [
     {
       "name": "Pirate's Cove",
-      "type": "fishing"
+      "type": "fishing",
+      "rate": 11433.8
     }
   ],
   "Milk and Cookies": [
@@ -922,7 +928,8 @@
   "Large Chest 03": [
     {
       "name": "Pirate's Cove",
-      "type": "fishing"
+      "type": "fishing",
+      "rate": 11469.2
     }
   ],
   "Gold Flier": [
@@ -1159,7 +1166,8 @@
   "Treat Bag 01": [
     {
       "name": "Haunted House",
-      "type": "explore"
+      "type": "explore",
+      "rate": 1961.4
     }
   ],
   "Hockey Mask": [
@@ -1179,7 +1187,8 @@
   "Small Chest 02": [
     {
       "name": "Mount Banon",
-      "type": "explore"
+      "type": "explore",
+      "rate": 16914.7
     }
   ],
   "Magna Quartz": [
@@ -1320,7 +1329,8 @@
   "Skeleton Key": [
     {
       "name": "Small Cave",
-      "type": "explore"
+      "type": "explore",
+      "rate": 12687.8
     }
   ],
   "Runestone 13": [
@@ -1415,7 +1425,8 @@
   "Medium Chest 01": [
     {
       "name": "Highland Hills",
-      "type": "explore"
+      "type": "explore",
+      "rate": 37143.7
     }
   ],
   "Runestone 12": [
@@ -1498,7 +1509,8 @@
   "Grab Bag 08": [
     {
       "name": "Glacier Lake",
-      "type": "fishing"
+      "type": "fishing",
+      "rate": 12336.5
     }
   ],
   "Diving Helmet": [
@@ -1532,7 +1544,8 @@
   "Treat Bag 02": [
     {
       "name": "Haunted House",
-      "type": "explore"
+      "type": "explore",
+      "rate": 1966.9
     }
   ],
   "Jellyfish": [
@@ -1993,25 +2006,29 @@
   "Gold Peas": [
     {
       "name": "Farm",
-      "type": "farming"
+      "type": "farming",
+      "manual": true
     }
   ],
   "Gold Carrot": [
     {
       "name": "Farm",
-      "type": "farming"
+      "type": "farming",
+      "manual": true
     }
   ],
   "Gold Cucumber": [
     {
       "name": "Farm",
-      "type": "farming"
+      "type": "farming",
+      "manual": true
     }
   ],
   "Gold Peppers": [
     {
       "name": "Farm",
-      "type": "farming"
+      "type": "farming",
+      "manual": true
     }
   ],
   "Apple Core": [

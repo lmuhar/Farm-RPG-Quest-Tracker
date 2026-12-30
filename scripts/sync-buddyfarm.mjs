@@ -41,6 +41,7 @@ import {
   ITEM_LIST_FIELDS, QUEST_FIELDS, QUEST_LIST_FIELDS, assertFewMissing, assertNoShrink, assertPageShape,
   pageList, parseItemNames, placeholderNames, refreshedItemList,
 } from '../src/data/syncChecks.ts';
+import { staleDataMarkdown, staleLocations, staleRecipes } from '../src/data/staleData.ts';
 
 const DATA = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'data');
 const BASE = 'https://buddy.farm/page-data';
@@ -409,10 +410,19 @@ async function syncItems() {
     }
   }
   console.log(`  recipes: ${recipesAdded} added, ${recipesFixed} corrected`);
+  // Recipes and drop locations are never deleted, so check each one still
+  // exists upstream. Pages for those no quest or recipe needs are fetched
+  // only for this check.
+  const locations = readJson('item-locations.json');
+  const unchecked = [...new Set([...recipes.map(r => r.name), ...Object.keys(locations)])].filter(n => !fetched.has(n));
+  const checkPages = new Map(fetched);
+  (await mapPool(unchecked, fetchItem)).forEach((d, i) => checkPages.set(unchecked[i], d));
+  const pageOf = n => checkPages.get(n);
+  const goneRecipes = staleRecipes(recipes, new Map(recipes.map(r => [r.name, pageOf(r.name) ? isRecipe(pageOf(r.name)) : null])));
+  const upstreamLocations = new Map(Object.keys(locations).map(n => [n, pageOf(n) ? dropLocations(pageOf(n)).map(d => d.name) : null]));
   writeJson('recipes.json', recipes);
   const recipeNames = new Set(recipes.map(r => r.name));
 
-  const locations = readJson('item-locations.json');
   const sources = {};
   const wishingWell = {};
   const now = new Date();
@@ -420,6 +430,18 @@ async function syncItems() {
   const locksmithKnown = new Set(Object.keys(readJson('locksmith-items.json')));
   const petLoot = new Set(readJson('pets.json').flatMap(p => Object.values(p.loot).flat()));
   let added = 0;
+  // Keep hand-curated entries; add buddy.farm locations and attach rates.
+  const mergeDrops = (name, item) => {
+    const drops = dropLocations(item);
+    if (!drops.length) return;
+    const merged = (locations[name] ?? []).map(l => ({ ...l }));
+    for (const d of drops) {
+      const existing = merged.find(l => l.name === d.name);
+      if (existing) existing.rate = d.rate;
+      else { merged.push(d); added++; }
+    }
+    locations[name] = merged;
+  };
   // An item whose page is missing keeps what the last sync found, rather than
   // silently losing its sources (it's listed in the log above).
   const oldSources = readJson('item-sources.json');
@@ -432,17 +454,7 @@ async function syncItems() {
       return;
     }
 
-    // Keep hand-curated entries; add buddy.farm locations and attach rates.
-    const drops = dropLocations(item);
-    if (drops.length) {
-      const merged = (locations[name] ?? []).map(l => ({ ...l }));
-      for (const d of drops) {
-        const existing = merged.find(l => l.name === d.name);
-        if (existing) existing.rate = d.rate;
-        else { merged.push(d); added++; }
-      }
-      locations[name] = merged;
-    }
+    mergeDrops(name, item);
 
     const curated = recipeNames.has(name) || locksmithKnown.has(name) || petLoot.has(name) || !!locations[name]?.length;
     const other = otherSources(item, recipeNames, now, { seeds, locksmithKnown, curated });
@@ -455,6 +467,8 @@ async function syncItems() {
       .sort((a, b) => b.chance - a.chance || a.item.localeCompare(b.item));
     if (wishes.length) wishingWell[name] = wishes;
   });
+  // Items only listed for their drop locations get their rates too.
+  for (const name of unchecked) if (locations[name] && pageOf(name)) mergeDrops(name, pageOf(name));
 
   // Item icons: every item buddy.farm mentions on the fetched pages (the item
   // itself plus drops, recipe parts, rewards…) carries its farmrpg.com image path.
@@ -467,14 +481,14 @@ async function syncItems() {
     }
     Object.values(node).forEach(collectImages);
   };
-  collectImages(pages);
+  collectImages([...checkPages.values()]);
   // Icons for the rest of the items the app shows (masteries, drops, pet loot)
   const extra = new Set([
     ...readJson('masteries.json').map(m => m.name),
     ...Object.keys(locations),
     ...readJson('pets.json').flatMap(p => Object.values(p.loot).flat()),
   ]);
-  const missing = [...extra].filter(n => !images[n] && !fetched.has(n));
+  const missing = [...extra].filter(n => !images[n] && !checkPages.has(n));
   if (missing.length) {
     console.log(`  fetching ${missing.length} more item pages for icons…`);
     collectImages(await mapPool(missing, fetchItem));
@@ -492,6 +506,20 @@ async function syncItems() {
   writeJson('item-locations.json', locations); // new items append, existing order kept
   writeJson('item-sources.json', sortKeys(sources));
   writeJson('wishing-well.json', sortKeys(wishingWell));
+
+  // Never deleted, so reported for a person to check (and in the sync PR).
+  const goneLocations = staleLocations(locations, upstreamLocations);
+  for (const l of goneLocations) {
+    console.warn(l.noPage ? `  ! ${l.item} (at ${l.location}) has no buddy.farm page` : `  ! buddy.farm no longer lists ${l.item} at ${l.location}`);
+  }
+  for (const r of goneRecipes) console.warn(`  ! recipe ${r.name}: ${r.reason} on buddy.farm`);
+  const staleMd = staleDataMarkdown(goneLocations, goneRecipes);
+  if (process.env.GITHUB_OUTPUT && staleMd) {
+    const delim = `EOF_${Date.now()}`;
+    writeFileSync(process.env.GITHUB_OUTPUT, `stale_md<<${delim}\n${staleMd}\n${delim}\n`, { flag: 'a' });
+  }
+  // The run's summary shows it even when nothing changed and no PR opens.
+  if (process.env.GITHUB_STEP_SUMMARY && staleMd) writeFileSync(process.env.GITHUB_STEP_SUMMARY, `${staleMd}\n`, { flag: 'a' });
 }
 
 // ── Tower ───────────────────────────────────────────────────────────────────
