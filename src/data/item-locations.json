@@ -264,12 +264,6 @@
       "rate": 20.8
     }
   ],
-  "Sea Turtle": [
-    {
-      "name": "Emerald Beach",
-      "type": "fishing"
-    }
-  ],
   "Clownfish": [
     {
       "name": "Emerald Beach",
@@ -1311,12 +1305,6 @@
       "name": "Large Island",
       "type": "fishing",
       "rate": 11.8
-    }
-  ],
-  "Heart Necklace Left Piece": [
-    {
-      "name": "Ember Lagoon",
-      "type": "explore"
     }
   ],
   "Dragon Skull": [
@@ -2383,13 +2371,6 @@
       "rate": 13.6
     }
   ],
-  "Pink Jelly": [
-    {
-      "name": "Vast Ocean",
-      "type": "fishing",
-      "rate": 8291.9
-    }
-  ],
   "Pitviper Tail": [
     {
       "name": "Ember Caverns",
@@ -2630,27 +2611,6 @@
       "name": "Sol Grotto",
       "type": "mining",
       "rate": 33.9
-    }
-  ],
-  "Mega Lamprey Shark": [
-    {
-      "name": "Pirate's Cove",
-      "type": "fishing",
-      "rate": 970.8
-    }
-  ],
-  "Purple Ghost Crab": [
-    {
-      "name": "Lake Minerva",
-      "type": "fishing",
-      "rate": 3430.2
-    }
-  ],
-  "Pearl Berries": [
-    {
-      "name": "Small Spring",
-      "type": "explore",
-      "rate": 29276.9
     }
   ],
   "Magmastone": [

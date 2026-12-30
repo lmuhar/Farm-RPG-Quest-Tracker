@@ -15,13 +15,17 @@ import { itemLocations, sourceHint } from './itemSources';
 import { parseItemNames } from './syncChecks';
 
 // None of these have a source on buddy.farm (checked 30 Dec 2026), and Red
-// Rocket has no buddy.farm page at all. Fill them in by hand (RARE_ITEMS in
+// Rocket has no buddy.farm page at all. Mega Lamprey Shark, Pink Jelly, Purple
+// Ghost Crab, Sea Turtle and Spooky Scarecrow are event items whose drop
+// locations or recipes buddy.farm dropped (removed 30 Dec 2026); the sync adds
+// them back once it lists them again. Fill the rest in by hand (RARE_ITEMS in
 // bottlenecks.ts) once the in-game source is known.
 const KNOWN_GAPS = [
   'Adventure Buddy Doll', 'Ancient Treasure Belt', 'Bessi Gan Belt', 'Blueberries', 'Cherries',
   'Cursed Effigy Body', 'Cursed Effigy Head', 'Fuzzy Trout', 'Glass Gem Corn', 'Gold Feed',
   'Inferno Pepper', 'Jester Buddy Doll', 'Lucky Bacon', 'Lucky Corn', 'Lucky Eggs', 'Lucky Potato',
-  'Lucky Trout', 'Molasses', 'Pear', 'Red Diamond Fish', 'Red Rocket', 'Slime Buddy Doll',
+  'Lucky Trout', 'Mega Lamprey Shark', 'Molasses', 'Pear', 'Pink Jelly', 'Purple Ghost Crab',
+  'Red Diamond Fish', 'Red Rocket', 'Sea Turtle', 'Slime Buddy Doll', 'Spooky Scarecrow',
   'Strawberry Good Goods', 'Twilight Squid', 'Unicorn Shell', 'White Sugar',
 ];
 

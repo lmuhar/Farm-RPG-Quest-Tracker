@@ -6127,6 +6127,12 @@
       "label": "Community Center: 500,000 Valentines Card goal (×25, Feb 2022)"
     }
   ],
+  "Heart Necklace Left Piece": [
+    {
+      "type": "quest",
+      "label": "Event quest reward: TRU3 70V3 II (×130, ended Mar 2026)"
+    }
+  ],
   "Heart Necklace Right Piece": [
     {
       "type": "quest",
@@ -12759,6 +12765,20 @@
     {
       "type": "password",
       "label": "Password \"haunted house\" (×10)"
+    }
+  ],
+  "Witch's Brew": [
+    {
+      "type": "quest",
+      "label": "Event quest reward: frank's pranks IX (×5, ended Nov 2026)"
+    },
+    {
+      "type": "quest",
+      "label": "Event quest reward: Let’s Do The Time Warp III (×1, ended Nov 2026)"
+    },
+    {
+      "type": "quest",
+      "label": "Event quest reward: Which Wizard Hats And Which Witch Hats V (×1, ended Nov 2026)"
     }
   ],
   "Witch's Broom": [
