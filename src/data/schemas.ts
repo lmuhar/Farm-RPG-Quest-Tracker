@@ -88,6 +88,7 @@ export const itemSourcesSchema = byItem(
     type: z.enum([
       'shop', 'craft', 'farming', 'production', 'npc', 'wishing-well', 'temple',
       'exchange', 'skill', 'quiz', 'password', 'cards', 'quest',
+      'tower', 'community-center', 'locksmith',
     ]),
     label: name,
   }),
