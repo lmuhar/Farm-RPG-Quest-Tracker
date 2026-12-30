@@ -18,11 +18,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      # 24, not 20 like CI: the sync script imports src/data/*.ts with Node's
+      # type stripping (22.18+)
       - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
 
+      - run: npm ci
+
+      # Fails the run (no PR) when buddy.farm's data looks broken: see the
+      # header of scripts/sync-buddyfarm.mjs
       - name: Sync from buddy.farm
         id: sync
         run: node scripts/sync-buddyfarm.mjs
@@ -39,10 +45,10 @@ jobs:
           fi
 
       # PRs opened with GITHUB_TOKEN don't trigger the CI workflow, so build here
-      - name: Build
+      - name: Test game data and build
         if: steps.diff.outputs.changed == 'true'
         run: |
-          npm ci
+          npx vitest run src/data
           npm run build
           npm run build:server
 

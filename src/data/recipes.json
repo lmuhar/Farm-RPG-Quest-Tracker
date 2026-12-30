@@ -3540,15 +3540,23 @@
     "name": "Valve",
     "ingredients": [
       {
-        "item": "Steel",
-        "quantity": 1
-      },
-      {
         "item": "Cogwheel",
         "quantity": 1
       },
       {
+        "item": "Red Dye",
+        "quantity": 1
+      },
+      {
+        "item": "Steel",
+        "quantity": 1
+      },
+      {
         "item": "Hammer",
+        "quantity": 1
+      },
+      {
+        "item": "Broken Pipe",
         "quantity": 1
       }
     ]

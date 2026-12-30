@@ -3313,6 +3313,7 @@
     "craftingLv": 0,
     "exploringLv": 15,
     "miningLv": 0,
+    "prereqId": "193",
     "description": "*poof*\n<br>\nIn a shower of feathers, Star appears in your home both unannounced and uninvited and tips his hat to you.  He looks as usual, just slightly more aggravated than you remember.\n<br>\n\"Lemons! Lemons! LEMONS! They're so tart and tart and... tart and... UNINTERESTING! I can't stand them! When life gives you lemons, make life take the lemons back!  We should get oranges instead!  Don't you agree? Well, no matter, because I do. Let me show you this spell I've been working on...\"\n<br>\nStar holds his hands out to you expectantly."
   },
   {
@@ -4102,6 +4103,7 @@
     "craftingLv": 32,
     "exploringLv": 30,
     "miningLv": 0,
+    "prereqId": "247",
     "description": "Buddy has gotten Charles Horsington III to come see him at his cave.  You are absolutely stunned to see what Buddy has created.  There is a carousel, complete with horses, chariots with shields adorning them, all decorated with the colorful additions you have spent so long acquiring for Buddy.  Sitting on one of the horses, in what you can only assume must be mildly painful for his back, is Charles Horsington III.  He has the biggest grin you have ever seen on a horse (not that you’re sure you’ve ever seen a horse grin before), and he appears to be having the time of his life.  You ask Buddy how in the world the carousel is spinning, and he shows you the trench he dug with the tools you brought him.  Water is flowing down the trench, and making the carousel turn.  Buddy seems to be happy to have given Charles a fun ride to play on.  He offers you a pile of coins, if you can bring something to carry it all in."
   },
   {
@@ -26007,6 +26009,8 @@
     "craftingLv": 0,
     "exploringLv": 0,
     "miningLv": 0,
+    "towerLv": 199,
+    "prereqId": "1420198",
     "description": "In a sound all too familiar, feathers shower your floor and Star Meerif appears, sitting on a fancy chair, face impassive and unreadable.<br><br>\n\n“Greetings {player}, it has been a while.  I’ve missed our interactions quite a lot, and despite appearances, I’m quite fond of both your help and your tenacity.  I’ve run into a problem and I’m looking to you for help.”<br><br>\n\nStar stands up and begins pacing while looking thoughtfully towards you every few moments.<br><br>  \n\n“Can I tell you a secret? You see, magic is funny.  My mentor used to tell me that magic was ten percent luck, twenty percent skill, fifteen percent concentrated power of will, five percent pleasure, and sixty percent unexplained.  Obviously it’s more complicated than that, but the reality is sometimes you need real effort to power magic.  It’s not just about specific coloration or gems, but their transmatrical energy is absolutely an important part of a spell's efficacy.  Modern magical theory really struggles to explain the antimatter resonances between aligning matrices and aligning the energy investiture that is passed from naturally occurring sources of cranial application.  In “T’rah: A History,” there have been several notable wizards who started the study of investiture of non-matter energy, mainly Dansernos in 223 and Byrer in 447…”<br><br>\n\nYou begin to nod off as Star continues in detail about T’rah and magical theory.  Deciding enough is enough, you step away to cook some breakfast as Star continues on, pacing the entire time.<br><br>\n\n“{player}, I’m stuck!  I need help!  I…we…won that treasure map in exciting fashion.  No one ever considered hiding so many flags on a planeshifted dimensional warp between light and dark, but even now I’ve no idea what the map <i>means</i>!”<br><br>\n\nStar produces an identical copy of your treasure map and guffaws as you produce the same map. <br><br>\n\n“Oh, I made a copy, sorry.  Anyways, let me sum up the problem.  There’s a magical energy hidden in this map but I need to match it’s transmatrical energy and I realized there is so much effort put into this map I can’t possibly do it alone.  I was hoping you could help me match the emanations of investment from the map and we could find the treasure together.  I’ve been working on this so long that I will do my best to reward you in excess of the time and energy you’ve spent here, afterall it’s been almost an entire branch I’ve spent on this problem!”<br><br>\n\nStar hands you a list of items and you quickly realize he was not kidding about the amount of work this was going to take."
   },
   {
@@ -26024,6 +26028,8 @@
     "craftingLv": 0,
     "exploringLv": 0,
     "miningLv": 0,
+    "towerLv": 199,
+    "prereqId": "4133695",
     "description": "Star takes all of the things you’ve brought him and moves them into unique piles.  He mutters some words and the space around the items begins to shimmer. You watch as one by one each pile contracts and warps the space around it.  Blinking your eyes, the sight makes you feel a little woozy and after a moment, only a handful of treasure chests remain on the ground.  “The old Chest of Holding trick, learned this one from a book, but the subpixel alignment was tricky…”  He pauses a moment before looking at you, “Well, guess we’ll have to take these back by hand.  Next time we’ll add feathers to the mix and speed up the lattice transference.  And I just love featherfall.”<br><br>\n\nStar’s tower is as majestic as it is plain and uniquely magical.  Surfaces glitter in the light, and there is a seam in the middle from the damage Geist inflicted to the tower in the past, but that only seems to add to the mystique and beauty of the building.  Crystal parapets reflect sunlight, glittering rooftops shimmer in extraordinary ways reacting to unseen inputs, a direct contrast to the staid concrete walls and windows.  You are directed towards the basement and with each step you descend, the walls widen until you reach a room that is clearly bigger than the entirety of the base of the tower, which your brain struggles to rationalize.<br><br>\n\nStar arranges the treasure chests in a circle and with a wave of his hand, they empty their contents, a rush of power and air sweeping by you as all the items expand back to their previous sizes.  Star stands in the middle of the room, the treasure map laid before him, a single ring from each of the rings you brought to him plucked from the pile, and a double inset ring in the middle.  <br><br>\n\nHe stretches his arms forth and you can sense a tingle in the back of your mind.  The magical energy in the basement is palpable, as invisible runes suddenly come to life, lining the walls in a dazzling display of color.  <br><br>\n\nAs quickly as it begins, the runes fade, and a single speck of light falls from between Star’s outstretched arms, and lands on the map, causing a flare of color.<br><br>\n\nStar laughs with glee at the sight.  “I knew it! The transference of rarity, effort and talent all combined to help power this spell of finding!  {player}, we need more! More! I think we need to adjust the expenditure slightly, so I’ve made some modifications to your list.  Hopefully we’ll get a clearer picture of what that map is hiding next time.  Oh, and, thanks {player}.”"
   },
   {
@@ -26041,6 +26047,8 @@
     "craftingLv": 0,
     "exploringLv": 0,
     "miningLv": 0,
+    "towerLv": 199,
+    "prereqId": "4133735",
     "description": "You return to your home, and Star greets you warmly.  As he gathers your materials in a similar fashion to before, he spreads the feathers around the outer bounds of the items. “A circle is a powerful tool in the hands of a skilled practitioner.”  He motions you to step into the circle and Star pulls a staff out of thin air and begins to speak. <br><br>\n\n“This is gonna be a little wild.  <i>TEL-”</i><br><br>\n\nThe world rushes around you and you feel as though you’re being pulled into a tiny string.  The world elongates around you as shapes and colors rush past you, distorted and wonderful and awful all at the same time.<br><br>\n\n<i>“EDORUS!”</i><br><br>\n\nAs suddenly as it begins, you find yourself in the basement of Star’s tower. <br><br>\n\n“What a rush!  I’ve never done a side-along with a non-magic user before, it worked out well!  Now you know why I love that spell so much!”<br><br>\n\nYou nod tentatively as you try to regain your senses and composure.<br><br>  \n\n“Anyways, let’s do a little more power transference with a hint of finding magic this time, shall we?”<br><br>\n\nStar arranges the myriad of items once again and casts his spell.  You see another flicker of light falling from Star’s hands to the map, this time revealing a small line.  <br><br>\n\nStar whoops with glee and immediately hands you another list. <br><br> \n\nHe smiles, “I’d say we’re about 50% of the way there, and I’m so very grateful for your help!  I promise to etch your name into the hall of findings once we’re done.”"
   },
   {
@@ -26058,6 +26066,8 @@
     "craftingLv": 0,
     "exploringLv": 0,
     "miningLv": 0,
+    "towerLv": 199,
+    "prereqId": "4133739",
     "description": "You follow the same process as last time.  \n\nOn your second teleportation trip, you swear you see a reflection of yourself as you are stretched and smashed. \n\nThe treasure map gleams a little brighter after the spell and Star addresses you frankly.<br><br>\n\n“So, I’ve definitely underestimated the amount of effort and investitudiny this spell is going to take.  We’ll need to crank up some more rare items and have some lowered expectation for effort versus rewards for a bit. I, however, am grateful for your help and hope to reward you for your effort more cleanly than this spell is doing.  And who knows what we’ll find at the end of this map.”<br><br>\n\nYou get the odd feeling something isn’t quite right.  When have you ever seen a spell from Star ever take this much…work?"
   },
   {
@@ -26075,6 +26085,8 @@
     "craftingLv": 0,
     "exploringLv": 0,
     "miningLv": 0,
+    "towerLv": 199,
+    "prereqId": "4133740",
     "description": "You continue to follow the process as Star has laid out.  He’s been surprisingly patient and calm throughout this process, but it definitely feels like slow and steady progress, as opposed to some of his other magical efforts, which have been more…immediate.  <br><br>Still, you press on, curious about the end of the map, and because Star seems ever the more grateful after every trip."
   },
   {
@@ -26092,6 +26104,8 @@
     "craftingLv": 0,
     "exploringLv": 0,
     "miningLv": 0,
+    "towerLv": 199,
+    "prereqId": "4133741",
     "description": "“I’ve been doing some research into another ancient wizard, from the 100’s - Adonihs - who studied the breakdown of magical effects more extensively.  He mentions that magic is somehow written as an image in the mind, as much as it is the items we use, or the words we project.  Adonihs was more than a wizard, he was a wordsmith.  Truly ahead of his time in so many areas…”<br><br>\n\nStar breaks off his reverie as you finish arranging your latest return of items.  <br><br>\n\n“Oh yes, {player}, I feel we are closer, ever closer.  I even feel a little bad about using those Langstaff Flags or whatever for our game, but I never dreamt we’d be on the precipice of discovering something so new in our lifetime.  So much knowledge has been lost, I can only piece together so much…if only I could dilate time and stuff myself in a pocket dimension for a few millenia.  Maybe that would work with a pinch of light and dark?”<br><br>\n\nAgain Star’s rambling has him looking past you with the distant glare of someone lost in thought.  You cough gently and Star is roused from his thoughts.  <br><br>\n\n“Well, let’s get this underway shall we?  No time like now!  That’s why it’s called the present, am I right?”  <br><br>\n\nHe chortles to himself, and after the spell, a clear line emerges on the map.  You recognize some of the landscape, it seems to be a depiction of a pre-Redbrook time, somewhere to the west.<br><br>\n\nStar hands over your reward, and you head out with another list."
   },
   {
@@ -26109,6 +26123,8 @@
     "craftingLv": 0,
     "exploringLv": 0,
     "miningLv": 0,
+    "towerLv": 199,
+    "prereqId": "4133742",
     "description": "Returning to Star’s tower, you find the basement worse for wear.  Treasure chests and various trinkets in states of disrepair are strewn across the floor.  You see sparkles of jewels twinkling off of firelight in the walls.  Stepping closer, you realize these are rings in various states of destruction embedded in the walls.  <br><br>\n\nAs you survey the room more closely, you see a hooded figure laying in the middle - Star!  Dodging the debris, you rush towards him as he stiffly sits up.  Relieved, he looks up to you, “Well, that didn’t work…”<br><br>\n\nHe looks around the basement and looks to you with an apologetic smile, “I tried a shortcut, but now I’ve set us back to the beginning.  We’re going to have to start this whole process over again.  It turns out metaphysical creations metastasize inverted energetic positrons to deconstruct invection properties quite poorly.”<br><br>\n\nHe waves his hand and a list generates for you.  You feel bad for him and wonder what shortcut he was envisioning and how it could have such disastrous consequences for the both of you."
   },
   {
@@ -26126,6 +26142,8 @@
     "craftingLv": 0,
     "exploringLv": 0,
     "miningLv": 0,
+    "towerLv": 199,
+    "prereqId": "4133743",
     "description": "You return to Star’s tower and head into the basement.  It has been cleaned up entirely, with the map sitting in the middle of the room.  It glows slightly, and you can see the familiar topography of your region, but something strikes you as off about the whole view.  It feels…skewed as if done from memory.  Inspecting the map for a few moments longer, you realize Star has not visited you yet and you head up into his tower, finding him sitting dejected in his sitting room.<br><br>\n\nHe gives you a half-hearted wave.  The sitting room is a luxurious purple and green.  The sofa is a material you’ve never seen before, and various pictures adorn the walls.  They shift in the light and glimmer softly.  After a moment, Star stands and addresses you, “I’m sorry, {player}, in my haste for discovering what this map said, I tried using a form of transmutation to shortcut the items required, but instead of supercharging this spell of clarification, it actually absorbed some of the magic in an exvestitation like I’ve never seen before.”  He sighs, and offers you an orange juice before shuffling off to the basement.  “Really, I am sorry, but your help still means the world to me.  Oh and, don’t tell Rosalie about this, would you?”<br><br>\n\nYou follow him to the basement, feeling rejuvenated by his orange juice and candor.  <br><br>\n\nItems piled around, Star begins to cast the spell again and halfway through his motions he stops.  “Great Scott!  That’s it!”  <br><br>\n\nHe stops and moves the rings into a new pattern and looks to you excitedly, “I know how to speed this up, it’s…temporally related somehow!  This map doesn’t exist where it should!  No wonder it was taking so much juice, it’s not from now!”<br><br>\n\nWaving his hands, he hands you a list as he mutters to himself about realigning the future and past according to the tomes of Thafeproc the Wise, using Ylberian methods combined with Romuskan gravitronic coupling."
   },
   {
@@ -26143,6 +26161,8 @@
     "craftingLv": 0,
     "exploringLv": 0,
     "miningLv": 0,
+    "towerLv": 199,
+    "prereqId": "4133747",
     "description": "As you arrive in Star’s tower basement, he stands in the center and greets you with open arms. \n\n“{player}, can you feel it?  Now that I’ve figured out the trick, it’s all working so marvelously.  I’ve even marked off Tuesday, Wednesday, <i>and</i> Sunday from the equatorial denomination of enervescence! I think now we can be done in just two more quick requests.  Progress is not lost,  you know what they always say, ‘You have to break several cartons of eggs to make a hickory omelette!’  Well at least that’s what Mariya told me once.  Anyways, I’ve got to work on this spell some more.  There’s a misalignment between how many Leaves and Branches I’m channeling in the 87th chakramma.”<br><br>\n\nHe waves his hand and another list appears in your hands.  This one is titled, <br><br>“NO SERIOUSLY ONLY ONE MORE AFTER THIS.”"
   },
   {
@@ -26160,6 +26180,8 @@
     "craftingLv": 0,
     "exploringLv": 0,
     "miningLv": 0,
+    "towerLv": 199,
+    "prereqId": "4133751",
     "description": "Star is positively brimming with excitement as you finish bringing in the last of the items.<br><br>\n\n“{player}, are you familiar with time?  The construct is so fascinating.  Ever heard of a wormhole?  A diagetical explanation of apocryphal Merfi paradoxical analogies with lack of evidence wrapped in sheep’s clothing?  Feh!  I tell you the truth, now that I understand. <i>This map is not from here.</i>  It positively radiates magic that is impossible.  It’s so familiar and yet so…mysterious.  The secret was feathers. And strangely…a few lemons.”<br><br>\n\nHe waves his hand and a list materializes in your hands.  <br><br>\n\n“If my calculations are correct, and I’m a wizard, not a mathematician, this is the last thing we’ll need.  See you soon, {player}, and all will be explained!<br><br>\n\n…I hope.”"
   },
   {
@@ -26543,6 +26565,8 @@
     "craftingLv": 0,
     "exploringLv": 0,
     "miningLv": 0,
+    "towerLv": 199,
+    "prereqId": "4133752",
     "description": "Star takes the organized items and arranges them in a precise manner you don’t fully understand.  Each item is placed even more delicately than usual - Star’s intensity is in full display as your anticipation for the spell’s conclusion builds, hoping against hope this was your last request and he can proceed.  <br><br>\n\nFinally, when all is said and done, you see a look of disgust on Star’s face as he places the lemon directly on top of the map.  “What I wouldn’t give for some gloves and an incineration facility.”<br><br>\n\nStar stands back, and begins to raise his arms. For a moment, nothing happens.  You see a look of strain on Star’s face and finally a spark coalesces into a dazzling pulsating pinpoint of light from between his outstretched hand and falls gently towards the map.  <br><br>\n\nAs the pinpoint of light descends towards the map, it begins to get brighter and brighter until you are forced to avert your eyes and a sound like a rushing tornado hits you - from across the room Star cries out and a rush of wind and energy envelops you as your vision grows dark."
   },
   {
@@ -26560,6 +26584,8 @@
     "craftingLv": 0,
     "exploringLv": 0,
     "miningLv": 0,
+    "towerLv": 199,
+    "prereqId": "4388089",
     "description": "When you regain consciousness - you are in unfamiliar confines.  The room is well lit with glowing balls of light that hang from the ceiling, not unlike some of the technology you recognize as Romuskan.  Sitting up, you find yourself in a room covered with books in various states of age and dust while unfamiliar markings cover the floor.  There are two banners hanging on each side of the wall with a symbol that you do not recognize, and Star seems to be leafing through books.  The bookshelves are made of a material you do not recognize, and you notice there seems to be no doors or windows in the room at all.  <br><br>\n\nA small desk sits at the middle of the room, with a bed and several chairs haphazardly placed to allow easy access to all the shelves.<br><br> \n\n“ACCESS GRANTED. WELCOME SON OF MEERIF.  THE ARCHIVE HAS BEEN ATTUNED.”<br><br>\n\nYou bolt upright - this is a voice you recognize from your first trip to the Romuskan castle.  Star seems unconcerned however, and you notice his hand is placed on a piece of metal and glass that retracts into the ground after a moment.  <br><br>\n\nStar looks back to you and smiles grimly.  “Well, we found it.  The anchor was a lemon. I will have to spend more time learning here, but this seems to be the vault of my ancestors and many more ancient wizards - I don’t know how it got here, or how the map lead me here, but there seems to be a reason I’m here, and it’s thanks to your help and persistence I’ve arrived here.  On the walls sits a treasured family heirloom, the Meerif crest.  I want to give this to you as thanks, {player}.  I will send you home for now, but I will need to learn more about this place.  I’m truly grateful to your help, but let’s keep this to ourselves for now, eh?”<br><br>\n\nStar throws a handful of feathers over you and that unfamiliar sensation of being pushed and pulled into a thousand different directions overwhelms you, and that strange sense of seeing yourself in a mirror overtakes you before suddenly you’re once again in your home.<br><br>\n\nYou're left to wonder what exactly just happened.  The memory of the Romuskan voice and the experience of teleportation combine to leave a shiver down your spine.  Maybe tomorrow you'll get to farm in peace..."
   },
   {
@@ -27333,6 +27359,8 @@
     "craftingLv": 99,
     "exploringLv": 99,
     "miningLv": 0,
+    "towerLv": 199,
+    "prereqId": "5434121",
     "description": "Potatoes and steaks served as a main course, the brothers quickly fall into a conversational pattern that can only be describe as tense, but friendly.  Their topics are far and varied, but almost completely superficial in nature until Borgen begins to slowly describe his travels. <br><br>\n\n“You see, at first I thought this area was quite droll, but the forest behind our dear {player}’s house was so charming, I found all manner of delightful things, collectibles, valuables, and the like.  I may have even spent a little time fishing in the pond.  {player} can tell you!  Stones! They’re Redbrook’s notary, I bet they’ll confirm all of my claims!”<br><br>\n\nIt's unclear why he's talking about such common areas of Redbrook, but you realize it's your duty as a notary to help confirm these things and keep the claims honest between the brothers.  There's a level of braggadocio that you find concerning in his words, even as the description is quite calm."
   },
   {
@@ -27350,6 +27378,8 @@
     "craftingLv": 99,
     "exploringLv": 99,
     "miningLv": 0,
+    "towerLv": 199,
+    "prereqId": "5434065",
     "description": "Returning from your notarial duties, you step back into the room and quickly realize that Holger's nervousness has melted away in the presence of Borgen.  And yet...a hint of some unrest is still plain on his face.  <br><br>\n\nHolger looks over the notarized list, “Aye, {player}’s forest has always been a great place to explore, but me?  I’ve been all over. Have you been to the small pond, or even the small cave?  I found these glorious old things. I’ve even been debating adding these masks and cogwheels to my new venture… {player} can show you what they are.  As for my venture...\"<br><br>\n\nHolger trails off looking thoughtful after he hands you the list.  You set about looking for the items noted while the two men dine in peace."
   },
   {
@@ -27367,6 +27397,8 @@
     "craftingLv": 99,
     "exploringLv": 99,
     "miningLv": 0,
+    "towerLv": 199,
+    "prereqId": "5434066",
     "description": "Borgen stands up, first looking indignant, but with a throaty laugh and back slap he leads Holger into your living room.  They both light up pipes together and take a moment before Borgen speaks up.<br><br> \n\n“Brother, there is change coming to our lands, and we’ve got to be ready to meet it head on. The reemergence of wizards, the unrest in Bahltruvia, that business with 'Alghavaz', I’ve been preparing, slowly.  Those coins hold a significance you don’t yet understand.” <br><br>  \n\nHe flips a singular coin into the air, it glints in the light of your home before his hand reaches up almost too quickly to see, grabbing it from midair - as he opens his palm, the coin is gone completely.  <br><br> \n\n“Your venture though, it sounds…interesting.  Perhaps we should explore it together?  I’d like to show you some rarities I picked up from various places around greater Redbrook and even passing into the great Romuskan desert.  Those wastes are no place for sane men.”<br><br> \n\nHolger studies Borgen intently as Borgen hands you another list to verify and notarize."
   },
   {
@@ -27384,6 +27416,8 @@
     "craftingLv": 99,
     "exploringLv": 99,
     "miningLv": 0,
+    "towerLv": 199,
+    "prereqId": "5434067",
     "description": "The list passes from Borgen to you to Holger, and Holger studies it for a moment with a furrowed brow.<br><br>\n\n“It seems, it seems we are on similar paths indeed, my good brother.  Your efforts and observations of our world have not been in vain. I’ve also noticed we could be in need of some support in the fair town of Redbrook in the coming years, so I’ve come up with an alternative solution, inspired by you actually. Using my standard operating accumulated profit system, I’ve discovered a way to help generate what we need and incentivize our good friend at the same time…”<br><br>\n\n\nIn a moment, you realize Holger has the self-same determined look of mischievousness and intensity as his brother.  It’s at once encouraging and terrifying.  You wonder if you’ve misjudged the man based on his love of potatoes for all these years.<br><br>\n\n\n“You see, my search yielded results in the Misty Forest - the amber there, it reminded me of one of your belts, and it was there I found the basis for my future idea!”<br><br>\n\n\nHolger hands you another list to notarize."
   },
   {
@@ -27401,6 +27435,8 @@
     "craftingLv": 99,
     "exploringLv": 99,
     "miningLv": 0,
+    "towerLv": 199,
+    "prereqId": "5434068",
     "description": "As you notarize the list and pass it back to Borgen, their conversation continues, almost as if you aren’t there.<br><br>\n\n“Ah yes, belt number 42?\"<br><br>\n\nBorgen trails off, lost deep in thought for a moment.  He effortlessly threads a coin between his fingers while he’s thinking.  The absentmindedness of the gesture is astounding, his dexterity is akin to magic by your eyes.<br><br>\n\nHe continues, almost to himself, \"What could you possibly do with amber?  What madness are you brewing Holger?  The world has enough turmoil as it is without having two irresponsible members of the family... one of us has to look out for all of us...\"<br><br>\n\nBorgen flips the old coin to his other hand, the subconscious motions are at once a delight and mystifying.  <br><br>\nHolger gives a start at this final declaration but Borgen continues on once more.<br><br>\n\n“Well, I’ve gone a few other places, perhaps this madness can be stopped. Perhaps you’d be interested to see the specimens I’ve uncovered in the canyons and the strange magic in the rivers?  It couldn’t hurt.  And could be a lot safer...”<br><br>\n\nBorgen hands you a list and you head off to once again verify his claims, just to be sure.  It’s a notaries job, after all."
   },
   {
@@ -27418,6 +27454,8 @@
     "craftingLv": 99,
     "exploringLv": 99,
     "miningLv": 0,
+    "towerLv": 199,
+    "prereqId": "5434069",
     "description": "Holger takes the list and smiles grimly. <br><br>\n\n“Oh brother, these, they won’t do at all.  And what in stars and stone is belt 42?  No no no, magic is useless to me, I’m a simple man with a simple plan.  These bugs might make a good snack though…”<br><br>\n\nHolger trails off and he looks hungrily towards your pantry.  More and more, Holger begins to seem a different person in your eyes.  He is craftier and more instinctive than you have previously observed.  Maybe he’s always been this way, or maybe Borgen brings it out of him, you’re not quite sure.<br><br>\n\n“Well, I thought dragons were the answer, but the Mountain was as fruitless as ever.  The skulls of some long forgotten war are littered there though, but have little value it seems, except as a reminder of a world we know nothing about.  Still, maybe you’d be interested?”<br><br>\n\nHolger hands you back the list, and you go about your notarial duties.  Maybe you need to petition the board of T’rah’s Notaries for an increase in maximum allowable fees..."
   },
   {
@@ -27435,6 +27473,8 @@
     "craftingLv": 99,
     "exploringLv": 99,
     "miningLv": 0,
+    "towerLv": 199,
+    "prereqId": "5434070",
     "description": "You hand the notarized list to Borgen.<br><br>\n\n“Dragons?  How very like you my brother.  There’s no answer in those ancient creatures.  They’re a myth at best, and lost to time at worst.  Geist is all there is, she should accept it and move on.  That whacko Ric was off his rocker about Alghavaz.  It’s not real.  It can’t be.  But then again…{player} found Glacier Lake, Sinking Swamps…what next, the Unknown Lands?  They’d be just the…known lands, right?”  <br><br>\n\nBorgen gives a mirthful snort as he puts his pipe down and rummages in his satchel.  <br><br>\n\n“Oh Holger, you don’t mean belt 37 do you?  Raptors?  Aren’t they…extinct?  You’re mad brother, MAD!  But still, it’s worth exploring…”<br><br>\n\nBorgen scribbles on the list some items you’d find in the Whispering Creek, and…the ocean?  Well, a notaries job is to verify, not question."
   },
   {
@@ -27452,6 +27492,8 @@
     "craftingLv": 99,
     "exploringLv": 99,
     "miningLv": 0,
+    "towerLv": 199,
+    "prereqId": "5434071",
     "description": "Holger exasperatedly grabs the list back.  <br><br>\n\n“You missed something Borgen, you must stop being so jaded.  {player} knows where they are, I can have them prove it to you.  <br><br>\n\nHolger hands you back the list with RAPTOR CLAWS written significantly across the bottom."
   },
   {
@@ -27469,6 +27511,8 @@
     "craftingLv": 99,
     "exploringLv": 99,
     "miningLv": 0,
+    "towerLv": 199,
+    "prereqId": "5434072",
     "description": "Borgen looks to you both incredulously.<br><br>\n\nThe raptor claws sit before the three of you, Holger looking triumphantly towards his brother and exclaims, “It was the belt!  You told me that story a few years ago about raptors from Whispering Creek and I asked myself, what could possibly be a better defense to the threats of Redbrook than a force of raptors!  But the first rule about this defense is that you never talk about this defense.  It’s our last resort, but I’m confident it’ll surprise anyone who comes to pillage our fair town.”<br><br>\n\nBorgen smiles again, this time in a mix of horror and awe at his brother.<br><br>\n\n“You magnificent man, I would never have dreamt up such a crazy idea.  How are you doing it?  How do you keep them in check?  Have you tried these…?”<br><br>\n\nBorgen hands you back the list again.  These two just can’t seem to stop trying to outdo the other, and you’re stuck in the middle."
   },
   {
@@ -27486,6 +27530,8 @@
     "craftingLv": 99,
     "exploringLv": 99,
     "miningLv": 0,
+    "towerLv": 199,
+    "prereqId": "5434073",
     "description": "Holger takes the list and looks at the rings.\n\n“Oh yes, I’ve used these, they’re quite effective in many situations.  Awfully rare though.  After some of the weirdness with the Thomas’s, I actually discovered these staves that help create a safe barrier to keep the raptors in-line and from harming others.”\n\nHolger hands you back the list and you already know what you have to do, the life of a notary is not particularly exciting, and sometimes quite droll."
   },
   {
@@ -27503,6 +27549,8 @@
     "craftingLv": 99,
     "exploringLv": 99,
     "miningLv": 0,
+    "towerLv": 199,
+    "prereqId": "5434074",
     "description": "You return with the requested items, confirming their existence and signing the notary.  <br><br>\n\nThe brothers seem to have come to some accord while you were gone this time.  They sit quietly, both contemplating. <br><br>\n\nBorgen, for all his bluster, seems to genuinely care for his brother, though the mystery around the coins is no clearer today. You have garnered new respect for Holger.  Though he hasn’t said it outright, the purpose of this visit was clearly to prove to you his ingenuity and drive for the town of Redbrook, his brother being there was just the icing on the cake, for him.  The fireplace crackles, shadows shift and flicker in the room as the linked lanterns glimmer behind you.  There’s a certain peace you aren’t ready to break as you enter the room.<br><br>\n\nBorgen breaks the silence after a few moments.  “Ah yes, {player}, thank you for confirming these tales.  Perhaps my travels have made me jaded, but in this moment, I’m just grateful for the time we’ve spent together.  There’s one last thing we need from you.  There’s been rumblings of a new pirate fleet gathering in the Vast.  I heard a rumor in Bahltruvia that there was a cove guarded by a pirate legend that had been co-opted.  Perhaps they were talking about Pirate’s Cove?  It’s too dangerous for me to go, and Holger has some preparations to make. There are rumors that you've gone fishing there in the past, maybe you can get in and out more easily than any of us could?”<br><br>\n\nYou remember the Notary oath you signed, but Borgen looks like he’s brooking no argument from you."
   },
   {
@@ -27520,6 +27568,8 @@
     "craftingLv": 99,
     "exploringLv": 99,
     "miningLv": 0,
+    "towerLv": 199,
+    "prereqId": "5434075",
     "description": "With a satisfying click, you disable the traps of Pirate Cove’s secret entrance.  Buddy was right, it never gets old. The immediate din of activity shocks you.  Navigating through the tunnels, you can hear extremely unusual commotion in the distance.  Moving slowly, you edge towards an outcropping, the cliff you normally fish from is quiet, but the echoes of activity bounce through the cave walls and the cove all the same.  You decide to go deeper into the cove, through a tunnel that you have never needed to pass through before, and using your knowledge of the cove’s defense system, you realize none of the traps are active.  <br><br>\n\nInching forward, you see a different cove, larger and bustling with activity.  A massive ship sits directly in the middle. It is painted a dark black, and the sails shimmer in the sunlight - oscillating between white and black in a strange and hypnotizing pattern that make it hard to pin down what their intended color is.  On the crows nest, a single small flag sits with a skull and crossbone - <i>pirates!</i>.  <br><br>\n\nYou attempt to count their number when you realize that there are even more ships outside the cove.  How could anyone have missed this?  <br><br>\n\nRealizing you could be caught, you slink back into the dark passages and back to the quietness of your fishing cove.  You will have to bring proof back to Borgen and Holger of this change, and you might have some questions for Buddy as well…"
   },
   {
@@ -27537,6 +27587,8 @@
     "craftingLv": 99,
     "exploringLv": 99,
     "miningLv": 0,
+    "towerLv": 199,
+    "prereqId": "5434076",
     "description": "You return to the brothers with your hooks in tow and their shock is apparent. <br><br>\n\nHolger gives a wry smile, “Well, it’s a good thing the Raptor Fight Club exists, how else were we going to defend the town?  We can’t rely on wizards or dragons, but our own talents and ingenuity.  We need to find Buddy and find out what went wrong, and what we need to prepare for.  {player}, thank you for your help.  And for keeping the peace between my brother and I.  Take this, it should help in your other ventures in the times ahead.”<br><br>\n\nBorgen stands up and shakes Holgers hand, and then yours.  “It’s been a pleasure. Here, take this belt as a reminder of the brilliance of my brother’s fight club. There are none left in the world after the devastation of Romuska besides this one, so keep it safe. Perhaps the secret of Redbrook's raptors can be the surprise we need in the time ahead.”<br><br>\n\nThe brothers leave - and you are left more questions than answers.  Who are these pirates?  Why would they threaten Redbrook?  Did Holger know this all along?  What weren't you being told?  And why does a notary make so little anyways?"
   },
   {
@@ -31483,8 +31535,8 @@
     "name": "Curious Postal Note I",
     "npc": "",
     "requiredNpcLevel": 0,
-    "itemsRequired": "",
-    "rewardItems": "",
+    "itemsRequired": "None",
+    "rewardItems": "None",
     "questline": "Curious Postal Note",
     "startDate": "2025-10-22",
     "endDate": "2025-11-03",
@@ -31500,8 +31552,8 @@
     "name": "Curious Postal Note II",
     "npc": "",
     "requiredNpcLevel": 0,
-    "itemsRequired": "",
-    "rewardItems": "",
+    "itemsRequired": "None",
+    "rewardItems": "None",
     "questline": "Curious Postal Note",
     "startDate": "2025-10-22",
     "endDate": "2025-11-03",
@@ -39123,7 +39175,7 @@
     "name": "When You Wish Upon A Well",
     "npc": "Rosalie",
     "requiredNpcLevel": 0,
-    "itemsRequired": "",
+    "itemsRequired": "None",
     "rewardItems": "1x Aquamarine; 1x Snail; 1x Ancient Coin",
     "questline": "Lorn's Advice",
     "startDate": "",
@@ -39141,7 +39193,7 @@
     "name": "Knowledge is Power I",
     "npc": "Lorn",
     "requiredNpcLevel": 0,
-    "itemsRequired": "",
+    "itemsRequired": "None",
     "rewardItems": "3x Leather Diary",
     "questline": "Lorn's Advice",
     "startDate": "",
@@ -39178,8 +39230,8 @@
     "name": "Steam Powered I",
     "npc": "Jill",
     "requiredNpcLevel": 0,
-    "itemsRequired": "1x Unknown(1506); 50x Corn",
-    "rewardItems": "1x Unknown(1443); 100x Orange Juice; 3x Supply Bag 01",
+    "itemsRequired": "1x Valve; 50x Corn",
+    "rewardItems": "1x PHR Voucher; 100x Orange Juice; 3x Supply Bag 01",
     "questline": "Steam Powered",
     "startDate": "",
     "endDate": "",
@@ -39340,7 +39392,7 @@
     "npc": "Cecil",
     "requiredNpcLevel": 0,
     "itemsRequired": "10x Glass Orb; 1x Seaweed; 10x Aquamarine; 10x Lemon Quartz; 20x Stone",
-    "rewardItems": "",
+    "rewardItems": "None",
     "questline": "Schoolhouse Rocks",
     "startDate": "",
     "endDate": "",
@@ -39376,7 +39428,7 @@
     "npc": "Vincent",
     "requiredNpcLevel": 0,
     "itemsRequired": "100x Glass Orb; 10x Seaweed; 100x Aquamarine; 100x Lemon Quartz; 200x Stone",
-    "rewardItems": "",
+    "rewardItems": "None",
     "questline": "Schoolhouse Rocks",
     "startDate": "",
     "endDate": "",
@@ -39429,8 +39481,8 @@
     "name": "Bowling for Goldie XIII",
     "npc": "Vincent",
     "requiredNpcLevel": 0,
-    "itemsRequired": "",
-    "rewardItems": "50x Orange Juice; 2x Medium Chest 01; 1x Unknown(1512)",
+    "itemsRequired": "None",
+    "rewardItems": "50x Orange Juice; 2x Medium Chest 01; 1x Goldfish Prize",
     "questline": "Schoolhouse Rocks",
     "startDate": "",
     "endDate": "",
@@ -39558,7 +39610,7 @@
     "npc": "Star Meerif",
     "requiredNpcLevel": 0,
     "itemsRequired": "10x Piñata Whop Stick",
-    "rewardItems": "10x Large Net; 10x Void Bag 01; 1x Apple Turnover; 2x Piñata; 1x Unknown(1498); 1x Unknown(1492)",
+    "rewardItems": "10x Large Net; 10x Void Bag 01; 1x Apple Turnover; 2x Piñata; 1x 5th Birthday Card; 1x Gloorp",
     "questline": "A Pinata Trouble",
     "startDate": "2026-05-18",
     "endDate": "2026-05-31",
@@ -39575,7 +39627,7 @@
     "npc": "George",
     "requiredNpcLevel": 0,
     "itemsRequired": "30x Piñata Whop Stick",
-    "rewardItems": "20x Large Net; 5x Piñata; 5x Mushroom Stew; 200x Orange Juice; 1x Protein Bar; 1x Unknown(1498); 1x Unknown(1492)",
+    "rewardItems": "20x Large Net; 5x Piñata; 5x Mushroom Stew; 200x Orange Juice; 1x Protein Bar; 1x 5th Birthday Card; 1x Gloorp",
     "questline": "A Pinata Trouble",
     "startDate": "2026-05-18",
     "endDate": "2026-05-31",
@@ -39593,7 +39645,7 @@
     "npc": "ROOMBA",
     "requiredNpcLevel": 0,
     "itemsRequired": "100x Piñata Whop Stick",
-    "rewardItems": "100x Large Net; 15x Piñata; 600x Orange Juice; 2x Prune Juice; 1x Unknown(1498); 1x Unknown(1492)",
+    "rewardItems": "100x Large Net; 15x Piñata; 600x Orange Juice; 2x Prune Juice; 1x 5th Birthday Card; 1x Gloorp",
     "questline": "A Pinata Trouble",
     "startDate": "2026-05-18",
     "endDate": "2026-05-31",
@@ -39741,7 +39793,7 @@
     "npc": "ROOMBA",
     "requiredNpcLevel": 0,
     "itemsRequired": "500x Piñata Whop Stick",
-    "rewardItems": "200x Large Net; 30x Piñata; 1x Cranberry Juice; 25x Void Bag 01; 250x Mega Cotton Seeds; 2x Unknown(1481); 1x Unknown(1498); 1x Unknown(1492)",
+    "rewardItems": "200x Large Net; 30x Piñata; 1x Cranberry Juice; 25x Void Bag 01; 250x Mega Cotton Seeds; 2x Day Off Voucher; 1x 5th Birthday Card; 1x Gloorp",
     "questline": "A Pinata Trouble",
     "startDate": "2026-05-18",
     "endDate": "2026-05-31",
@@ -39760,7 +39812,7 @@
     "npc": "ROOMBA",
     "requiredNpcLevel": 0,
     "itemsRequired": "1500x Piñata Whop Stick; 2000x Corn",
-    "rewardItems": "400x Large Net; 60x Piñata; 5x Unknown(1232); 1x Spooky Cookies; 1x Lovely Cookies; 1x Happy Cookies; 5x Unknown(1238); 1x Unknown(1498); 1x Unknown(1492)",
+    "rewardItems": "400x Large Net; 60x Piñata; 5x Egg of Chicken; 1x Spooky Cookies; 1x Lovely Cookies; 1x Happy Cookies; 5x Pet Treat; 1x 5th Birthday Card; 1x Gloorp",
     "questline": "A Pinata Trouble",
     "startDate": "2026-05-18",
     "endDate": "2026-05-31",
@@ -39779,7 +39831,7 @@
     "npc": "George",
     "requiredNpcLevel": 0,
     "itemsRequired": "4500x Piñata Whop Stick; 3000x Corn",
-    "rewardItems": "800x Large Net; 120x Piñata; 15x Unknown(1455); 2x Unknown(1443); 100x White Truffle; 1x Apple Pie; 1x Unknown(1498); 1x Unknown(1492)",
+    "rewardItems": "800x Large Net; 120x Piñata; 15x Egg of Tree; 2x PHR Voucher; 100x White Truffle; 1x Apple Pie; 1x 5th Birthday Card; 1x Gloorp",
     "questline": "A Pinata Trouble",
     "startDate": "2026-05-18",
     "endDate": "2026-05-31",
@@ -39798,7 +39850,7 @@
     "npc": "ROOMBA",
     "requiredNpcLevel": 0,
     "itemsRequired": "9000x Piñata Whop Stick; 5000x Corn",
-    "rewardItems": "1600x Large Net; 240x Piñata; 15x Unknown(1455); 100x Black Truffle; 1x Pumpkin Juice; 1x Unknown(1498); 1x Unknown(1492)",
+    "rewardItems": "1600x Large Net; 240x Piñata; 15x Egg of Tree; 100x Black Truffle; 1x Pumpkin Juice; 1x 5th Birthday Card; 1x Gloorp",
     "questline": "A Pinata Trouble",
     "startDate": "2026-05-18",
     "endDate": "2026-05-31",
@@ -39816,8 +39868,8 @@
     "name": "A Pinata Trouble VIII",
     "npc": "Star Meerif",
     "requiredNpcLevel": 0,
-    "itemsRequired": "10000x Corn; 10000x Ancient Coin; 10000x Unknown(1382); 10000x Mushroom Paste; 10000x Eggs; 100x Over The Moon; 200x Wax Candle",
-    "rewardItems": "3200x Large Net; 480x Piñata; 30x Unknown(1455); 1x Pumpkin Juice; 10000x Unknown(1298); 100x Fruit Punch; 2x Borgen Buck; 1x Mini Time Egg; 1x Unknown(1498); 1x Wizard Hat; 1x Unknown(1492)",
+    "itemsRequired": "10000x Corn; 10000x Ancient Coin; 10000x Tin Can; 10000x Mushroom Paste; 10000x Eggs; 100x Over The Moon; 200x Wax Candle",
+    "rewardItems": "3200x Large Net; 480x Piñata; 30x Egg of Tree; 1x Pumpkin Juice; 10000x Unrefined Sugar; 100x Fruit Punch; 2x Borgen Buck; 1x Mini Time Egg; 1x 5th Birthday Card; 1x Wizard Hat; 1x Gloorp",
     "questline": "A Pinata Trouble",
     "startDate": "2026-05-18",
     "endDate": "2026-05-31",
@@ -39943,7 +39995,7 @@
     "name": "Relaxing Refreshment Required I",
     "npc": "Ric Ryph",
     "requiredNpcLevel": 0,
-    "itemsRequired": "1x Unknown(1505)",
+    "itemsRequired": "1x Coconut Water",
     "rewardItems": "1x Paper Receipt",
     "questline": "Relaxing Refreshment Required",
     "startDate": "2026-06-01",
@@ -39961,7 +40013,7 @@
     "npc": "Ric Ryph",
     "requiredNpcLevel": 0,
     "itemsRequired": "1x Paper Receipt",
-    "rewardItems": "100x Orange Juice; 10x Arnold Palmer; 10x Large Net; 10x Void Bag 01; 1x Spades; 1x Event Key; 1x Buddy Doll; 1x Prune Juice; 1x Unknown(1481)",
+    "rewardItems": "100x Orange Juice; 10x Arnold Palmer; 10x Large Net; 10x Void Bag 01; 1x Spades; 1x Event Key; 1x Buddy Doll; 1x Prune Juice; 1x Day Off Voucher",
     "questline": "Relaxing Refreshment Required",
     "startDate": "2026-06-01",
     "endDate": "2026-06-30",
@@ -39997,7 +40049,7 @@
     "npc": "Jill",
     "requiredNpcLevel": 0,
     "itemsRequired": "100x Apple",
-    "rewardItems": "5x Unknown(1304); 15x Fruit Punch",
+    "rewardItems": "5x Acorn Pie; 15x Fruit Punch",
     "questline": "Steam Powered",
     "startDate": "",
     "endDate": "",
@@ -40032,8 +40084,8 @@
     "name": "Steam Powered 2: Episode 1",
     "npc": "FR4NK",
     "requiredNpcLevel": 0,
-    "itemsRequired": "50x Unknown(1506)",
-    "rewardItems": "1x Baba Cola; 1x Unknown(1296); 100x Apple Cider",
+    "itemsRequired": "50x Valve",
+    "rewardItems": "1x Baba Cola; 1x Gold Seed Bag 01; 100x Apple Cider",
     "questline": "Steam Powered",
     "startDate": "",
     "endDate": "",
@@ -40051,7 +40103,7 @@
     "npc": "Jill",
     "requiredNpcLevel": 0,
     "itemsRequired": "300x Bucket; 500x Coal",
-    "rewardItems": "1x Unknown(1508); 1x Mini Time Egg; 250x Orange Juice; 250x Apple; 50x Arnold Palmer; 25x Large Chest 01",
+    "rewardItems": "1x Cake; 1x Mini Time Egg; 250x Orange Juice; 250x Apple; 50x Arnold Palmer; 25x Large Chest 01",
     "questline": "Steam Powered",
     "startDate": "",
     "endDate": "",
@@ -40103,8 +40155,8 @@
     "name": "Crates Unlocked for Buddy's Enrichment III",
     "npc": "Buddy",
     "requiredNpcLevel": 25,
-    "itemsRequired": "",
-    "rewardItems": "1x Unknown(1507); 75x Orange Juice",
+    "itemsRequired": "None",
+    "rewardItems": "1x Crowbar; 75x Orange Juice",
     "questline": "Crates Unlocked for Buddy's Enrichment",
     "startDate": "",
     "endDate": "",
@@ -40121,8 +40173,8 @@
     "name": "Crates Unlocked for Buddy's Enrichment IV",
     "npc": "Buddy",
     "requiredNpcLevel": 60,
-    "itemsRequired": "1x Unknown(1507)",
-    "rewardItems": "",
+    "itemsRequired": "1x Crowbar",
+    "rewardItems": "None",
     "questline": "Crates Unlocked for Buddy's Enrichment",
     "startDate": "",
     "endDate": "",
@@ -40157,8 +40209,8 @@
     "name": "Crates Unlocked for Buddy's Enrichment VI",
     "npc": "Buddy",
     "requiredNpcLevel": 60,
-    "itemsRequired": "",
-    "rewardItems": "1x Unknown(1509); 3x Heart Container; 1x Unknown(1507); 3x Unknown(1297)",
+    "itemsRequired": "None",
+    "rewardItems": "1x Buddy Box; 3x Heart Container; 1x Crowbar; 3x Buddy Doll Bag 01",
     "questline": "Crates Unlocked for Buddy's Enrichment",
     "startDate": "",
     "endDate": "",
@@ -40267,8 +40319,8 @@
     "name": "Smells, Spells, & Cicada Shells",
     "npc": "frank",
     "requiredNpcLevel": 0,
-    "itemsRequired": "200x Carrot; 25x Unknown(1247); 50x Unknown(1248)",
-    "rewardItems": "50x Blue Feathers; 25x Large Net; 3x Void Bag 01; 1x Unknown(1321)",
+    "itemsRequired": "200x Carrot; 25x Cicada; 50x Cicada Shell",
+    "rewardItems": "50x Blue Feathers; 25x Large Net; 3x Void Bag 01; 1x Travel Voucher",
     "questline": "Frankly Speaking",
     "startDate": "2026-06-15",
     "endDate": "2026-07-31",
@@ -40285,8 +40337,8 @@
     "name": "Hare Today, Gone Tomorrow",
     "npc": "frank",
     "requiredNpcLevel": 0,
-    "itemsRequired": "200x Carrot; 50x Unknown(1240)",
-    "rewardItems": "3x Sea Pincher Special; 3x Shrimp-a-Plenty; 3x Cat's Meow; 3x Mushroom Stew; 1x Unknown(1443); 1x Diamonds",
+    "itemsRequired": "200x Carrot; 50x Sea Turtle",
+    "rewardItems": "3x Sea Pincher Special; 3x Shrimp-a-Plenty; 3x Cat's Meow; 3x Mushroom Stew; 1x PHR Voucher; 1x Diamonds",
     "questline": "Frankly Speaking",
     "startDate": "2026-06-15",
     "endDate": "2026-07-31",
@@ -40321,8 +40373,8 @@
     "name": "The Hare, the Wizard, and the Warzone",
     "npc": "frank",
     "requiredNpcLevel": 0,
-    "itemsRequired": "200x Carrot; 50x Unknown(1247); 200x Frog",
-    "rewardItems": "100x Unknown(1248); 1x Hearts; 50x Orange Juice",
+    "itemsRequired": "200x Carrot; 50x Cicada; 200x Frog",
+    "rewardItems": "100x Cicada Shell; 1x Hearts; 50x Orange Juice",
     "questline": "Frankly Speaking",
     "startDate": "2026-06-15",
     "endDate": "2026-07-31",
@@ -40340,7 +40392,7 @@
     "npc": "frank",
     "requiredNpcLevel": 0,
     "itemsRequired": "200x Carrot; 1x Broom; 1x Bucket",
-    "rewardItems": "2x Wizard Hat; 1x Unknown(1258); 150x Unknown(1248); 150x Feathers; 50x Blue Feathers; 1x Unknown(1503); 1x Spades; 50x Orange Juice",
+    "rewardItems": "2x Wizard Hat; 1x Stone Fragment; 150x Cicada Shell; 150x Feathers; 50x Blue Feathers; 1x Fish Flakes; 1x Spades; 50x Orange Juice",
     "questline": "Frankly Speaking",
     "startDate": "2026-06-15",
     "endDate": "2026-07-31",
@@ -40428,8 +40480,8 @@
     "name": "Tomato Infestation!",
     "npc": "Baba Gec",
     "requiredNpcLevel": 0,
-    "itemsRequired": "100x Unknown(1515)",
-    "rewardItems": "1x Prune Juice; 5x Grape Juice; 10x Unknown(1247); 10x Unknown(1248)",
+    "itemsRequired": "100x Hornworm",
+    "rewardItems": "1x Prune Juice; 5x Grape Juice; 10x Cicada; 10x Cicada Shell",
     "questline": "Tomato Infestation!",
     "startDate": "2026-06-01",
     "endDate": "2026-08-31",
@@ -40462,8 +40514,8 @@
     "name": "Brawl All Day I",
     "npc": "Borgen",
     "requiredNpcLevel": 0,
-    "itemsRequired": "1x Unknown(1263)",
-    "rewardItems": "100x Orange Juice; 10x Arnold Palmer; 10x Large Net; 10x Void Bag 01; 3x Unknown(1203); 1x Hearts; 1x Unknown(1264)",
+    "itemsRequired": "1x The Big One",
+    "rewardItems": "100x Orange Juice; 10x Arnold Palmer; 10x Large Net; 10x Void Bag 01; 3x Lemon Seltzer; 1x Hearts; 1x Event Token Purse",
     "questline": "Brawl All Day",
     "startDate": "2026-07-01",
     "endDate": "2026-07-31",
@@ -40480,7 +40532,7 @@
     "npc": "Borgen",
     "requiredNpcLevel": 0,
     "itemsRequired": "1x Steak; 10x Potato; 10x Peppers; 10x Trout; 10x Onion; 10x Watermelon; 10x Mushroom; 5x Bird Egg",
-    "rewardItems": "100x Orange Juice; 1x Event Key; 50x Event Token; 1x Spades; 1x Buddy Doll; 3x Unknown(1455)",
+    "rewardItems": "100x Orange Juice; 1x Event Key; 50x Event Token; 1x Spades; 1x Buddy Doll; 3x Egg of Tree",
     "questline": "Brawl All Day",
     "startDate": "2026-07-01",
     "endDate": "2026-07-31",
@@ -44738,7 +44790,7 @@
     "name": "Yes I'm Sure!",
     "npc": "George",
     "requiredNpcLevel": 0,
-    "itemsRequired": "",
+    "itemsRequired": "None",
     "rewardItems": "1x Supply Voucher",
     "questline": "But are you sure?",
     "startDate": "2026-05-26",
@@ -44827,7 +44879,7 @@
     "name": "Chickens Come Home To Roost V",
     "npc": "ROOMBA",
     "requiredNpcLevel": 40,
-    "itemsRequired": "",
+    "itemsRequired": "None",
     "rewardItems": "1x Egg of Chicken; 1x Roomba's Locket; 2x Robot Chicken",
     "questline": "Chickens Come Home To Roost",
     "startDate": "",
