@@ -17,7 +17,7 @@ Why this matters: the sync PR is generated JSON that nobody reads line by line, 
    - `tower-levels.json`: levels 1 to 340 come from formulas. Flag any change to an existing level's cost or masteries, and note new levels appended.
    - `tower-mastery-items.json` is maintained by hand and must not appear in the diff at all.
 4. **Size check.** Judge by entry counts, not changed lines: generated files such as `item-sources.json` are regenerated, so a normal week can touch a couple of hundred lines (PR #339 changed `item-images.json`, `item-locations.json` and `item-sources.json` by roughly +360 and -190 lines combined). A normal week adds a handful of quests or items. Hundreds of entries removed or rewritten, or a file that suddenly lacks a field it always had, means the format changed upstream.
-5. **Check the tests.** Look at the PR's `Build` check (`gh api repos/lmuhar/Farm-RPG-Quest-Tracker/commits/<head sha>/check-runs`). If it passed, report that. If it is still waiting for approval or hasn't run, run them yourself: `npm ci` if needed, then `npm test` (includes `src/data/dataIntegrity.test.ts`) and `npx tsc -b`, and remind Lauren to approve the CI run.
+5. **Check the tests.** Look at the PR's `Build` check (`gh api repos/lmuhar/Farm-RPG-Quest-Tracker/commits/<head sha>/check-runs`). If it passed, report that. If it failed, report the first error and don't recommend merging. If it is still waiting for approval or hasn't run, run them yourself: `npm ci` if needed, then `npm test` (includes `src/data/dataIntegrity.test.ts`) and `npx tsc -b`, and remind Lauren to approve the CI run.
 6. **Spot-check** two or three new quests or items against buddy.farm's page if WebFetch is available.
 
 Output:
