@@ -5,7 +5,7 @@ import os from 'os';
 import path from 'path';
 import type { Server } from 'http';
 import type { AddressInfo } from 'net';
-import { createApp, createRateLimiter } from './app';
+import { createApp, createRateLimiter, CONTENT_SECURITY_POLICY } from './app';
 import { widgetSummary } from './widget';
 
 const SUPABASE_URL = 'https://example.supabase.test';
@@ -217,6 +217,14 @@ describe('server', () => {
       expect(res.status).toBe(200);
       expect(await res.text()).toBe('<p>spa</p>');
       expect(res.headers.get('cache-control')).not.toBe('no-store');
+    });
+
+    it.each(['/', '/hello.txt', '/api/widget'])('sends the content security headers for %s', async (route) => {
+      await start();
+      const res = await fetch(`${base}${route}`);
+      expect(res.headers.get('content-security-policy')).toBe(CONTENT_SECURITY_POLICY);
+      expect(res.headers.get('content-security-policy')).toContain("script-src 'self'");
+      expect(res.headers.get('x-content-type-options')).toBe('nosniff');
     });
   });
 });
