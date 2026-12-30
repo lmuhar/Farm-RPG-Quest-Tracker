@@ -259,7 +259,8 @@ async function syncQuests() {
 const LOCATION_TYPES = new Set(['explore', 'fishing', 'mining']);
 const VARIANT_FLAGS = ['ironDepot', 'manualFishing', 'runecube', 'frozen'];
 const round1 = n => Math.round(n * 10) / 10;
-const monthYear = iso => new Date(iso).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+const hoursLabel = minutes => (minutes ? ` (${round1(minutes / 60)}h)` : '');
+const monthYear = iso => new Date(iso).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 
 // Drop locations with the base rate (no Iron Depot / Runecube / frozen / manual
 // fishing modifiers). A location only listed with modifiers falls back to its
@@ -280,9 +281,13 @@ function dropLocations(item) {
     .sort((a, b) => a.rate - b.rate);
 }
 
-function otherSources(item, recipeNames, now) {
+// `seeds` maps a crop to the seed buddy.farm doesn't link to it (see cropSeeds).
+// `locksmithKnown` holds the items locksmith-items.json already lists, and
+// `curated` is true when the app has a source from another file (a recipe, a
+// drop location, pet loot or a locksmith entry).
+function otherSources(item, recipeNames, now, { seeds = new Map(), locksmithKnown = new Set(), curated = false } = {}) {
   const out = [];
-  const add = (type, label) => out.push({ type, label });
+  const add = (type, label) => { if (!out.some(s => s.label === label)) out.push({ type, label }); };
 
   if (item.canBuy && item.buyPrice > 0) add('shop', `Buy for ${item.buyPrice.toLocaleString()} silver`);
   if (item.canFleaMarket && item.fleaMarketPrice > 0) add('shop', `Flea Market: ${item.fleaMarketPrice.toLocaleString()} gold`);
@@ -294,10 +299,11 @@ function otherSources(item, recipeNames, now) {
   for (const { dropRates } of item.dropRatesItems) {
     const seed = dropRates.seed?.name;
     if (seed && !out.some(s => s.label.includes(seed))) {
-      const hours = item.baseYieldMinutes ? ` (${round1(item.baseYieldMinutes / 60)}h)` : '';
-      add('farming', `Grow from ${seed}${hours}`);
+      add('farming', `Grow from ${seed}${hoursLabel(item.baseYieldMinutes)}`);
     }
   }
+  const cropSeed = seeds.get(item.name);
+  if (cropSeed && !out.some(s => s.type === 'farming')) add('farming', `Grow from ${cropSeed}${hoursLabel(item.baseYieldMinutes)}`);
   for (const p of item.manualProductions ?? []) add('production', `${p.lineOne}${p.value ? ` (${p.value.toLowerCase()})` : ''}`);
   for (const r of item.npcRewards) add('npc', `${r.npc.name} friendship Lv ${r.level} (×${r.quantity})`);
   for (const w of item.wishingWellOutputItems) add('wishing-well', `Wishing Well: throw ${w.inputItem.name} (${round1(w.chance * 100)}%)`);
@@ -314,11 +320,41 @@ function otherSources(item, recipeNames, now) {
   for (const q of item.quizRewards) add('quiz', `${q.quiz.name} quiz (score ${q.score}, ×${q.quantity})`);
   for (const p of item.passwordItems) add('password', `Password "${p.password.password}" (×${p.quantity})`);
   if (item.cardsTrades.length > 0) add('cards', 'Card trade');
-  const quests = item.rewardForQuests
-    .filter(r => !r.quest.isHidden && (!r.quest.endDate || new Date(r.quest.endDate) > now))
-    .slice(0, 3);
-  for (const r of quests) add('quest', `Quest reward: ${r.quest.name} (×${r.quantity})`);
+  const ended = r => !!r.quest.endDate && new Date(r.quest.endDate) <= now;
+  const quests = item.rewardForQuests.filter(r => !r.quest.isHidden);
+  for (const r of quests.filter(r => !ended(r)).slice(0, 3)) add('quest', `Quest reward: ${r.quest.name} (×${r.quantity})`);
+  // Added after the older source types, so they keep the headline hint.
+  if (!locksmithKnown.has(item.name)) {
+    for (const l of item.locksmithOutputItems.slice(0, 3)) add('locksmith', `Locksmith: open ${l.item.name}`);
+  }
+  const goals = [...item.communityCenterOutputs].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+  for (const c of goals) {
+    add('community-center', `Community Center: ${c.inputQuantity.toLocaleString()} ${c.inputItem.name} goal (×${c.outputQuantity}, ${monthYear(c.date)})`);
+  }
+  const tower = [...item.towerRewards].sort((a, b) => a.level - b.level).slice(0, 3);
+  for (const t of tower) add('tower', `Tower Lv ${t.level} reward (×${t.itemQuantity.toLocaleString()})`);
+  // An item that only ever came from event quests lists the latest ended ones,
+  // since events come back each year. Anything else leaves them out.
+  if (!out.length && !curated && !dropLocations(item).length) {
+    const past = quests.filter(ended).sort((a, b) => b.quest.endDate.localeCompare(a.quest.endDate)).slice(0, 3);
+    for (const r of past) add('quest', `Event quest reward: ${r.quest.name} (×${r.quantity}, ended ${monthYear(r.quest.endDate)})`);
+  }
   return out;
+}
+
+// Some crops have no seed drop record on buddy.farm (Sugar Cane), so their
+// "<crop> Seeds" page is checked instead. It only counts when it is a seed with
+// the same grow time, so a look-alike name never adds a wrong "Grow" line.
+async function cropSeeds(pages, fetchItem) {
+  const crops = pages.filter(d => d?.baseYieldMinutes && !d.dropRatesItems.some(r => r.dropRates.seed));
+  const found = await mapPool(crops.map(d => `${d.name} Seeds`), fetchItem);
+  const seeds = new Map();
+  crops.forEach((d, i) => {
+    const s = found[i];
+    if (s?.type === 'seeds' && s.baseYieldMinutes === d.baseYieldMinutes) seeds.set(d.name, s.name);
+  });
+  console.log(`  ${seeds.size} of ${crops.length} crops without a seed drop record matched a seed page`);
+  return seeds;
 }
 
 const isRecipe = d => (d.canCraft || d.canCook) && d.recipeItems.length > 0;
@@ -390,6 +426,9 @@ async function syncItems() {
   const sources = {};
   const wishingWell = {};
   const now = new Date();
+  const seeds = await cropSeeds(pages, fetchItem);
+  const locksmithKnown = new Set(Object.keys(readJson('locksmith-items.json')));
+  const petLoot = new Set(readJson('pets.json').flatMap(p => Object.values(p.loot).flat()));
   let added = 0;
   // Keep hand-curated entries; add buddy.farm locations and attach rates.
   const mergeDrops = (name, item) => {
@@ -417,7 +456,8 @@ async function syncItems() {
 
     mergeDrops(name, item);
 
-    const other = otherSources(item, recipeNames, now);
+    const curated = recipeNames.has(name) || locksmithKnown.has(name) || petLoot.has(name) || !!locations[name]?.length;
+    const other = otherSources(item, recipeNames, now, { seeds, locksmithKnown, curated });
     if (other.length) sources[name] = other;
 
     // buddy.farm's chance is a fraction (0.25 = 25%)

@@ -70,6 +70,7 @@ export function pageList(result: unknown, path: string[], page: string): unknown
 export const ITEM_LIST_FIELDS = [
   'dropRatesItems', 'recipeItems', 'npcRewards', 'wishingWellOutputItems', 'templeRewardItems',
   'exchangeCenterOutputs', 'skillLevelRewards', 'quizRewards', 'passwordItems', 'cardsTrades', 'rewardForQuests',
+  'towerRewards', 'communityCenterOutputs', 'locksmithOutputItems',
 ] as const;
 
 // Fields of a quest page that the sync reads.

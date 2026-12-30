@@ -18,8 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      # 24, not 20 like CI: the sync script imports src/data/*.ts with Node's
-      # type stripping (22.18+)
+      # The sync script imports src/data/*.ts with Node's type stripping (22.18+)
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -44,7 +43,9 @@ jobs:
             git diff --stat
           fi
 
-      # PRs opened with GITHUB_TOKEN don't trigger the CI workflow, so build here
+      # Test and build before opening the PR so a broken sync never gets one.
+      # CI (ci.yml) also runs on the PR, but only after someone clicks
+      # "Approve and run" there, because the PR is opened by github-actions[bot].
       - name: Test game data and build
         if: steps.diff.outputs.changed == 'true'
         run: |
@@ -65,7 +66,8 @@ jobs:
             item sources and Wishing Well data from buddy.farm.
 
             The app and server build passed in the workflow run before this PR was opened.
-            Review the diff, then squash-merge to deploy.
+            CI waits for "Approve and run" on this PR. Approve it, review the diff,
+            then squash-merge to deploy.
 
             ${{ steps.sync.outputs.new_quests_md }}
 

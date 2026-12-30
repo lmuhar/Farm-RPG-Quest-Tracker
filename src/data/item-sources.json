@@ -37,6 +37,22 @@
     {
       "type": "quest",
       "label": "Quest reward: His Mane Quest VII (×4)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 30,646,900 Trout goal (×25, Nov 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 8,211,800 Axe goal (×25, Aug 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 24,021,100 Steak goal (×25, Aug 2025)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 338 reward (×3,380)"
     }
   ],
   "Acorn": [
@@ -51,6 +67,10 @@
     {
       "type": "password",
       "label": "Password \"alliteration\" (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 255 reward (×2,550)"
     }
   ],
   "Acorn Butter": [
@@ -83,12 +103,32 @@
     {
       "type": "quest",
       "label": "Quest reward: Home For The Holidays VII (×2)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 305 reward (×30)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 316 reward (×31)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 339 reward (×33)"
     }
   ],
   "Amber": [
     {
       "type": "quest",
       "label": "Quest reward: Pie Inversion Experimentation IV (×50)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 269 reward (×269)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 342 reward (×3,420)"
     }
   ],
   "Amethyst": [
@@ -125,6 +165,18 @@
     {
       "type": "quest",
       "label": "Quest reward: His Mane Quest VII (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 16 reward (×110)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 82 reward (×180)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 116 reward (×1,100)"
     }
   ],
   "Ancient Coin": [
@@ -179,6 +231,36 @@
     {
       "type": "quest",
       "label": "Quest reward: There’s A Way VIII (×50)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 6,012,700 Shovel goal (×100, Sep 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 9,349,300 Blue Sea Bass goal (×100, Sep 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 889,000 Apple goal (×250, Jul 2026)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 2 reward (×100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 21 reward (×120)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 51 reward (×150)"
+    }
+  ],
+  "Ancient Stone Cicada": [
+    {
+      "type": "quest",
+      "label": "Event quest reward: Noisy Nuisance II (×1, ended Aug 2026)"
     }
   ],
   "Anglerfish": [
@@ -219,6 +301,10 @@
     {
       "type": "quest",
       "label": "Quest reward: A Lot Of Trees VI (×50)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 291 reward (×2,910)"
     }
   ],
   "Apple": [
@@ -321,6 +407,30 @@
     {
       "type": "quest",
       "label": "Quest reward: Fine Fishing II (×20)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 6,813,400 4-leaf Clover goal (×100, Aug 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 3,068,700 Axe goal (×100, Jul 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 63,250,600 Stone goal (×100, Mar 2026)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 1 reward (×100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 11 reward (×110)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 41 reward (×140)"
     }
   ],
   "Apple Cider": [
@@ -411,6 +521,30 @@
     {
       "type": "quest",
       "label": "Quest reward: Hard At Work VI (×5)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 54,618,500 Stone goal (×10, Nov 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 1,178,900 Apple goal (×3, Nov 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 44,338,600 Stone goal (×3, Oct 2026)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 2 reward (×100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 31 reward (×130)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 59 reward (×150)"
     }
   ],
   "Apple Core": [
@@ -543,6 +677,30 @@
     {
       "type": "quest",
       "label": "Quest reward: Jubilee Invitation V (×200)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 7,885,300 Trout goal (×5, Dec 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 3,038,000 Purple Diary goal (×4, Nov 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 2,768,900 Caterpillar goal (×4, May 2026)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 31 reward (×130)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 50 reward (×140)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 59 reward (×150)"
     }
   ],
   "Arrowhead": [
@@ -569,12 +727,20 @@
     {
       "type": "quest",
       "label": "Quest reward: Dinner Party VI (×10)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
     }
   ],
   "Axe": [
     {
       "type": "password",
       "label": "Password \"and my axe\" (×1)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
     }
   ],
   "B for Buddies": [
@@ -653,12 +819,58 @@
     {
       "type": "quest",
       "label": "Quest reward: The Collector - Gold Crab (×5)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 5,251,700 Antler goal (×25, Sep 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 13,325,900 Mushroom goal (×25, Jul 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 13,333,000 Eggs goal (×25, Feb 2026)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 19 reward (×110)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 74 reward (×170)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 119 reward (×1,100)"
+    }
+  ],
+  "Bananas": [
+    {
+      "type": "tower",
+      "label": "Tower Lv 286 reward (×2)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 317 reward (×3)"
     }
   ],
   "Barracuda": [
     {
       "type": "shop",
       "label": "Flea Market: 5 gold"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 55 reward (×150)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 95 reward (×190)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 155 reward (×1,500)"
     }
   ],
   "Beary Squishies": [
@@ -675,6 +887,18 @@
     {
       "type": "skill",
       "label": "Farming Lv 90 reward (×40)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 7 reward (×100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 24 reward (×120)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 60 reward (×150)"
     }
   ],
   "Bell": [
@@ -717,6 +941,20 @@
     {
       "type": "password",
       "label": "Password \"bolognanoodles\" (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 86 reward (×180)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 186 reward (×1,800)"
+    }
+  ],
+  "Black Dye": [
+    {
+      "type": "tower",
+      "label": "Tower Lv 311 reward (×3,110)"
     }
   ],
   "Black Powder": [
@@ -765,6 +1003,10 @@
     {
       "type": "quest",
       "label": "Quest reward: Distant Illusions VII (×5000)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 288 reward (×2,880)"
     }
   ],
   "Blue Catfish": [
@@ -783,6 +1025,16 @@
     {
       "type": "password",
       "label": "Password \"open sesame\" (×5)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
+    }
+  ],
+  "Blue Crab": [
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
     }
   ],
   "Blue Dye": [
@@ -797,6 +1049,10 @@
     {
       "type": "quest",
       "label": "Quest reward: Far Away XIV (×2000)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 257 reward (×2,570)"
     }
   ],
   "Blue Feathers": [
@@ -819,6 +1075,20 @@
       "label": "Spring Seeds (randomly)"
     }
   ],
+  "Blue Gel": [
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 86 reward (×180)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 186 reward (×1,800)"
+    }
+  ],
   "Blue Milk": [
     {
       "type": "quiz",
@@ -827,6 +1097,18 @@
     {
       "type": "password",
       "label": "Password \"bantha\" (×1)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 10,528,300 Bird Egg goal (×1, May 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 1,000,000 Milk goal (×1, May 2025)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 1,000,000 Milk goal (×1, May 2024)"
     }
   ],
   "Blue Purse": [
@@ -847,6 +1129,20 @@
       "label": "Quest reward: Secretly A Society Summons You IX (×1)"
     }
   ],
+  "Blue Sea Bass": [
+    {
+      "type": "tower",
+      "label": "Tower Lv 15 reward (×110)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 115 reward (×1,100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 215 reward (×2,100)"
+    }
+  ],
   "Blue Shell": [
     {
       "type": "quest",
@@ -855,6 +1151,22 @@
     {
       "type": "quest",
       "label": "Quest reward: Sweet Dreams (×10)"
+    }
+  ],
+  "Blue Tiger Fish": [
+    {
+      "type": "tower",
+      "label": "Tower Lv 5 reward (×100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 105 reward (×1,000)"
+    }
+  ],
+  "Bluegill": [
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
     }
   ],
   "Board": [
@@ -927,6 +1239,14 @@
     {
       "type": "quest",
       "label": "Quest reward: Problems Start Arising V (×25)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 3,556,800 Starfish goal (×1, Feb 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 1,705,000 Antler goal (×1, Dec 2024)"
     }
   ],
   "Bone": [
@@ -975,6 +1295,28 @@
     {
       "type": "quest",
       "label": "Quest reward: Strange Companions XXXIX (×10)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open Takeout Bag 01"
+    }
+  ],
+  "Bone Fish": [
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 15 reward (×110)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 115 reward (×1,100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 215 reward (×2,100)"
     }
   ],
   "Bone Pickaxe": [
@@ -985,6 +1327,14 @@
     {
       "type": "quest",
       "label": "Quest reward: Hello Hollow Holler I (×100)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open Mining Bag 01"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open Mining Bag 02"
     }
   ],
   "Book of Schemas": [
@@ -1009,6 +1359,14 @@
     {
       "type": "password",
       "label": "Password \"fireworks\" (×10)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 68 reward (×160)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 168 reward (×1,600)"
     }
   ],
   "Bouquet of Flowers": [
@@ -1019,6 +1377,20 @@
     {
       "type": "password",
       "label": "Password \"seasonal allergies\" (×1)"
+    }
+  ],
+  "Bouquet of Roses": [
+    {
+      "type": "community-center",
+      "label": "Community Center: 800,000 Apple goal (×1, Feb 2024)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 500,000 Apple goal (×1, Feb 2023)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 500,000 Apple goal (×1, Feb 2022)"
     }
   ],
   "Breakfast Boost": [
@@ -1047,6 +1419,12 @@
       "label": "Quest reward: Far Away XXIX (×1)"
     }
   ],
+  "Briomine": [
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
+    }
+  ],
   "Broccoli": [
     {
       "type": "farming",
@@ -1071,6 +1449,18 @@
     {
       "type": "quest",
       "label": "Quest reward: Breaking The Ice IV (×500)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 46 reward (×140)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 84 reward (×180)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 146 reward (×1,400)"
     }
   ],
   "Broken Memory Belt": [
@@ -1085,6 +1475,12 @@
       "label": "Password \"witch\" (×1)"
     }
   ],
+  "Brown Sugar": [
+    {
+      "type": "quest",
+      "label": "Event quest reward: Fungal Bungle X (×100, ended Apr 2026)"
+    }
+  ],
   "Bucket": [
     {
       "type": "quest",
@@ -1097,6 +1493,10 @@
     {
       "type": "quest",
       "label": "Quest reward: My Cabbages XVIII (×500)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
     }
   ],
   "Buddy Doll": [
@@ -1119,6 +1519,14 @@
     {
       "type": "quest",
       "label": "Quest reward: Another Lot Of Trees VIII (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 267 reward (×2)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 317 reward (×31)"
     }
   ],
   "Buddy Loves You Card": [
@@ -1137,6 +1545,10 @@
     {
       "type": "quest",
       "label": "Quest reward: Secretly A Society Summons You VII (×5)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 279 reward (×2)"
     }
   ],
   "Buddystone": [
@@ -1155,6 +1567,14 @@
     {
       "type": "quest",
       "label": "Quest reward: It’s Beginning To Look A Lot Like Warfare IV (×1)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 1,500,000 Runestone 20 goal (×1, Apr 2022)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 227 reward (×2,200)"
     }
   ],
   "Butter": [
@@ -1203,6 +1623,18 @@
     {
       "type": "password",
       "label": "Password \"cabbages\" (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 14 reward (×110)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 64 reward (×160)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 114 reward (×1,100)"
     }
   ],
   "Cabbage Stew": [
@@ -1229,6 +1661,26 @@
     {
       "type": "quest",
       "label": "Quest reward: It’s Beginning To Look A Lot Like Warfare IX (×100)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 2,832,400 Purple Diary goal (×1, Apr 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 5,047,600 4-leaf Clover goal (×1, Jul 2025)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 2,031,600 Carrot goal (×1, Aug 2024)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 266 reward (×26)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 324 reward (×32)"
     }
   ],
   "Candy": [
@@ -1269,6 +1721,18 @@
     {
       "type": "quest",
       "label": "Quest reward: Covert Santa II (×20)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 87 reward (×180)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 187 reward (×1,800)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 277 reward (×2,770)"
     }
   ],
   "Candy Corn": [
@@ -1295,6 +1759,22 @@
     {
       "type": "password",
       "label": "Password \"haunted house\" (×10)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 1,384,700 Corn goal (×25, Oct 2022)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 1,140,000 Cucumber goal (×10, Oct 2022)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 87 reward (×180)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 187 reward (×1,800)"
     }
   ],
   "Candy Roll": [
@@ -1317,6 +1797,14 @@
     {
       "type": "quest",
       "label": "Quest reward: Covert Santa I (×20)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 87 reward (×180)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 187 reward (×1,800)"
     }
   ],
   "Canoe": [
@@ -1351,6 +1839,20 @@
       "label": "Quest reward: Guest Ledger (×1)"
     }
   ],
+  "Captured Ghost": [
+    {
+      "type": "community-center",
+      "label": "Community Center: 5,840,800 Shovel goal (×40, Oct 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 1,438,900 Apple goal (×40, Oct 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 3,758,000 Potato goal (×40, Oct 2026)"
+    }
+  ],
   "Carbon Sphere": [
     {
       "type": "temple",
@@ -1379,12 +1881,40 @@
     {
       "type": "quest",
       "label": "Quest reward: Hard At Work V (×100)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 7,788,300 Bone goal (×100, Dec 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 3,862,200 4-leaf Clover goal (×100, Feb 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 7,895,200 Coal goal (×100, Jan 2026)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 12 reward (×110)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 72 reward (×170)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 96 reward (×190)"
     }
   ],
   "Carp": [
     {
       "type": "password",
       "label": "Password \"carpe dime\" (×1)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
     }
   ],
   "Carrot": [
@@ -1585,6 +2115,10 @@
     {
       "type": "wishing-well",
       "label": "Wishing Well: throw Carved Warthog (25%)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 288 reward (×288)"
     }
   ],
   "Carved Warthog": [
@@ -1659,6 +2193,18 @@
     {
       "type": "quest",
       "label": "Quest reward: Pirate Stealth Arrival XXVII (×10000)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 88 reward (×180)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 188 reward (×1,800)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 256 reward (×2,560)"
     }
   ],
   "Catfish": [
@@ -1673,6 +2219,14 @@
     {
       "type": "quest",
       "label": "Quest reward: Schoolhouse Rocks VII (×2)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 75 reward (×170)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 175 reward (×1,700)"
     }
   ],
   "Certificate of Broccoli Giving": [
@@ -1841,6 +2395,14 @@
     {
       "type": "password",
       "label": "Password \"joke\" (×1)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 3,465,500 Bluegill goal (×1, Oct 2023)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 3,061,200 Acorn goal (×1, Oct 2022)"
     }
   ],
   "Cheese": [
@@ -1871,6 +2433,30 @@
     {
       "type": "quest",
       "label": "Quest reward: Lost Reindeer II (×20)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 4,606,400 Clownfish goal (×25, May 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 6,672,800 Aquamarine goal (×25, Apr 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 15,546,800 Small Prawn goal (×25, Feb 2026)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 39 reward (×130)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 139 reward (×1,300)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 231 reward (×2,300)"
     }
   ],
   "Christmas Card": [
@@ -1937,6 +2523,18 @@
     {
       "type": "quest",
       "label": "Quest reward: Covert Santa V (×1)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 22,000,000 Coal goal (×1, Dec 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 22,000,000 Coal goal (×1, Dec 2025)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 3,358,200 Aquamarine goal (×1, Dec 2024)"
     }
   ],
   "Chum": [
@@ -1947,6 +2545,36 @@
     {
       "type": "temple",
       "label": "Temple: offer 9,600 Potato (×100)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 8 reward (×100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 85 reward (×180)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 108 reward (×1,000)"
+    }
+  ],
+  "Cicada": [
+    {
+      "type": "quest",
+      "label": "Event quest reward: Tomato Infestation! (×10, ended Sep 2026)"
+    },
+    {
+      "type": "quest",
+      "label": "Event quest reward: More Shells, Please II (×800, ended Aug 2026)"
+    },
+    {
+      "type": "quest",
+      "label": "Event quest reward: The Great Migration IV (×1000, ended Aug 2026)"
     }
   ],
   "Cicada Shell": [
@@ -1959,6 +2587,10 @@
     {
       "type": "quest",
       "label": "Quest reward: Shark Week II (×2)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
     }
   ],
   "Cleaver": [
@@ -1997,6 +2629,10 @@
     {
       "type": "quest",
       "label": "Quest reward: Pleasantly Arbitrating Misconstrued Relational Affronts, Troubles Skirted XII (×2)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 269 reward (×26)"
     }
   ],
   "Coal": [
@@ -2035,6 +2671,10 @@
     {
       "type": "quest",
       "label": "Quest reward: My Cabbages VII (×500)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
     }
   ],
   "Coconut": [
@@ -2045,6 +2685,10 @@
     {
       "type": "quest",
       "label": "Quest reward: You Must Build A Stealth Boat II (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 344 reward (×3)"
     }
   ],
   "Cogwheel": [
@@ -2117,12 +2761,32 @@
     {
       "type": "quest",
       "label": "Quest reward: Strange Companions XXXVII (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 192 reward (×1,900)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 279 reward (×2,790)"
     }
   ],
   "Cooked Turkey": [
     {
       "type": "password",
       "label": "Password \"gobble gobble\" (×1)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 3,161,900 Axe goal (×1, Nov 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 3,610,200 Axe goal (×1, Nov 2025)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 10,000,000 Drum goal (×1, Nov 2024)"
     }
   ],
   "Cooking Pot": [
@@ -2151,6 +2815,10 @@
     {
       "type": "password",
       "label": "Password \"496\" (×31)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 279 reward (×2,790)"
     }
   ],
   "Corn": [
@@ -2213,6 +2881,30 @@
     {
       "type": "quest",
       "label": "Quest reward: His Mane Quest III (×4)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 8,417,100 Acorn goal (×100, Dec 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 791,000 Bacon goal (×100, Sep 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 2,876,000 Mushroom goal (×100, Aug 2026)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 37 reward (×130)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 137 reward (×1,300)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 164 reward (×1,600)"
     }
   ],
   "Corn Ball": [
@@ -2251,6 +2943,10 @@
     {
       "type": "quest",
       "label": "Quest reward: Far Away X (×100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 157 reward (×1,500)"
     }
   ],
   "Cotton": [
@@ -2273,6 +2969,18 @@
     {
       "type": "quest",
       "label": "Quest reward: You Must Build A Stealth Boat III (×5000)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 4 reward (×100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 7 reward (×100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 24 reward (×120)"
     }
   ],
   "Crab": [
@@ -2309,12 +3017,40 @@
     {
       "type": "quest",
       "label": "Quest reward: Jubilee Invitation IX (×25)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 13,861,700 Trout goal (×10, Dec 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 1,309,700 Potato goal (×10, Oct 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 3,089,700 Shovel goal (×10, Oct 2026)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 32 reward (×130)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 132 reward (×1,300)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 238 reward (×2,300)"
     }
   ],
   "Crappie": [
     {
       "type": "quest",
       "label": "Quest reward: Strange Stones VII (×200)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
     }
   ],
   "Crossbow": [
@@ -2421,6 +3157,30 @@
     {
       "type": "temple",
       "label": "Temple: offer 9,000 Watermelon (×5)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 1,250,000 Spider goal (×5, Mar 2022)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 1,250,000 Spider goal (×1, Feb 2022)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 1,500,000 Spider goal (×1, Jan 2022)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 29 reward (×120)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 129 reward (×1,200)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 229 reward (×2,200)"
     }
   ],
   "Dancer": [
@@ -2449,6 +3209,24 @@
     {
       "type": "quest",
       "label": "Quest reward: Crafting Is Easy IV (×1)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 2,823,200 Gummy Worms goal (×1, Dec 2022)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 554,900 Corn goal (×1, Dec 2022)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 3,096,500 Twine goal (×1, Dec 2022)"
+    }
+  ],
+  "Detonator": [
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open Cid's Minecart 01"
     }
   ],
   "Diamond": [
@@ -2467,6 +3245,18 @@
     {
       "type": "quest",
       "label": "Quest reward: Let's Play Pirates V (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 46 reward (×140)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 97 reward (×190)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 146 reward (×1,400)"
     }
   ],
   "Diamonds": [
@@ -2537,16 +3327,40 @@
       "label": "Quest reward: Strange Companions XXXVIII (×500)"
     }
   ],
+  "Dino Buddy Doll": [
+    {
+      "type": "quest",
+      "label": "Event quest reward: Lorn's Awakening XIII (×1, ended Jul 2026)"
+    }
+  ],
   "Donner": [
     {
       "type": "temple",
       "label": "Temple: offer 350 Rudolph (×50)"
     }
   ],
+  "Dragonfly": [
+    {
+      "type": "tower",
+      "label": "Tower Lv 9 reward (×100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 78 reward (×170)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 109 reward (×1,000)"
+    }
+  ],
   "Drum": [
     {
       "type": "password",
       "label": "Password \"bass\" (×5)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
     }
   ],
   "Egg 02": [
@@ -2569,6 +3383,54 @@
     {
       "type": "production",
       "label": "Wheel of Borgen (rarely)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 1,000,000 Eggplant goal (×1, Apr 2022)"
+    }
+  ],
+  "Egg 08": [
+    {
+      "type": "community-center",
+      "label": "Community Center: 2,243,400 Green Parchment goal (×1, Apr 2024)"
+    }
+  ],
+  "Egg 10": [
+    {
+      "type": "community-center",
+      "label": "Community Center: 2,743,800 Shiny Beetle goal (×1, Apr 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 917,300 Bacon goal (×1, Apr 2025)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 2,894,300 MIAB goal (×1, Apr 2024)"
+    }
+  ],
+  "Egg 11": [
+    {
+      "type": "community-center",
+      "label": "Community Center: 800,000 Cucumber goal (×1, Apr 2022)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 500,000 Carrot goal (×1, Apr 2022)"
+    }
+  ],
+  "Egg 12": [
+    {
+      "type": "community-center",
+      "label": "Community Center: 1,517,700 Apple goal (×5, Apr 2023)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 7,885,300 Trout goal (×5, Apr 2023)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 1,000,000 Apple goal (×1, Apr 2022)"
     }
   ],
   "Egg of Air": [
@@ -2583,6 +3445,36 @@
     {
       "type": "quest",
       "label": "Quest reward: The Wind Beneath My Wings V (×1)"
+    }
+  ],
+  "Egg of Light": [
+    {
+      "type": "community-center",
+      "label": "Community Center: 917,300 Bacon goal (×1, Apr 2024)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 2,634,900 Shovel goal (×1, Apr 2024)"
+    }
+  ],
+  "Egg of Shadow": [
+    {
+      "type": "community-center",
+      "label": "Community Center: 9,032,100 Trout goal (×1, Apr 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 26,461,400 Board goal (×1, Apr 2025)"
+    }
+  ],
+  "Egg of Space": [
+    {
+      "type": "community-center",
+      "label": "Community Center: 2,807,600 Mushroom goal (×1, Apr 2024)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 9,839,600 Coal goal (×1, Apr 2024)"
     }
   ],
   "Egg of Water": [
@@ -2603,6 +3495,10 @@
     {
       "type": "farming",
       "label": "Grow from Eggplant Seeds (0.1h)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 650,000 Cucumber goal (×100, Mar 2022)"
     }
   ],
   "Eggs": [
@@ -2637,6 +3533,10 @@
     {
       "type": "quest",
       "label": "Quest reward: Time is of the Essence (×3)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
     }
   ],
   "Egyptian Necklace": [
@@ -2695,12 +3595,38 @@
     {
       "type": "quest",
       "label": "Quest reward: Fire Alarm (×100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 6 reward (×100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 56 reward (×150)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 106 reward (×1,000)"
+    }
+  ],
+  "Emerald Ring": [
+    {
+      "type": "tower",
+      "label": "Tower Lv 66 reward (×160)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 166 reward (×1,600)"
     }
   ],
   "Energy Coil": [
     {
       "type": "wishing-well",
       "label": "Wishing Well: throw Belt Drive (33.3%)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 182 reward (×1,800)"
     }
   ],
   "Energy Core": [
@@ -2713,6 +3639,12 @@
     {
       "type": "quest",
       "label": "Quest reward: My Cabbages XV (×100)"
+    }
+  ],
+  "Esperium": [
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
     }
   ],
   "Essence of Slime": [
@@ -2731,6 +3663,18 @@
     {
       "type": "password",
       "label": "Password \"palpatine\" (×1)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 6,177,800 Bird Egg goal (×10, Jun 2025)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 2,408,700 Shiny Beetle goal (×10, May 2024)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 665,800 Bacon goal (×10, Jan 2024)"
     }
   ],
   "Event Token": [
@@ -2757,6 +3701,10 @@
     {
       "type": "quest",
       "label": "Quest reward: Reindeer Safety Program III (×500)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 12,623,300 Conch Shell goal (×25, Dec 2024)"
     }
   ],
   "Explosive": [
@@ -2833,6 +3781,10 @@
     {
       "type": "quest",
       "label": "Quest reward: Secrets With Lorn I (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 67 reward (×160)"
     }
   ],
   "Fancy Chair": [
@@ -2861,6 +3813,14 @@
     {
       "type": "password",
       "label": "Password \"yub nub\" (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 52 reward (×150)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 152 reward (×1,500)"
     }
   ],
   "Fancy Guitar": [
@@ -2875,6 +3835,30 @@
     {
       "type": "password",
       "label": "Password \"spider-punk\" (×1)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 129,116,000 Iron Cup goal (×15, Dec 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 5,049,600 Blue Catfish goal (×15, Jul 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 884,400 Bacon goal (×15, Jun 2026)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 8 reward (×100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 57 reward (×150)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 67 reward (×160)"
     }
   ],
   "Fancy Pan Flute": [
@@ -2895,6 +3879,14 @@
     {
       "type": "quest",
       "label": "Quest reward: Strange Companions XXXVI (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 67 reward (×160)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 167 reward (×1,600)"
     }
   ],
   "Fancy Shoe": [
@@ -2937,12 +3929,34 @@
     {
       "type": "quest",
       "label": "Quest reward: Now You See It (×1)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
+    }
+  ],
+  "Feed": [
+    {
+      "type": "tower",
+      "label": "Tower Lv 57 reward (×150)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 88 reward (×180)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 157 reward (×1,500)"
     }
   ],
   "Fern Leaf": [
     {
       "type": "quest",
       "label": "Quest reward: Shipwrecked! (×25)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
     }
   ],
   "Festive Eggnog": [
@@ -3009,6 +4023,18 @@
     {
       "type": "quest",
       "label": "Quest reward: The Light Continues I (×5)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 843,200 Old Boot goal (×1, Jul 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 5,234,800 Bird Egg goal (×1, Jan 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 3,809,400 Peas goal (×1, Jul 2025)"
     }
   ],
   "Fish Bones": [
@@ -3035,6 +4061,20 @@
     {
       "type": "quest",
       "label": "Quest reward: Bowling for Goldie X (×1)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
+    }
+  ],
+  "Fishing Hook": [
+    {
+      "type": "quest",
+      "label": "Event quest reward: Crush of Waves IV (×1, ended Aug 2026)"
+    },
+    {
+      "type": "quest",
+      "label": "Event quest reward: Lorn's Awakening XIII (×1, ended Jul 2026)"
     }
   ],
   "Fishing Net": [
@@ -3093,12 +4133,62 @@
     {
       "type": "quest",
       "label": "Quest reward: Shoveling Snow I - K (×20)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 5,965,300 Seahorse goal (×30, Dec 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 10,682,100 Bird Egg goal (×100, Dec 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 25,724,900 Twine goal (×100, Nov 2026)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 4 reward (×100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 21 reward (×120)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 30 reward (×120)"
     }
   ],
   "Flamejack": [
     {
       "type": "wishing-well",
       "label": "Wishing Well: throw Herbs (16.7%)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 35 reward (×130)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 135 reward (×1,300)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 235 reward (×2,300)"
+    }
+  ],
+  "Flarefin": [
+    {
+      "type": "tower",
+      "label": "Tower Lv 5 reward (×100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 35 reward (×130)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 105 reward (×1,000)"
     }
   ],
   "Flarite": [
@@ -3129,18 +4219,42 @@
     {
       "type": "npc",
       "label": "Mariya friendship Lv 30 (×100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 57 reward (×150)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 88 reward (×180)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 188 reward (×1,800)"
     }
   ],
   "Fluorifish": [
     {
       "type": "quest",
       "label": "Quest reward: Strange Stones VI (×10)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 15 reward (×110)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 115 reward (×1,100)"
     }
   ],
   "Flywheel": [
     {
       "type": "quest",
       "label": "Quest reward: A Study of Color XI (×50)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 337 reward (×3,370)"
     }
   ],
   "Freaky Picture": [
@@ -3193,6 +4307,24 @@
     {
       "type": "quest",
       "label": "Quest reward: A Way Back XVIII (×10)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 29 reward (×120)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 129 reward (×1,200)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 229 reward (×2,200)"
+    }
+  ],
+  "Frosteye": [
+    {
+      "type": "tower",
+      "label": "Tower Lv 175 reward (×1,700)"
     }
   ],
   "Frozen Bones": [
@@ -3209,18 +4341,36 @@
     {
       "type": "exchange",
       "label": "Exchange Center: 100 Cabbage → 5 (last seen Jan 2023)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 174 reward (×25)"
     }
   ],
   "Frozen Peas": [
     {
       "type": "exchange",
       "label": "Exchange Center: 500 Peas → 10 (last seen Jan 2023)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 174 reward (×100)"
     }
   ],
   "Frozen Pine": [
     {
       "type": "exchange",
       "label": "Exchange Center: 100 Pine Tree → 5 (last seen Jan 2023)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 174 reward (×25)"
+    }
+  ],
+  "Frozen Sheepshead": [
+    {
+      "type": "community-center",
+      "label": "Community Center: 200,000 Frozen Spyfish goal (×100, Dec 2023)"
     }
   ],
   "Fruit Punch": [
@@ -3251,6 +4401,38 @@
     {
       "type": "quest",
       "label": "Quest reward: Archeology Requires Knowhow III (×50)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 215 reward (×215)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 238 reward (×238)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 248 reward (×248)"
+    }
+  ],
+  "Fuzzy Chick 01": [
+    {
+      "type": "community-center",
+      "label": "Community Center: 4,991,400 Bird Egg goal (×1, Apr 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 14,294,000 Twine goal (×1, Apr 2025)"
+    }
+  ],
+  "Fuzzy Chick 08": [
+    {
+      "type": "community-center",
+      "label": "Community Center: 200,000 Egg of Life goal (×1, Apr 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 200,000 Egg of Life goal (×1, Apr 2025)"
     }
   ],
   "Fuzzy Chick 09": [
@@ -3267,6 +4449,32 @@
     {
       "type": "quest",
       "label": "Quest reward: Mane Hospital III (×350)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 6 reward (×100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 106 reward (×1,000)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 206 reward (×2,000)"
+    }
+  ],
+  "Garnet Ring": [
+    {
+      "type": "tower",
+      "label": "Tower Lv 28 reward (×120)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 66 reward (×160)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 128 reward (×1,200)"
     }
   ],
   "Gary's Diary Page 36": [
@@ -3311,6 +4519,14 @@
     {
       "type": "wishing-well",
       "label": "Wishing Well: throw Horned Beetle (25%)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 78 reward (×170)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 178 reward (×1,700)"
     }
   ],
   "Giant Squid": [
@@ -3321,6 +4537,14 @@
     {
       "type": "password",
       "label": "Password \"watchmen\" (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 85 reward (×180)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 185 reward (×1,800)"
     }
   ],
   "Gingerbread Man": [
@@ -3345,6 +4569,10 @@
     {
       "type": "quest",
       "label": "Quest reward: Breaking The Ice VI (×5)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 322 reward (×3,220)"
     }
   ],
   "Glass Bottle": [
@@ -3375,6 +4603,20 @@
     {
       "type": "quest",
       "label": "Quest reward: Fishing Tournament VIII (×100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 38 reward (×130)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 138 reward (×1,300)"
+    }
+  ],
+  "Glass Jar": [
+    {
+      "type": "tower",
+      "label": "Tower Lv 265 reward (×2,650)"
     }
   ],
   "Glass Orb": [
@@ -3397,6 +4639,18 @@
     {
       "type": "quest",
       "label": "Quest reward: 99 Bottles XCVIII (×99)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 32 reward (×130)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 62 reward (×160)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 132 reward (×1,300)"
     }
   ],
   "Globber": [
@@ -3415,6 +4669,12 @@
     {
       "type": "quest",
       "label": "Quest reward: Return Our Lost Friend IV (×1)"
+    }
+  ],
+  "Gloorp": [
+    {
+      "type": "community-center",
+      "label": "Community Center: 11,727,400 Drum goal (×2, May 2026)"
     }
   ],
   "Gold Boot": [
@@ -3459,6 +4719,18 @@
     {
       "type": "quest",
       "label": "Quest reward: Feathers VI (×5)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 34 reward (×130)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 134 reward (×1,300)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 236 reward (×2,300)"
     }
   ],
   "Gold Catfish": [
@@ -3519,12 +4791,44 @@
     {
       "type": "quest",
       "label": "Quest reward: Find A Way IX (×5)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 8,457,400 Blue Catfish goal (×10, Mar 2025)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 5,427,100 Eggs goal (×10, Sep 2024)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 1,129,400 Apple goal (×10, Sep 2024)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 65 reward (×160)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 165 reward (×1,600)"
     }
   ],
   "Gold Crab": [
     {
       "type": "npc",
       "label": "Borgen friendship Lv 60 (×3)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 47 reward (×140)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 147 reward (×1,400)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 243 reward (×2,400)"
     }
   ],
   "Gold Cucumber": [
@@ -3551,6 +4855,18 @@
     {
       "type": "password",
       "label": "Password \"golden\" (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 34 reward (×130)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 94 reward (×190)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 134 reward (×1,300)"
     }
   ],
   "Gold Drum": [
@@ -3565,6 +4881,24 @@
     {
       "type": "quest",
       "label": "Quest reward: There’s A Way VIII (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 65 reward (×160)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 165 reward (×1,600)"
+    }
+  ],
+  "Gold Egg": [
+    {
+      "type": "quest",
+      "label": "Event quest reward: Eggstremely Magical VI (×1, ended May 2026)"
+    },
+    {
+      "type": "quest",
+      "label": "Event quest reward: Eggstremely Valuable XIII (×1, ended May 2026)"
     }
   ],
   "Gold Eggplant": [
@@ -3587,6 +4921,18 @@
     {
       "type": "wishing-well",
       "label": "Wishing Well: throw Gold Peas (25%)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 34 reward (×130)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 94 reward (×190)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 134 reward (×1,300)"
     }
   ],
   "Gold Feather": [
@@ -3661,6 +5007,30 @@
     {
       "type": "quest",
       "label": "Quest reward: Feathers VIII (×1)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 1,503,600 Apple goal (×15, Dec 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 38,919,700 Steak goal (×10, Oct 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 9,349,300 Blue Sea Bass goal (×15, Aug 2026)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 54 reward (×150)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 79 reward (×170)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 154 reward (×1,500)"
     }
   ],
   "Gold Flier": [
@@ -3775,6 +5145,30 @@
     {
       "type": "quest",
       "label": "Quest reward: Shoveling Snow I - C (×2)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 9,619,900 4-leaf Clover goal (×10, Dec 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 2,741,000 Fern Leaf goal (×10, Nov 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 30,223,000 Steak goal (×10, Sep 2026)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 54 reward (×150)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 79 reward (×170)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 154 reward (×1,500)"
     }
   ],
   "Gold Peas": [
@@ -3797,6 +5191,30 @@
     {
       "type": "skill",
       "label": "Farming Lv 60 reward (×24)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 6,177,800 Bird Egg goal (×10, Dec 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 24,202,900 Coal goal (×10, Dec 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 8,394,500 Bucket goal (×10, Sep 2026)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 54 reward (×150)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 94 reward (×190)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 154 reward (×1,500)"
     }
   ],
   "Gold Peppers": [
@@ -3815,6 +5233,30 @@
     {
       "type": "password",
       "label": "Password \"red rising\" (×10)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 50,815,000 Steak goal (×50, Oct 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 2,865,900 Apple goal (×50, Sep 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 20,402,200 Coal goal (×50, Aug 2026)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 4 reward (×100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 104 reward (×1,000)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 204 reward (×2,000)"
     }
   ],
   "Gold Potato": [
@@ -3851,6 +5293,26 @@
     {
       "type": "quest",
       "label": "Quest reward: Find A Way V (×2)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 3,928,700 Marlin goal (×10, Jul 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 16,504,200 Starfish goal (×10, Jul 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 4,297,900 Mushroom goal (×10, Jun 2026)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 65 reward (×160)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 165 reward (×1,600)"
     }
   ],
   "Gold Sea Crest": [
@@ -3869,6 +5331,10 @@
     {
       "type": "quest",
       "label": "Quest reward: A Study of Color XV (×25)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 194 reward (×1,900)"
     }
   ],
   "Gold Trout": [
@@ -3931,6 +5397,26 @@
     {
       "type": "quest",
       "label": "Quest reward: Covert Santa VII (×1)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 2,000,000 Blue Gel goal (×3, Jun 2022)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 200,000 Herbs goal (×3, Jan 2022)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 49 reward (×140)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 75 reward (×170)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 149 reward (×1,400)"
     }
   ],
   "Goldgill": [
@@ -3953,6 +5439,18 @@
     {
       "type": "temple",
       "label": "Temple: offer 300 Pair of Boots (×10)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 47 reward (×140)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 147 reward (×1,400)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 243 reward (×2,400)"
     }
   ],
   "Goldjack": [
@@ -3997,6 +5495,26 @@
     {
       "type": "quest",
       "label": "Quest reward: A Way Back XIV (×5)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 1,456,200 Pine Cone goal (×5, Jul 2022)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 1,300,000 MIAB goal (×5, Mar 2022)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 47 reward (×140)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 147 reward (×1,400)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 243 reward (×2,400)"
     }
   ],
   "Gouda": [
@@ -4039,6 +5557,18 @@
     {
       "type": "quest",
       "label": "Quest reward: Pet Spider IV (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 39 reward (×130)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 139 reward (×1,300)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 231 reward (×2,300)"
     }
   ],
   "Grab Bag 07": [
@@ -4097,6 +5627,28 @@
     {
       "type": "quest",
       "label": "Quest reward: Could One Occasion Kindly Involve Everyone? III (×100)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 2,500,000 Trout goal (×3, Mar 2022)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 58 reward (×150)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 89 reward (×180)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 158 reward (×1,500)"
+    }
+  ],
+  "Grand Piano": [
+    {
+      "type": "tower",
+      "label": "Tower Lv 294 reward (×294)"
     }
   ],
   "Grape Juice": [
@@ -4123,6 +5675,30 @@
     {
       "type": "quest",
       "label": "Quest reward: Spirit of the Cards IV (×100)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 6,272,300 Horseshoe goal (×3, Jul 2023)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 2,000,000 Grapes goal (×3, Feb 2022)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 250,000 Leek goal (×3, Jan 2022)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 81 reward (×180)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 181 reward (×1,800)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 308 reward (×308)"
     }
   ],
   "Grapes": [
@@ -4157,6 +5733,30 @@
     {
       "type": "quest",
       "label": "Quest reward: Corn of Interest Part 17 (×2000)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 11,718,400 Blue Catfish goal (×100, Jun 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 2,715,900 Apple goal (×100, Mar 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 958,000 Bacon goal (×100, Jan 2026)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 11 reward (×110)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 39 reward (×130)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 91 reward (×190)"
     }
   ],
   "Grasshopper": [
@@ -4167,6 +5767,30 @@
     {
       "type": "quest",
       "label": "Quest reward: Gossip Gelding IV (×100)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 9,927,600 Seahorse goal (×40, Dec 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 2,767,500 Bluegill goal (×40, Dec 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 16,563,600 Eggs goal (×40, Dec 2026)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 9 reward (×100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 109 reward (×1,000)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 209 reward (×2,000)"
     }
   ],
   "Gravy Boat": [
@@ -4179,6 +5803,10 @@
     {
       "type": "password",
       "label": "Password \"green initiative\" (×10)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
     }
   ],
   "Green Cloak": [
@@ -4189,12 +5817,28 @@
     {
       "type": "quest",
       "label": "Quest reward: Secretly A Society Summons You IX (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 46 reward (×140)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 146 reward (×1,400)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 244 reward (×2,400)"
     }
   ],
   "Green Diary": [
     {
       "type": "password",
       "label": "Password \"green initiative\" (×5)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
     }
   ],
   "Green Dye": [
@@ -4217,6 +5861,20 @@
     {
       "type": "quest",
       "label": "Quest reward: A Study of Color V (×100)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 258 reward (×2,580)"
+    }
+  ],
+  "Green Halite": [
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
     }
   ],
   "Green Jellyfish": [
@@ -4231,6 +5889,12 @@
     {
       "type": "quest",
       "label": "Quest reward: Strange Stones VII (×20)"
+    }
+  ],
+  "Green Parchment": [
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
     }
   ],
   "Green Scarf": [
@@ -4255,6 +5919,20 @@
     {
       "type": "password",
       "label": "Password \"defense\" (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 58 reward (×150)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 158 reward (×1,500)"
+    }
+  ],
+  "Green Top Hat": [
+    {
+      "type": "community-center",
+      "label": "Community Center: 1,500,000 Green Dye goal (×1, Mar 2022)"
     }
   ],
   "Grubs": [
@@ -4323,6 +6001,10 @@
     {
       "type": "quest",
       "label": "Quest reward: Bowling for Goldie VII (×35)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 3,000,000 Worms goal (×100, Jan 2022)"
     }
   ],
   "Hammer": [
@@ -4403,6 +6085,10 @@
     {
       "type": "quest",
       "label": "Quest reward: Sound Unstable IV (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 332 reward (×33)"
     }
   ],
   "Heart Container": [
@@ -4421,12 +6107,30 @@
     {
       "type": "quest",
       "label": "Quest reward: I Hate To Bug You VII (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 250 reward (×10)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 330 reward (×3)"
     }
   ],
   "Heart Necklace": [
     {
       "type": "password",
       "label": "Password \"i love you\" (×1)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 500,000 Valentines Card goal (×25, Feb 2022)"
+    }
+  ],
+  "Heart Necklace Right Piece": [
+    {
+      "type": "quest",
+      "label": "Event quest reward: TRU3 70V3 I (×130, ended Mar 2026)"
     }
   ],
   "Hearts": [
@@ -4449,6 +6153,10 @@
     {
       "type": "quest",
       "label": "Quest reward: Pleasantly Arbitrating Misconstrued Relational Affronts, Troubles Skirted XII (×2)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 282 reward (×28)"
     }
   ],
   "Herbs": [
@@ -4467,6 +6175,18 @@
     {
       "type": "password",
       "label": "Password \"eucalyptus\" (×1)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 1,000,000 Slimestone goal (×10, Apr 2022)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 58 reward (×150)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 158 reward (×1,500)"
     }
   ],
   "Hickory Omelette": [
@@ -4499,6 +6219,10 @@
     {
       "type": "quest",
       "label": "Quest reward: Sweet Tooth II (×200)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
     }
   ],
   "Hockey Mask": [
@@ -4591,6 +6315,30 @@
     {
       "type": "quest",
       "label": "Quest reward: Blizzard Warning IV - C (×5)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 27,063,600 Stone goal (×7, Dec 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 2,061,800 Potato goal (×10, Dec 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 9,533,100 Starfish goal (×10, Nov 2026)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 12 reward (×110)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 74 reward (×170)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 112 reward (×1,100)"
     }
   ],
   "Honeycomb": [
@@ -4659,6 +6407,18 @@
     {
       "type": "quest",
       "label": "Quest reward: Lost Reindeer VI (×50)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 78 reward (×170)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 178 reward (×1,700)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 341 reward (×3,410)"
     }
   ],
   "Horseshoe": [
@@ -4715,6 +6475,18 @@
     {
       "type": "quest",
       "label": "Quest reward: Plumming The Depths IV (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 28 reward (×120)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 97 reward (×190)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 128 reward (×1,200)"
     }
   ],
   "Iced Tea": [
@@ -4753,12 +6525,48 @@
     {
       "type": "quest",
       "label": "Quest reward: Unlikely Pair XIX (×200)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 6,147,300 Peppers goal (×25, May 2023)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 1,789,900 Carrot goal (×25, Mar 2023)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 5,424,100 Steak goal (×25, Nov 2022)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 40 reward (×130)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 70 reward (×160)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 81 reward (×180)"
     }
   ],
   "Inferno Sphere": [
     {
       "type": "quest",
       "label": "Quest reward: A Way Forward XI (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 26 reward (×120)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 48 reward (×140)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 96 reward (×190)"
     }
   ],
   "Iron": [
@@ -4811,6 +6619,10 @@
     {
       "type": "quest",
       "label": "Quest reward: A Real Gem I (×1)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
     }
   ],
   "Iron Ring": [
@@ -4851,6 +6663,26 @@
     {
       "type": "password",
       "label": "Password \"haunted house\" (×5)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 3,181,300 Bucket goal (×25, Oct 2023)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 5,005,200 Milk goal (×25, Oct 2023)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 886,400 Purple Diary goal (×50, Oct 2023)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 64 reward (×160)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 277 reward (×2,770)"
     }
   ],
   "Jade": [
@@ -4861,6 +6693,38 @@
     {
       "type": "quest",
       "label": "Quest reward: Consequences and Defenses IV (×20)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 6 reward (×100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 56 reward (×150)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 106 reward (×1,000)"
+    }
+  ],
+  "Jade Charm": [
+    {
+      "type": "tower",
+      "label": "Tower Lv 16 reward (×110)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 66 reward (×160)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 116 reward (×1,100)"
+    }
+  ],
+  "Jar of Pickles": [
+    {
+      "type": "tower",
+      "label": "Tower Lv 238 reward (×238)"
     }
   ],
   "Joker": [
@@ -4883,6 +6747,14 @@
     {
       "type": "quest",
       "label": "Quest reward: Far Away XXXIII (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 242 reward (×24)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 265 reward (×26)"
     }
   ],
   "Jumbo Fish": [
@@ -4911,6 +6783,24 @@
       "label": "Quest reward: Far Away XXIV (×1)"
     }
   ],
+  "Lantern": [
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open Cid's Minecart 01"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 28 reward (×120)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 128 reward (×1,200)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 228 reward (×2,200)"
+    }
+  ],
   "Large Chest 01": [
     {
       "type": "quest",
@@ -4923,6 +6813,30 @@
     {
       "type": "quest",
       "label": "Quest reward: A Better Understanding I (×5)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 2,496,400 Fern Leaf goal (×1, Apr 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 980,900 Purple Diary goal (×1, Jun 2025)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 52,603,300 Stone goal (×1, Feb 2025)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 27 reward (×120)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 77 reward (×170)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 127 reward (×1,200)"
     }
   ],
   "Large Chest 02": [
@@ -4945,12 +6859,52 @@
     {
       "type": "quest",
       "label": "Quest reward: Defenses and Consequences XXII (×5)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 2,976,800 Shovel goal (×3, Dec 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 4,461,800 Purple Diary goal (×3, Dec 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 2,771,600 Milk goal (×3, Nov 2026)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 45 reward (×140)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 98 reward (×190)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 145 reward (×1,400)"
     }
   ],
   "Large Clam Shell": [
     {
       "type": "npc",
       "label": "Borgen friendship Lv 60 (×3)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 400,000 Herbs goal (×2, Dec 2021)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 25 reward (×120)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 48 reward (×140)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 69 reward (×160)"
     }
   ],
   "Large Net": [
@@ -5045,18 +6999,54 @@
     {
       "type": "quest",
       "label": "Quest reward: Jubilee Invitation XV (×250)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 1,002,500 Bluegill goal (×10, Nov 2022)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 1,000,000 Rope goal (×5, Apr 2022)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 59 reward (×150)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 71 reward (×170)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 98 reward (×190)"
     }
   ],
   "Largemouth Bass": [
     {
       "type": "password",
       "label": "Password \"drum\" (×5)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
     }
   ],
   "Lava Sphere": [
     {
       "type": "quest",
       "label": "Quest reward: Strange Stones Exigent (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 26 reward (×120)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 48 reward (×140)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 96 reward (×190)"
     }
   ],
   "Leather": [
@@ -5083,6 +7073,18 @@
     {
       "type": "quest",
       "label": "Quest reward: Giamics' Jubilee XII (×1000)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 4,987,500 Green Parchment goal (×100, Sep 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 4,831,700 Shovel goal (×100, Aug 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 6,816,800 Peppers goal (×100, Jul 2026)"
     }
   ],
   "Leather Bag": [
@@ -5111,6 +7113,10 @@
     {
       "type": "quest",
       "label": "Quest reward: Secretly A Society Summons You IX (×1)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
     }
   ],
   "Leek": [
@@ -5151,6 +7157,18 @@
     {
       "type": "quest",
       "label": "Quest reward: A Way Forward X (×180)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 41 reward (×140)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 91 reward (×190)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 141 reward (×1,400)"
     }
   ],
   "Lemon Cream Pie": [
@@ -5197,6 +7215,30 @@
     {
       "type": "quest",
       "label": "Quest reward: Could One Occasion Kindly Involve Everyone? IV (×5)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 7,302,400 Antler goal (×1, Dec 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 18,493,700 Starfish goal (×1, Jan 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 2,996,800 Green Parchment goal (×1, Jul 2025)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 235 reward (×230)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 289 reward (×28)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 305 reward (×30)"
     }
   ],
   "Lemon Quartz": [
@@ -5229,6 +7271,18 @@
     {
       "type": "quest",
       "label": "Quest reward: Bling Things (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 36 reward (×130)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 136 reward (×1,300)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 234 reward (×2,300)"
     }
   ],
   "Lemonade": [
@@ -5287,6 +7341,36 @@
     {
       "type": "quest",
       "label": "Quest reward: Pirate's Cove IV (×20)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 13,510,600 Trout goal (×75, Nov 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 25,724,900 Twine goal (×75, Aug 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 6,547,700 Peppers goal (×75, Jun 2026)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 20 reward (×110)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 61 reward (×160)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 101 reward (×1,000)"
+    }
+  ],
+  "Letter to North Pole": [
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open Holiday Cheer Bundle 02"
     }
   ],
   "Library Card": [
@@ -5327,6 +7411,10 @@
     {
       "type": "quest",
       "label": "Quest reward: Let's Play Pirates V (×1)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
     }
   ],
   "Lovely Cookies": [
@@ -5385,6 +7473,10 @@
     {
       "type": "quest",
       "label": "Quest reward: Distant Illusions VIII (×3)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 332 reward (×33)"
     }
   ],
   "Machine Part": [
@@ -5405,6 +7497,18 @@
     {
       "type": "quest",
       "label": "Quest reward: Far Away XIII (×500)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 166 reward (×1,600)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 295 reward (×2,950)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 307 reward (×3,070)"
     }
   ],
   "Mackerel": [
@@ -5441,6 +7545,26 @@
     {
       "type": "quest",
       "label": "Quest reward: Parts Unknown XIII (×2)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 4,460,200 Carrot goal (×25, Dec 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 9,322,700 Clownfish goal (×25, May 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 2,696,600 Seahorse goal (×25, May 2026)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 76 reward (×170)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 176 reward (×1,700)"
     }
   ],
   "Magna Core": [
@@ -5459,6 +7583,10 @@
     {
       "type": "quest",
       "label": "Quest reward: Distant Illusions IV (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 287 reward (×287)"
     }
   ],
   "Magna Quartz": [
@@ -5489,6 +7617,26 @@
     {
       "type": "quest",
       "label": "Quest reward: Shoveling Snow V - B (×10)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 14,109,200 Starfish goal (×10, Nov 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 12,019,000 Starfish goal (×10, Nov 2025)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 4,771,600 Bluegill goal (×10, Sep 2025)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 76 reward (×170)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 176 reward (×1,700)"
     }
   ],
   "Magnifying Glass": [
@@ -5511,6 +7659,12 @@
       "label": "Are You Smarter Than Star Meerif? quiz (score 100, ×1)"
     }
   ],
+  "Mashed Potatoes": [
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open Cornucopia 04"
+    }
+  ],
   "Maverick Chip": [
     {
       "type": "quest",
@@ -5523,6 +7677,10 @@
     {
       "type": "quest",
       "label": "Quest reward: The Masonry Requires Activity XXV (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 325 reward (×3)"
     }
   ],
   "Mayonnaise": [
@@ -5563,6 +7721,18 @@
     {
       "type": "quest",
       "label": "Quest reward: Bowling for Goldie VII (×10)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 2,172,700 Mushroom goal (×200, Nov 2025)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 49,458,500 Steak goal (×200, Sep 2025)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 31,196,700 Board goal (×200, Sep 2025)"
     }
   ],
   "Medium Chest 02": [
@@ -5577,6 +7747,18 @@
     {
       "type": "quest",
       "label": "Quest reward: A Way Forward VIII (×2)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 45 reward (×140)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 145 reward (×1,400)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 245 reward (×2,400)"
     }
   ],
   "Mermaid's Necklace": [
@@ -5775,6 +7957,22 @@
     {
       "type": "quest",
       "label": "Quest reward: Consequences and Defenses III (×7)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 1,400,000 Prism Shard goal (×25, Apr 2022)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 76 reward (×170)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 176 reward (×1,700)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 347 reward (×3,470)"
     }
   ],
   "Mossy Stone": [
@@ -5815,6 +8013,18 @@
     {
       "type": "quest",
       "label": "Quest reward: Problems Start Arising I (×250)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 7,589,300 Bird Egg goal (×1, Nov 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 5,047,600 4-leaf Clover goal (×1, Apr 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 3,089,700 Shovel goal (×1, Jan 2026)"
     }
   ],
   "Mushroom": [
@@ -5887,6 +8097,18 @@
     {
       "type": "quest",
       "label": "Quest reward: A Way Back XXIV (×1000)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 72 reward (×170)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 172 reward (×1,700)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 269 reward (×2,690)"
     }
   ],
   "Mushroom Stew": [
@@ -5915,6 +8137,20 @@
       "label": "Quest reward: Howling At The Mine III (×5)"
     }
   ],
+  "Mussel": [
+    {
+      "type": "community-center",
+      "label": "Community Center: 981,700 Tomato goal (×100, Dec 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 14,663,300 Coal goal (×100, Jul 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 15,550,000 Bluegill goal (×100, Jul 2026)"
+    }
+  ],
   "Mystic Ring": [
     {
       "type": "password",
@@ -5927,6 +8163,18 @@
     {
       "type": "quest",
       "label": "Quest reward: Conjure Up A New Recipe I (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 16 reward (×110)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 82 reward (×180)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 116 reward (×1,100)"
     }
   ],
   "Mystical Staff": [
@@ -5941,6 +8189,12 @@
     {
       "type": "quest",
       "label": "Quest reward: Giamics' Jubilee VIII (×1)"
+    }
+  ],
+  "Nailed Board": [
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
     }
   ],
   "Nails": [
@@ -5993,6 +8247,10 @@
     {
       "type": "quest",
       "label": "Quest reward: Peculiar Endings IV (×10)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open Takeout Bag 02"
     }
   ],
   "Notary Certificate": [
@@ -6009,6 +8267,18 @@
     {
       "type": "skill",
       "label": "Crafting Lv 99 reward (×999)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 52 reward (×150)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 152 reward (×1,500)"
     }
   ],
   "Octopus": [
@@ -6019,6 +8289,18 @@
     {
       "type": "wishing-well",
       "label": "Wishing Well: throw Ancient Coin (8.3%)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 55 reward (×150)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 85 reward (×180)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 155 reward (×1,500)"
     }
   ],
   "Official Share": [
@@ -6051,6 +8333,10 @@
     {
       "type": "quest",
       "label": "Quest reward: A Real Gem I (×2)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
     }
   ],
   "Onion": [
@@ -6077,6 +8363,10 @@
     {
       "type": "quest",
       "label": "Quest reward: Strange Companions XXI (×500)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
     }
   ],
   "Onion Seeds": [
@@ -6155,6 +8445,30 @@
     {
       "type": "quest",
       "label": "Quest reward: Shoveling Snow I - B (×36)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 10,889,900 Marlin goal (×300, Dec 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 39,797,000 Steak goal (×300, Oct 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 9,313,500 Bluegill goal (×300, Sep 2026)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 41 reward (×140)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 91 reward (×190)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 141 reward (×1,400)"
     }
   ],
   "Orange Flowers": [
@@ -6199,6 +8513,30 @@
     {
       "type": "quest",
       "label": "Quest reward: A Way Back XXVIII (×10)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 3,659,700 Shovel goal (×10, Nov 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 3,662,600 Aquamarine goal (×10, Oct 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 37,390,700 Trout goal (×10, Jun 2026)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 9 reward (×100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 109 reward (×1,000)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 209 reward (×2,000)"
     }
   ],
   "Orange Juice": [
@@ -6361,6 +8699,30 @@
     {
       "type": "quest",
       "label": "Quest reward: Shoveling Snow VII (×50)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 26,078,100 Drum goal (×100, Dec 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 3,850,000 Seahorse goal (×125, Nov 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 3,960,100 Bucket goal (×100, Aug 2026)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 1 reward (×100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 10 reward (×100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 21 reward (×120)"
     }
   ],
   "Over The Moon": [
@@ -6389,6 +8751,12 @@
       "label": "Quest reward: Monster Hunter IV (×10)"
     }
   ],
+  "Pair of Boots": [
+    {
+      "type": "tower",
+      "label": "Tower Lv 179 reward (×1,700)"
+    }
+  ],
   "Paper Receipt": [
     {
       "type": "quest",
@@ -6401,6 +8769,16 @@
     {
       "type": "quest",
       "label": "Quest reward: Defenses and Consequences XX (×1)"
+    }
+  ],
+  "Party Horn": [
+    {
+      "type": "quest",
+      "label": "Event quest reward: Party Corn I (×1, ended Jun 2026)"
+    },
+    {
+      "type": "quest",
+      "label": "Event quest reward: Air of Celebration II (×1, ended Jun 2025)"
     }
   ],
   "Peach": [
@@ -6423,6 +8801,18 @@
     {
       "type": "quest",
       "label": "Quest reward: Far Away XVIII (×10)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 205 reward (×500)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 348 reward (×348)"
     }
   ],
   "Peach Juice": [
@@ -6453,6 +8843,10 @@
     {
       "type": "quest",
       "label": "Quest reward: Unexpected Visitor XVIII (×25)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 201 reward (×2,000)"
     }
   ],
   "Peafowl Feather": [
@@ -6483,6 +8877,20 @@
       "label": "Quest reward: The Right Snacks I (×1)"
     }
   ],
+  "Pearl Necklace": [
+    {
+      "type": "tower",
+      "label": "Tower Lv 36 reward (×130)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 82 reward (×180)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 136 reward (×1,300)"
+    }
+  ],
   "Peas": [
     {
       "type": "farming",
@@ -6495,6 +8903,12 @@
     {
       "type": "quest",
       "label": "Quest reward: Breaking The Ice Even Icier II (×1000)"
+    }
+  ],
+  "Peg Leg": [
+    {
+      "type": "quest",
+      "label": "Event quest reward: Befriending Buddy II (×1, ended Sep 2026)"
     }
   ],
   "Pencil": [
@@ -6525,6 +8939,20 @@
     {
       "type": "quest",
       "label": "Quest reward: Fun Underground Now II (×100)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open Mining Bag 01"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
+    }
+  ],
+  "Piece of Cake": [
+    {
+      "type": "quest",
+      "label": "Event quest reward: Candy Causes I (×1, ended Jun 2026)"
     }
   ],
   "Piece of Heart": [
@@ -6555,18 +8983,42 @@
     {
       "type": "quest",
       "label": "Quest reward: Excuuuse me, Farmer IV (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 199 reward (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 346 reward (×34)"
     }
   ],
   "Piñata Whop Stick": [
     {
       "type": "password",
       "label": "Password \"wild moves\" (×5)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 8,558,600 Acorn goal (×20, May 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 9,619,900 4-leaf Clover goal (×20, May 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 3,820,600 Carrot goal (×20, May 2026)"
     }
   ],
   "Pine Board": [
     {
       "type": "quest",
       "label": "Quest reward: Distant Illusions IX (×5000)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 298 reward (×2,980)"
     }
   ],
   "Pine Cone": [
@@ -6587,6 +9039,38 @@
     {
       "type": "skill",
       "label": "Farming Lv 50 reward (×20)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 12 reward (×110)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 64 reward (×160)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 112 reward (×1,100)"
+    }
+  ],
+  "Pineapple": [
+    {
+      "type": "quest",
+      "label": "Event quest reward: Everybunny Wants To Be King V (×1, ended Oct 2026)"
+    },
+    {
+      "type": "quest",
+      "label": "Event quest reward: The Heat Makes It Hotter X (×1, ended Sep 2026)"
+    }
+  ],
+  "Pink Ribbon": [
+    {
+      "type": "quest",
+      "label": "Event quest reward: Lorn's Awakening XIII (×1, ended Jul 2026)"
+    },
+    {
+      "type": "quest",
+      "label": "Event quest reward: Be Mine XI (×1, ended Mar 2026)"
     }
   ],
   "Pirate Bandana": [
@@ -6663,6 +9147,20 @@
       "label": "Password \"cowabunga dude\" (×1)"
     }
   ],
+  "Plumbfish": [
+    {
+      "type": "tower",
+      "label": "Tower Lv 5 reward (×100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 55 reward (×150)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 105 reward (×1,000)"
+    }
+  ],
   "Pocket Watch": [
     {
       "type": "wishing-well",
@@ -6683,6 +9181,12 @@
     {
       "type": "quest",
       "label": "Quest reward: The Leaf and Ladle I (×250)"
+    }
+  ],
+  "Polished Boot": [
+    {
+      "type": "tower",
+      "label": "Tower Lv 172 reward (×1,700)"
     }
   ],
   "Popcorn": [
@@ -6751,6 +9255,24 @@
     {
       "type": "password",
       "label": "Password \"hot\" (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 37 reward (×130)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 137 reward (×1,300)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 233 reward (×2,300)"
+    }
+  ],
+  "Potato Battery": [
+    {
+      "type": "tower",
+      "label": "Tower Lv 296 reward (×296)"
     }
   ],
   "Potato Seeds": [
@@ -6831,6 +9353,12 @@
       "label": "Quest reward: Broiler Room (×16)"
     }
   ],
+  "Power Monitor": [
+    {
+      "type": "tower",
+      "label": "Tower Lv 282 reward (×2,820)"
+    }
+  ],
   "Prancer": [
     {
       "type": "temple",
@@ -6881,6 +9409,14 @@
     {
       "type": "quest",
       "label": "Quest reward: Pleasantly Arbitrating Misconstrued Relational Affronts, Troubles Skirted V (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 282 reward (×2)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 299 reward (×5)"
     }
   ],
   "Prune Juice": [
@@ -6907,6 +9443,32 @@
     {
       "type": "quest",
       "label": "Quest reward: Distant Illusions VI (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 257 reward (×2)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 284 reward (×2)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 296 reward (×2)"
+    }
+  ],
+  "Puffer": [
+    {
+      "type": "community-center",
+      "label": "Community Center: 1,024,800 Bacon goal (×100, Mar 2025)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 3,187,600 Acorn goal (×100, Sep 2023)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 3,167,600 Blue Catfish goal (×100, Mar 2023)"
     }
   ],
   "Pumpkin": [
@@ -6933,6 +9495,18 @@
     {
       "type": "quest",
       "label": "Quest reward: Secrets With Lorn I (×1)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 2,715,900 Apple goal (×100, Aug 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 28,799,800 Coal goal (×100, Jun 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 2,787,700 Purple Flower goal (×100, Jul 2025)"
     }
   ],
   "Pumpkin Spiced Milk": [
@@ -6955,6 +9529,12 @@
       "label": "Quest reward: Secretly A Society Summons You VIII (×1000)"
     }
   ],
+  "Purple Diary": [
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
+    }
+  ],
   "Purple Dye": [
     {
       "type": "quest",
@@ -6963,12 +9543,22 @@
     {
       "type": "quest",
       "label": "Quest reward: Far Away XIV (×2000)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 258 reward (×2,580)"
     }
   ],
   "Purple Flower": [
     {
       "type": "password",
       "label": "Password \"send this to someone you care about\" (×1)"
+    }
+  ],
+  "Purple Parchment": [
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
     }
   ],
   "QED Cell": [
@@ -6979,6 +9569,10 @@
     {
       "type": "password",
       "label": "Password \"lady liberty\" (×1)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 1,142,200 Antler goal (×10, Oct 2023)"
     }
   ],
   "Quandary Chowder": [
@@ -7027,6 +9621,10 @@
     {
       "type": "password",
       "label": "Password \"thoma\" (×1)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 1,429,700 Green Parchment goal (×1, Oct 2023)"
     }
   ],
   "Radish": [
@@ -7037,6 +9635,18 @@
     {
       "type": "skill",
       "label": "Farming Lv 10 reward (×12)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 53,019,200 Iron Cup goal (×100, Aug 2024)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 1,088,200 Apple goal (×100, Apr 2023)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 2,492,100 Trout goal (×100, Jan 2023)"
     }
   ],
   "Radish Seeds": [
@@ -7077,12 +9687,34 @@
     {
       "type": "quest",
       "label": "Quest reward: Far Away XXIV (×10)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 151 reward (×150)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 251 reward (×251)"
     }
   ],
   "Re'taw": [
     {
       "type": "quest",
       "label": "Quest reward: The Leaf and Ladle IV (×20)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 202 reward (×200)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 318 reward (×3,180)"
+    }
+  ],
+  "Re'taw Pail": [
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
     }
   ],
   "Red Berries": [
@@ -7117,6 +9749,10 @@
     {
       "type": "quest",
       "label": "Quest reward: Far Away XIV (×2000)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 288 reward (×2,880)"
     }
   ],
   "Red Flowers": [
@@ -7135,10 +9771,38 @@
       "label": "Wishing Well: throw Red Dye (33.3%)"
     }
   ],
+  "Red Starfish": [
+    {
+      "type": "tower",
+      "label": "Tower Lv 69 reward (×160)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 169 reward (×1,600)"
+    }
+  ],
   "Red Twine": [
     {
       "type": "quest",
       "label": "Quest reward: Pie Inversion Experimentation III (×1000)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 286 reward (×2,860)"
+    }
+  ],
+  "Redgill": [
+    {
+      "type": "tower",
+      "label": "Tower Lv 35 reward (×130)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 135 reward (×1,300)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 235 reward (×2,300)"
     }
   ],
   "Rice": [
@@ -7189,6 +9853,14 @@
     {
       "type": "quest",
       "label": "Quest reward: Parts Unknown X (×100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 72 reward (×170)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 172 reward (×1,700)"
     }
   ],
   "Rubber Duckie": [
@@ -7215,6 +9887,10 @@
     {
       "type": "quest",
       "label": "Quest reward: Far Away X (×100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 336 reward (×3,360)"
     }
   ],
   "Ruby": [
@@ -7229,6 +9905,28 @@
     {
       "type": "quest",
       "label": "Quest reward: A Better Understanding II (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 56 reward (×150)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 156 reward (×1,500)"
+    }
+  ],
+  "Ruby Coral": [
+    {
+      "type": "tower",
+      "label": "Tower Lv 25 reward (×120)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 95 reward (×190)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 125 reward (×1,200)"
     }
   ],
   "Ruby Ring": [
@@ -7239,6 +9937,20 @@
     {
       "type": "quest",
       "label": "Quest reward: Shimmering Masterpiece (×1)"
+    }
+  ],
+  "Ruby Scorpion": [
+    {
+      "type": "tower",
+      "label": "Tower Lv 42 reward (×140)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 142 reward (×1,400)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 248 reward (×2,400)"
     }
   ],
   "Runestone 01": [
@@ -7269,6 +9981,18 @@
     {
       "type": "quest",
       "label": "Quest reward: Lost Reindeer IV (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 3 reward (×100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 63 reward (×160)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 103 reward (×1,000)"
     }
   ],
   "Runestone 02": [
@@ -7291,6 +10015,18 @@
     {
       "type": "wishing-well",
       "label": "Wishing Well: throw Teapot (14.3%)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 3 reward (×100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 73 reward (×170)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 103 reward (×1,000)"
     }
   ],
   "Runestone 03": [
@@ -7301,6 +10037,18 @@
     {
       "type": "wishing-well",
       "label": "Wishing Well: throw Runestone 04 (33.3%)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 3 reward (×100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 73 reward (×170)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 103 reward (×1,000)"
     }
   ],
   "Runestone 04": [
@@ -7319,6 +10067,30 @@
     {
       "type": "quest",
       "label": "Quest reward: Pirate's Cove VII (×1)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 1,959,300 Apple goal (×1, Jun 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 28,430,000 Stone goal (×1, May 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 3,038,000 Purple Diary goal (×1, May 2026)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 13 reward (×110)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 73 reward (×170)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 113 reward (×1,100)"
     }
   ],
   "Runestone 05": [
@@ -7333,6 +10105,18 @@
     {
       "type": "wishing-well",
       "label": "Wishing Well: throw Shiny Beetle (25%)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 13 reward (×110)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 83 reward (×180)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 113 reward (×1,100)"
     }
   ],
   "Runestone 06": [
@@ -7351,6 +10135,18 @@
     {
       "type": "wishing-well",
       "label": "Wishing Well: throw Runestone 10 (33.3%)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 13 reward (×110)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 83 reward (×180)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 113 reward (×1,100)"
     }
   ],
   "Runestone 07": [
@@ -7373,6 +10169,18 @@
     {
       "type": "wishing-well",
       "label": "Wishing Well: throw Runestone 06 (25%)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 23 reward (×120)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 83 reward (×180)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 123 reward (×1,200)"
     }
   ],
   "Runestone 08": [
@@ -7391,6 +10199,18 @@
     {
       "type": "wishing-well",
       "label": "Wishing Well: throw Runestone 10 (33.3%)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 23 reward (×120)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 93 reward (×190)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 123 reward (×1,200)"
     }
   ],
   "Runestone 09": [
@@ -7409,6 +10229,18 @@
     {
       "type": "quest",
       "label": "Quest reward: Strange Stones III (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 23 reward (×120)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 93 reward (×190)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 123 reward (×1,200)"
     }
   ],
   "Runestone 10": [
@@ -7435,6 +10267,18 @@
     {
       "type": "wishing-well",
       "label": "Wishing Well: throw Runestone 09 (33.3%)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 33 reward (×130)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 93 reward (×190)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 133 reward (×1,300)"
     }
   ],
   "Runestone 11": [
@@ -7457,30 +10301,94 @@
     {
       "type": "quest",
       "label": "Quest reward: Lost and Found (×2)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 500,000 Corn goal (×1, Dec 2021)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 33 reward (×130)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 133 reward (×1,300)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 237 reward (×2,300)"
     }
   ],
   "Runestone 12": [
     {
       "type": "quest",
       "label": "Quest reward: Lost and Found (×2)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 33 reward (×130)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 133 reward (×1,300)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 237 reward (×2,300)"
     }
   ],
   "Runestone 13": [
     {
       "type": "quest",
       "label": "Quest reward: Lost and Found (×2)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 43 reward (×140)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 143 reward (×1,400)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 247 reward (×2,400)"
     }
   ],
   "Runestone 14": [
     {
       "type": "quest",
       "label": "Quest reward: Lost and Found (×2)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 43 reward (×140)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 143 reward (×1,400)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 247 reward (×2,400)"
     }
   ],
   "Runestone 15": [
     {
       "type": "quest",
       "label": "Quest reward: Lost and Found (×2)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 43 reward (×140)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 143 reward (×1,400)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 247 reward (×2,400)"
     }
   ],
   "Runestone 16": [
@@ -7495,24 +10403,96 @@
     {
       "type": "quest",
       "label": "Quest reward: Lost and Found (×2)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 4,081,400 Shovel goal (×1, Jul 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 3,830,300 Shovel goal (×1, Jul 2025)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 3,089,500 Peas goal (×1, Nov 2023)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 53 reward (×150)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 153 reward (×1,500)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 253 reward (×2,530)"
     }
   ],
   "Runestone 17": [
     {
       "type": "quest",
       "label": "Quest reward: Lost and Found (×2)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 53 reward (×150)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 153 reward (×1,500)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 253 reward (×2,530)"
     }
   ],
   "Runestone 18": [
     {
       "type": "quest",
       "label": "Quest reward: Lost and Found (×2)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 1,000,000 Fern Leaf goal (×1, Jul 2022)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 325,000 Purple Diary goal (×1, Jun 2022)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 400,000 Giant Squid goal (×1, Jan 2022)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 53 reward (×150)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 153 reward (×1,500)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 253 reward (×2,530)"
     }
   ],
   "Runestone 19": [
     {
       "type": "quest",
       "label": "Quest reward: Lost and Found (×2)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 63 reward (×160)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 163 reward (×1,600)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 263 reward (×2,630)"
     }
   ],
   "Runestone 20": [
@@ -7531,6 +10511,38 @@
     {
       "type": "quest",
       "label": "Quest reward: Far Away XXIV (×100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 63 reward (×160)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 163 reward (×1,600)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 263 reward (×2,630)"
+    }
+  ],
+  "Safety Pin": [
+    {
+      "type": "quest",
+      "label": "Event quest reward: The Mystery Triangle II (×5, ended Sep 2026)"
+    },
+    {
+      "type": "quest",
+      "label": "Event quest reward: Artistic Rosalie II (×8, ended Sep 2026)"
+    },
+    {
+      "type": "quest",
+      "label": "Event quest reward: Artistic Rosalie V (×25, ended Sep 2026)"
+    }
+  ],
+  "Sail Cloth": [
+    {
+      "type": "tower",
+      "label": "Tower Lv 294 reward (×2,940)"
     }
   ],
   "Salt": [
@@ -7561,6 +10573,30 @@
     {
       "type": "quest",
       "label": "Quest reward: Unexpected Visitor III (×25)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 4,229,300 Apple goal (×50, Dec 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 4,573,800 Black Powder goal (×50, Nov 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 9,004,400 Blue Catfish goal (×60, Nov 2026)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 8 reward (×100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 108 reward (×1,000)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 208 reward (×2,000)"
     }
   ],
   "Sand": [
@@ -7585,6 +10621,10 @@
     {
       "type": "quest",
       "label": "Quest reward: Strange Stones III (×50)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
     }
   ],
   "Scrap Metal": [
@@ -7617,6 +10657,30 @@
     {
       "type": "quest",
       "label": "Quest reward: A Way Back XIII (×25)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 4,073,000 Cucumber goal (×5, Nov 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 3,820,600 Carrot goal (×7, Aug 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 4,236,100 Carrot goal (×5, Jul 2026)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 42 reward (×140)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 142 reward (×1,400)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 248 reward (×2,400)"
     }
   ],
   "Sea Pincher Special": [
@@ -7691,6 +10755,20 @@
       "label": "Quest reward: Unexpected Visitor XIV (×2)"
     }
   ],
+  "Serpent Eel": [
+    {
+      "type": "tower",
+      "label": "Tower Lv 25 reward (×120)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 75 reward (×170)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 125 reward (×1,200)"
+    }
+  ],
   "Sewing Needle": [
     {
       "type": "quest",
@@ -7733,6 +10811,20 @@
       "label": "Quest reward: Strange Stones III (×20)"
     }
   ],
+  "Shimmer Ring": [
+    {
+      "type": "tower",
+      "label": "Tower Lv 36 reward (×130)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 136 reward (×1,300)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 234 reward (×2,300)"
+    }
+  ],
   "Shimmer Stone": [
     {
       "type": "production",
@@ -7741,6 +10833,10 @@
     {
       "type": "password",
       "label": "Password \"glass\" (×6)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
     }
   ],
   "Shinefish": [
@@ -7809,6 +10905,18 @@
     {
       "type": "npc",
       "label": "Cecil friendship Lv 60 (×500)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 6,337,000 Board goal (×100, Dec 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 12,644,700 Coal goal (×100, Nov 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 844,800 Old Boot goal (×100, Sep 2026)"
     }
   ],
   "Shrimp-a-Plenty": [
@@ -7833,6 +10941,16 @@
       "label": "Quest reward: Far Away XXIX (×1)"
     }
   ],
+  "Silk": [
+    {
+      "type": "community-center",
+      "label": "Community Center: 1,000,000 Horn goal (×1, Sep 2025)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 318 reward (×3,180)"
+    }
+  ],
   "Skipjack": [
     {
       "type": "quest",
@@ -7851,6 +10969,32 @@
     {
       "type": "quest",
       "label": "Quest reward: Pirate's Cove IV (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 49 reward (×140)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 149 reward (×1,400)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 241 reward (×2,400)"
+    }
+  ],
+  "Slimestone": [
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 42 reward (×140)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 142 reward (×1,400)"
     }
   ],
   "Small Bolt": [
@@ -7873,6 +11017,10 @@
     {
       "type": "quest",
       "label": "Quest reward: You Must Build A Stealth Boat III (×5000)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 254 reward (×2,540)"
     }
   ],
   "Small Chest 01": [
@@ -7887,6 +11035,18 @@
     {
       "type": "quest",
       "label": "Quest reward: A Way Forward VII (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 27 reward (×120)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 127 reward (×1,200)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 227 reward (×2,200)"
     }
   ],
   "Small Flute": [
@@ -7943,6 +11103,18 @@
     {
       "type": "wishing-well",
       "label": "Wishing Well: throw Wooden Pipe (25%)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 18 reward (×110)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 92 reward (×190)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 118 reward (×1,100)"
     }
   ],
   "Small Key": [
@@ -7965,12 +11137,28 @@
     {
       "type": "quest",
       "label": "Quest reward: There’s A Way II (×2)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 17 reward (×110)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 117 reward (×1,100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 217 reward (×2,100)"
     }
   ],
   "Small Prawn": [
     {
       "type": "npc",
       "label": "Cecil friendship Lv 10 (×100)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
     }
   ],
   "Small Screw": [
@@ -8025,6 +11213,30 @@
     {
       "type": "quest",
       "label": "Quest reward: Hare Handler VIII (×1)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 707,700 Bacon goal (×25, May 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 7,318,700 3-leaf Clover goal (×25, Mar 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 12,320,600 Mushroom goal (×10, Dec 2025)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 18 reward (×110)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 92 reward (×190)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 118 reward (×1,100)"
     }
   ],
   "Small Spring": [
@@ -8055,6 +11267,18 @@
     {
       "type": "quest",
       "label": "Quest reward: Parts Unknown VI (×4)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 18 reward (×110)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 92 reward (×190)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 118 reward (×1,100)"
     }
   ],
   "Snail": [
@@ -8121,6 +11345,14 @@
     {
       "type": "quest",
       "label": "Quest reward: Exquisite Cuisine, Iced II (×50)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 2,129,500 Mushroom goal (×50, Dec 2022)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 1,500,000 Stone goal (×5, Apr 2022)"
     }
   ],
   "Snowman": [
@@ -8137,6 +11369,18 @@
     {
       "type": "quest",
       "label": "Quest reward: Corn of Interest Part 01 (×1000)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 234 reward (×2,300)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 254 reward (×2,540)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 341 reward (×3,410)"
     }
   ],
   "Spades": [
@@ -8155,6 +11399,10 @@
     {
       "type": "quest",
       "label": "Quest reward: Sound Unstable I (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 292 reward (×29)"
     }
   ],
   "Spectacles": [
@@ -8235,6 +11483,14 @@
     {
       "type": "quest",
       "label": "Quest reward: Monster Hunter II (×5000)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 295 reward (×2,950)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 307 reward (×3,070)"
     }
   ],
   "Spiked Shell": [
@@ -8265,6 +11521,40 @@
     {
       "type": "quest",
       "label": "Quest reward: A Study of Color X (×10)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 2,803,100 Apple goal (×10, Dec 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 4,753,100 Purple Diary goal (×10, Oct 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 2,918,100 Apple goal (×10, Apr 2026)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 49 reward (×140)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 149 reward (×1,400)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 241 reward (×2,400)"
+    }
+  ],
+  "Spiral Shell": [
+    {
+      "type": "tower",
+      "label": "Tower Lv 69 reward (×160)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 169 reward (×1,600)"
     }
   ],
   "Spooky Cookies": [
@@ -8327,6 +11617,10 @@
     {
       "type": "quest",
       "label": "Quest reward: Corn of Interest Part 22 (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 332 reward (×33)"
     }
   ],
   "Spooky Slime": [
@@ -8339,6 +11633,10 @@
     {
       "type": "wishing-well",
       "label": "Wishing Well: throw Belt Drive (33.3%)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 167 reward (×1,600)"
     }
   ],
   "Square Key": [
@@ -8373,6 +11671,18 @@
     {
       "type": "quest",
       "label": "Quest reward: Defenses and Consequences X (×5)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 17 reward (×110)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 98 reward (×190)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 117 reward (×1,100)"
     }
   ],
   "Star": [
@@ -8411,6 +11721,30 @@
     {
       "type": "quest",
       "label": "Quest reward: Lost Reindeer IX (×100)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 1,794,800 Apple goal (×10, Nov 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 5,270,200 Bucket goal (×10, Oct 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 8,706,500 Blue Catfish goal (×10, Sep 2026)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 19 reward (×110)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 74 reward (×170)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 119 reward (×1,100)"
     }
   ],
   "Steak Kabob": [
@@ -8433,6 +11767,18 @@
     {
       "type": "quest",
       "label": "Quest reward: Schoolhouse Rocks IV (×5)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 19 reward (×110)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 119 reward (×1,100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 219 reward (×2,100)"
     }
   ],
   "Steel": [
@@ -8459,6 +11805,18 @@
     {
       "type": "quest",
       "label": "Quest reward: Daily Dairy I (×5000)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 38 reward (×130)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 62 reward (×160)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 138 reward (×1,300)"
     }
   ],
   "Steel Wire": [
@@ -8481,6 +11839,18 @@
     {
       "type": "quest",
       "label": "Quest reward: Pie Inversion Experimentation II (×1000)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 38 reward (×130)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 62 reward (×160)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 138 reward (×1,300)"
     }
   ],
   "Stone": [
@@ -8565,6 +11935,10 @@
     {
       "type": "production",
       "label": "Hay Field (10 minutes)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
     }
   ],
   "Striped Feather": [
@@ -8589,6 +11963,18 @@
     {
       "type": "quiz",
       "label": "You're Finally Awake! quiz (score 90, ×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 26 reward (×120)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 97 reward (×190)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 126 reward (×1,200)"
     }
   ],
   "Sturdy Box": [
@@ -8649,6 +12035,18 @@
       "label": "Quest reward: A Way Forward VII (×2)"
     }
   ],
+  "Sugar Cane": [
+    {
+      "type": "farming",
+      "label": "Grow from Sugar Cane Seeds (1.5h)"
+    }
+  ],
+  "Sunfish": [
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
+    }
+  ],
   "Sunflower": [
     {
       "type": "farming",
@@ -8657,6 +12055,18 @@
     {
       "type": "skill",
       "label": "Farming Lv 80 reward (×36)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 7 reward (×100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 24 reward (×120)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 107 reward (×1,000)"
     }
   ],
   "Sunflower Oil": [
@@ -8673,12 +12083,24 @@
     {
       "type": "quest",
       "label": "Quest reward: Shark Week I (×1)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
     }
   ],
   "Swordfish": [
     {
       "type": "skill",
       "label": "Fishing Lv 70 reward (×25)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 95 reward (×190)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 195 reward (×1,900)"
     }
   ],
   "Taffy": [
@@ -8705,6 +12127,10 @@
     {
       "type": "password",
       "label": "Password \"all star\" (×10)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 3,368,700 Eggs goal (×25, Oct 2022)"
     }
   ],
   "Tea Leaves": [
@@ -8719,6 +12145,18 @@
     {
       "type": "quest",
       "label": "Quest reward: Unlikely Pair IX (×50)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 11 reward (×110)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 111 reward (×1,100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 211 reward (×2,100)"
     }
   ],
   "Teapot": [
@@ -8777,6 +12215,10 @@
     {
       "type": "quest",
       "label": "Quest reward: Bananas for Jimothy I (×1)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
     }
   ],
   "Toilet Paper": [
@@ -8797,6 +12239,18 @@
     {
       "type": "skill",
       "label": "Farming Lv 20 reward (×16)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 14 reward (×110)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 114 reward (×1,100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 214 reward (×2,100)"
     }
   ],
   "Tomato Seeds": [
@@ -8885,6 +12339,30 @@
     {
       "type": "quest",
       "label": "Quest reward: Blizzard Warning IV - H (×2)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 18,772,600 Gummy Worms goal (×5, Dec 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 10,840,100 Trout goal (×3, Oct 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 5,495,100 Milk goal (×4, Sep 2026)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 17 reward (×110)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 68 reward (×160)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 117 reward (×1,100)"
     }
   ],
   "Tribal Staff": [
@@ -8973,6 +12451,18 @@
     {
       "type": "quest",
       "label": "Quest reward: Far Away XIII (×2000)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 2,000,000 Unpolished Emerald goal (×50, Mar 2022)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 52 reward (×150)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 152 reward (×1,500)"
     }
   ],
   "Unpolished Ruby": [
@@ -8989,6 +12479,10 @@
     {
       "type": "quest",
       "label": "Quest reward: Lost Reindeer VI (×200)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
     }
   ],
   "Veggie Juice": [
@@ -9029,6 +12523,24 @@
     {
       "type": "quest",
       "label": "Quest reward: Sweet Entanglement III (×1)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open Holiday Cheer Bundle 02"
+    }
+  ],
+  "Water Lily": [
+    {
+      "type": "tower",
+      "label": "Tower Lv 29 reward (×120)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 129 reward (×1,200)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 229 reward (×2,200)"
     }
   ],
   "Watermelon": [
@@ -9039,6 +12551,18 @@
     {
       "type": "quest",
       "label": "Quest reward: Secrets With Lorn I (×1)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 14 reward (×110)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 114 reward (×1,100)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 214 reward (×2,100)"
     }
   ],
   "Wax Candle": [
@@ -9113,6 +12637,24 @@
     {
       "type": "quest",
       "label": "Quest reward: Spirit of the Cards IV (×500)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 37 reward (×130)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 137 reward (×1,300)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 233 reward (×2,300)"
+    }
+  ],
+  "White Dye": [
+    {
+      "type": "tower",
+      "label": "Tower Lv 311 reward (×3,110)"
     }
   ],
   "White Flowers": [
@@ -9133,6 +12675,10 @@
     {
       "type": "quest",
       "label": "Quest reward: Hoptimistic IV (×1)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
     }
   ],
   "White Truffle": [
@@ -9165,12 +12711,40 @@
     {
       "type": "quest",
       "label": "Quest reward: Covert Santa VIII (×4)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 35,217,900 Twine goal (×10, Dec 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 5,047,600 4-leaf Clover goal (×10, Sep 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 5,604,300 4-leaf Clover goal (×10, Jul 2026)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 31 reward (×130)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 131 reward (×1,300)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 239 reward (×2,300)"
     }
   ],
   "Winged Amulet": [
     {
       "type": "farming",
       "label": "Grow from Tomato Seeds"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 30,000 Wax Candle goal (×1, Jan 2022)"
     }
   ],
   "Witch Hat": [
@@ -9185,6 +12759,12 @@
     {
       "type": "password",
       "label": "Password \"haunted house\" (×10)"
+    }
+  ],
+  "Witch's Broom": [
+    {
+      "type": "community-center",
+      "label": "Community Center: 4,267,200 Drum goal (×1, Oct 2022)"
     }
   ],
   "Wizard Hat": [
@@ -9345,6 +12925,12 @@
       "label": "Quest reward: Let's Play Pirates V (×1)"
     }
   ],
+  "Wooden Table": [
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
+    }
+  ],
   "Worms": [
     {
       "type": "shop",
@@ -9381,6 +12967,12 @@
       "label": "Wishing Well: throw Steel Plate (33.3%)"
     }
   ],
+  "Wyvern Priestess Mask": [
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open Pillow Case 02"
+    }
+  ],
   "Y73841 Blueprint": [
     {
       "type": "quest",
@@ -9399,12 +12991,48 @@
     {
       "type": "quest",
       "label": "Quest reward: As The Horse Clops II (×300)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 11,378,100 Starfish goal (×150, Nov 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 6,956,700 Marlin goal (×150, Feb 2026)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 4,359,600 Antler goal (×150, Dec 2025)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 32 reward (×130)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 99 reward (×190)"
+    },
+    {
+      "type": "tower",
+      "label": "Tower Lv 132 reward (×1,300)"
     }
   ],
   "Yellow Flowers": [
     {
       "type": "production",
       "label": "Spring Seeds (randomly)"
+    }
+  ],
+  "Yellow Perch": [
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open White Elephant Bag"
+    }
+  ],
+  "Yellow Watermelon": [
+    {
+      "type": "community-center",
+      "label": "Community Center: 3,415,400 Watermelon goal (×100, Aug 2023)"
     }
   ],
   "Zho's Dagger": [
