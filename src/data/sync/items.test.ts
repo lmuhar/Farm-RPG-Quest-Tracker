@@ -347,7 +347,7 @@ describe('sortKeys', () => {
 function scenario() {
   const quest: Quest = {
     id: '1', name: 'Build', npc: 'Rosalie', requiredNpcLevel: 0, itemsRequired: '1x Wooden Box; 5x Apple', rewardItems: '1x Gold',
-    questline: '', startDate: '', endDate: '', farmingLv: 0, fishingLv: 0, craftingLv: 0, exploringLv: 0, miningLv: 0, description: '',
+    questline: '', startDate: '', endDate: '', farmingLv: 0, fishingLv: 0, craftingLv: 0, exploringLv: 0, description: '',
   };
   const files: Record<string, unknown> = {
     'quests.json': [quest, { ...quest, id: '2', itemsRequired: '3x Carrot' }],
@@ -400,7 +400,7 @@ describe('syncItems', () => {
 
     const sources = written['item-sources.json'] as Record<string, { type: string; label: string }[]>;
     expect(Object.keys(sources)).toEqual(['Apple', 'Board', 'Carrot', 'Nails', 'Wooden Box', 'Wooden Plank']);
-    expect(sources.Board).toEqual(files['item-sources.json'] && (files['item-sources.json'] as typeof sources).Board);
+    expect(sources.Board).toEqual((files['item-sources.json'] as typeof sources).Board);
     // Wooden Box has a recipe in recipes.json, so its crafting line is left out; Wooden Plank's is new.
     expect(sources['Wooden Box'].some((s) => s.type === 'craft')).toBe(false);
     expect(sources.Carrot[0]).toEqual({ type: 'farming', label: 'Grow from Carrot Seeds (0h)' });
@@ -465,6 +465,44 @@ describe('syncItems', () => {
       'Wooden Plank': expect.any(Array),
     });
     expect(logs).toContain('  1 of 1 crops without a seed drop record matched a seed page');
+  });
+
+  it('reports recipes and drop locations buddy.farm no longer has', async () => {
+    const { files, pages } = scenario();
+    files['recipes.json'] = [
+      ...files['recipes.json'] as Recipe[],
+      { id: '2', name: 'Iron', ingredients: [{ item: 'Wood', quantity: 1 }] }, // Iron's page has no recipe
+      { id: '3', name: 'Old Box', ingredients: [{ item: 'Wood', quantity: 1 }] }, // no page
+    ];
+    files['item-locations.json'] = {
+      Apple: [{ name: 'Orchard', type: 'farming', manual: true }, { name: 'Gone Pond', type: 'fishing', rate: 2 }],
+      Nails: [{ name: 'Forest', type: 'explore' }],
+      Lost: [{ name: 'Cave', type: 'mining' }],
+    };
+    const { ctx, written, warnings, fetched } = fakeContext({ files, pages });
+    const { staleMd } = await syncItems(ctx);
+
+    // Recipe names and location items no quest needs are fetched only for the check.
+    expect(fetched.slice(7, 10)).toEqual(['i/iron', 'i/old-box', 'i/lost']);
+    expect(warnings).toEqual([
+      '  ! buddy.farm no longer lists Apple at Gone Pond',
+      '  ! Lost (at Cave) has no buddy.farm page',
+      expect.stringMatching(/^  ! buddy.farm no longer lists Nails at Forest$/),
+      '  ! recipe Iron: not a recipe on buddy.farm',
+      '  ! recipe Old Box: no page on buddy.farm',
+    ]);
+    expect(staleMd).toContain('Local data buddy.farm no longer has (5)');
+    expect((written['item-locations.json'] as Record<string, unknown[]>).Lost).toEqual([{ name: 'Cave', type: 'mining' }]);
+  });
+
+  it('reports nothing when local data matches buddy.farm, and adds rates for items only listed for drops', async () => {
+    const { files, pages } = scenario();
+    files['item-locations.json'] = { Iron: [] };
+    const { ctx, warnings, fetched, written } = fakeContext({ files, pages });
+    expect((await syncItems(ctx)).staleMd).toBe('');
+    expect(fetched).toContain('i/iron'); // only listed in item-locations.json
+    expect((written['item-locations.json'] as Record<string, unknown[]>).Iron).toEqual(dropLocations(recorded('iron')));
+    expect(warnings).toEqual([]);
   });
 
   it('keeps nothing for a missing item that had no sources before', async () => {

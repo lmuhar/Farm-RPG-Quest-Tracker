@@ -47,9 +47,10 @@ export interface QuestPage {
 }
 
 // Quest dates are game-server (US Central) calendar days, e.g. an event ending
-// 2026-10-01T04:59:59Z is stored as 09/30/2026.
+// 2026-10-01T04:59:59Z is stored as 9/30/2026 (M/D/YYYY, the format
+// src/data/schemas.ts enforces).
 const centralDate = new Intl.DateTimeFormat('en-US', {
-  timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit',
+  timeZone: 'America/Chicago', year: 'numeric', month: 'numeric', day: 'numeric',
 });
 export const toDate = (iso: string | null | undefined): string => (iso ? centralDate.format(new Date(iso)) : '');
 
@@ -104,7 +105,6 @@ export function newQuest(summary: QuestSummary, q: QuestPage): Quest {
     fishingLv: q.requiredFishingLevel,
     craftingLv: q.requiredCraftingLevel,
     exploringLv: q.requiredExploringLevel,
-    miningLv: 0, // buddy.farm has no mining-level requirement field
     description: q.cleanDescription ?? '',
   };
 }

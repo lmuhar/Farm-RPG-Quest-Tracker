@@ -5,7 +5,7 @@ const quest = {
   id: '1', name: 'Fake Fishing I', npc: 'Thomas', requiredNpcLevel: 0,
   itemsRequired: '5x Drum; 5x Yellow Perch', rewardItems: 'None', questline: 'Fake Fishing',
   startDate: '', endDate: '9/30/2026', farmingLv: 3, fishingLv: 3, craftingLv: 0, exploringLv: 0,
-  miningLv: 0, description: 'Fish.',
+  description: 'Fish.',
 };
 
 describe('isPlaceholderName', () => {
@@ -41,7 +41,7 @@ describe('itemList', () => {
 describe('dataProblems', () => {
   it('passes valid data', () => {
     expect(dataProblems('quests.json', [quest])).toEqual([]);
-    expect(dataProblems('quests.json', [{ ...quest, startDate: '2025-10-22', towerLv: 5, prereqId: '2' }])).toEqual([]);
+    expect(dataProblems('quests.json', [{ ...quest, startDate: '10/22/2025', towerLv: 5, prereqId: '2' }])).toEqual([]);
   });
 
   it('reports each problem with its path', () => {
@@ -50,6 +50,20 @@ describe('dataProblems', () => {
       '0.itemsRequired: empty item list (use "None")',
       '0: Unrecognized key: "extra"',
     ]);
+  });
+
+  it('accepts a hand-curated drop location only tagged manual: true', () => {
+    const farm = { name: 'Farm', type: 'farming' };
+    expect(dataProblems('item-locations.json', { 'Gold Peas': [{ ...farm, manual: true }] })).toEqual([]);
+    expect(dataProblems('item-locations.json', { 'Gold Peas': [{ ...farm, manual: false }] })).toHaveLength(1);
+  });
+
+  it('accepts only M/D/YYYY quest dates without leading zeros', () => {
+    const dateProblems = (startDate: string) => dataProblems('quests.json', [{ ...quest, startDate }]);
+    for (const ok of ['', '1/2/2026', '12/31/2026', '10/20/2025']) expect(dateProblems(ok)).toEqual([]);
+    for (const bad of ['2025-10-22', '09/30/2026', '9/03/2026', '13/1/2026', '1/32/2026', '0/1/2026', '1/1/26']) {
+      expect(dateProblems(bad)).toEqual(['0.startDate: bad date: use M/D/YYYY']);
+    }
   });
 
   it('reports a wrong top-level shape at the root', () => {

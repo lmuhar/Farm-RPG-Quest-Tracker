@@ -14,7 +14,7 @@ const rocketPage = questPageFixture.data.farmrpg.quests[0] as QuestPage;
 
 const quest = (over: Partial<Quest> = {}): Quest => ({
   id: '1', name: 'Quest', npc: 'Rosalie', requiredNpcLevel: 0, itemsRequired: '1x Corn', rewardItems: '1x Gold',
-  questline: '', startDate: '', endDate: '', farmingLv: 0, fishingLv: 0, craftingLv: 0, exploringLv: 0, miningLv: 0,
+  questline: '', startDate: '', endDate: '', farmingLv: 0, fishingLv: 0, craftingLv: 0, exploringLv: 0,
   description: '', ...over,
 });
 
@@ -25,8 +25,8 @@ const page = (over: Partial<QuestPage>): { data: { farmrpg: { quests: QuestPage[
 
 describe('toDate', () => {
   it('stores the US Central calendar day', () => {
-    expect(toDate('2026-08-01T04:59:59+00:00')).toBe('07/31/2026');
-    expect(toDate('2026-07-01T05:00:00+00:00')).toBe('07/01/2026');
+    expect(toDate('2026-08-01T04:59:59+00:00')).toBe('7/31/2026');
+    expect(toDate('2026-07-01T05:00:00+00:00')).toBe('7/1/2026');
   });
 
   it('is empty when there is no date', () => {
@@ -64,14 +64,14 @@ describe('newQuestsMarkdown', () => {
   it('makes a table row per quest with a buddy.farm link', () => {
     const md = newQuestsMarkdown([quest({
       id: '43974', name: 'The Rocket’s Red Glare XI', questline: 'Fourth of July', itemsRequired: '2000x Corn; 1x Flag',
-      startDate: '07/01/2026', endDate: '07/31/2026',
+      startDate: '7/1/2026', endDate: '7/31/2026',
     })]);
     expect(md.split('\n')).toEqual([
       '### New quests (1)',
       '',
       '| ID | Quest | NPC | Questline | Needs | Dates |',
       '| --- | --- | --- | --- | --- | --- |',
-      '| 43974 | [The Rocket’s Red Glare XI](https://buddy.farm/q/the-rocket-s-red-glare-xi/) | Rosalie | Fourth of July | 2000x Corn, 1x Flag | 07/01/2026 → 07/31/2026 |',
+      '| 43974 | [The Rocket’s Red Glare XI](https://buddy.farm/q/the-rocket-s-red-glare-xi/) | Rosalie | Fourth of July | 2000x Corn, 1x Flag | 7/1/2026 → 7/31/2026 |',
     ]);
   });
 
@@ -99,13 +99,12 @@ describe('newQuest', () => {
       itemsRequired: '2000x Corn',
       rewardItems: '1x Corn Prize Bag',
       questline: rocketSummary.questlines[0]?.questline.title ?? '',
-      startDate: '07/01/2026',
-      endDate: '07/31/2026',
+      startDate: '7/1/2026',
+      endDate: '7/31/2026',
       farmingLv: 99,
       fishingLv: 99,
       craftingLv: 99,
       exploringLv: 99,
-      miningLv: 0,
       description: 'Rosalie needs a lot more corn for the refreshments tables. Will you help her get more corn?',
     });
   });
@@ -139,7 +138,7 @@ function scenario() {
   const local: Quest[] = [
     quest({ id: '1', name: 'Fake Fishing I', itemsRequired: '' }), // stale list, no towerLv yet
     quest({ id: '2', name: 'Hot Peppers', towerLv: 4 }), // no page: left alone
-    quest({ id: '900', name: 'The Rocket’s Red Glare X' }), // hand-added under another id
+    quest({ id: '900', name: 'the rocket’s red glare x' }), // hand-added under another id, matched by name in any case
     ...fillers.map((f) => quest({ id: String(f.id), name: f.name })),
   ];
   return { listing, pages, local };

@@ -12,6 +12,7 @@ import type { z } from 'zod';
 import { isPlaceholderName } from '../schemas.ts';
 import type { itemLocationsSchema, itemSourcesSchema, recipeSchema, wishingWellSchema } from '../schemas.ts';
 import { ITEM_LIST_FIELDS, assertFewMissing, assertNoShrink, parseItemNames } from '../syncChecks.ts';
+import { staleDataMarkdown, staleLocations, staleRecipes } from '../staleData.ts';
 import { mapPool, pageEntry, slugify, type SyncContext } from './pages.ts';
 import type { ItemQuantity, Quest } from './quests.ts';
 
@@ -253,7 +254,10 @@ export const sortKeys = <T>(obj: Record<string, T>): Record<string, T> =>
 // Rounds of ingredient fetching before the recipe tree is called endless.
 export const MAX_RECIPE_ROUNDS = 6;
 
-export async function syncItems(ctx: SyncContext): Promise<void> {
+// Regenerates the item data files. Returns the report of recipes and drop
+// locations buddy.farm no longer has (Markdown for the sync PR, '' when there
+// are none), since those are never deleted.
+export async function syncItems(ctx: SyncContext): Promise<{ staleMd: string }> {
   const quests = ctx.readJson<Quest[]>('quests.json');
   const recipes = ctx.readJson<Recipe[]>('recipes.json');
   const names = new Set<string>();
@@ -285,10 +289,23 @@ export async function syncItems(ctx: SyncContext): Promise<void> {
 
   const { added: recipesAdded, fixed: recipesFixed } = mergeRecipes(recipes, pages, ctx.warn);
   ctx.log(`  recipes: ${recipesAdded} added, ${recipesFixed} corrected`);
+  // Recipes and drop locations are never deleted, so check each one still
+  // exists upstream. Pages for those no quest or recipe needs are fetched
+  // only for this check.
+  const locations = ctx.readJson<ItemLocations>('item-locations.json');
+  const unchecked = [...new Set([...recipes.map((r) => r.name), ...Object.keys(locations)])].filter((n) => !fetched.has(n));
+  const checkPages = new Map(fetched);
+  (await mapPool(unchecked, fetchItem)).forEach((d, i) => checkPages.set(unchecked[i], d));
+  const pageOf = (n: string) => checkPages.get(n) ?? null;
+  const recipeOnPage = (n: string) => { const d = pageOf(n); return d ? isRecipe(d) : null; };
+  const goneRecipes = staleRecipes(recipes, new Map(recipes.map((r) => [r.name, recipeOnPage(r.name)])));
+  const upstreamLocations = new Map(Object.keys(locations).map((n) => {
+    const d = pageOf(n);
+    return [n, d ? dropLocations(d).map((l) => l.name) : null];
+  }));
   ctx.writeJson('recipes.json', recipes);
   const recipeNames = new Set(recipes.map((r) => r.name));
 
-  const locations = ctx.readJson<ItemLocations>('item-locations.json');
   const sources: ItemSources = {};
   const wishingWell: WishingWell = {};
   const now = ctx.now ?? new Date();
@@ -296,6 +313,14 @@ export async function syncItems(ctx: SyncContext): Promise<void> {
   const locksmithKnown = new Set(Object.keys(ctx.readJson<Record<string, unknown>>('locksmith-items.json')));
   const petLoot = new Set(ctx.readJson<{ loot: Record<string, string[]> }[]>('pets.json').flatMap((p) => Object.values(p.loot).flat()));
   let added = 0;
+  // Keep hand-curated entries; add buddy.farm locations and attach rates.
+  const mergeDrops = (name: string, item: ItemPage) => {
+    const drops = dropLocations(item);
+    if (!drops.length) return;
+    const merge = mergeLocations(locations[name], drops);
+    locations[name] = merge.merged;
+    added += merge.added;
+  };
   // An item whose page is missing keeps what the last sync found, rather than
   // silently losing its sources (it's listed in the log above).
   const oldSources = ctx.readJson<ItemSources>('item-sources.json');
@@ -308,13 +333,7 @@ export async function syncItems(ctx: SyncContext): Promise<void> {
       return;
     }
 
-    // Keep hand-curated entries; add buddy.farm locations and attach rates.
-    const drops = dropLocations(item);
-    if (drops.length) {
-      const merge = mergeLocations(locations[name], drops);
-      locations[name] = merge.merged;
-      added += merge.added;
-    }
+    mergeDrops(name, item);
 
     const curated = recipeNames.has(name) || locksmithKnown.has(name) || petLoot.has(name) || !!locations[name]?.length;
     const other = otherSources(item, recipeNames, now, { seeds, locksmithKnown, curated });
@@ -323,17 +342,22 @@ export async function syncItems(ctx: SyncContext): Promise<void> {
     const wish = wishes(item);
     if (wish.length) wishingWell[name] = wish;
   });
+  // Items only listed for their drop locations get their rates too.
+  for (const name of unchecked) {
+    const item = pageOf(name);
+    if (locations[name] && item) mergeDrops(name, item);
+  }
 
   // Item icons from the fetched pages, then the rest of the items the app
   // shows (masteries, drops, pet loot).
   const images: Record<string, string> = {};
-  collectImages(pages, images);
+  collectImages([...checkPages.values()], images);
   const extra = new Set([
     ...ctx.readJson<{ name: string }[]>('masteries.json').map((m) => m.name),
     ...Object.keys(locations),
     ...ctx.readJson<{ loot: Record<string, string[]> }[]>('pets.json').flatMap((p) => Object.values(p.loot).flat()),
   ]);
-  const missing = [...extra].filter((n) => !images[n] && !fetched.has(n));
+  const missing = [...extra].filter((n) => !images[n] && !checkPages.has(n));
   if (missing.length) {
     ctx.log(`  fetching ${missing.length} more item pages for icons…`);
     collectImages(await mapPool(missing, fetchItem), images);
@@ -350,4 +374,12 @@ export async function syncItems(ctx: SyncContext): Promise<void> {
   ctx.writeJson('item-locations.json', locations); // new items append, existing order kept
   ctx.writeJson('item-sources.json', sortKeys(sources));
   ctx.writeJson('wishing-well.json', sortKeys(wishingWell));
+
+  // Never deleted, so reported for a person to check (and in the sync PR).
+  const goneLocations = staleLocations(locations, upstreamLocations);
+  for (const l of goneLocations) {
+    ctx.warn(l.noPage ? `  ! ${l.item} (at ${l.location}) has no buddy.farm page` : `  ! buddy.farm no longer lists ${l.item} at ${l.location}`);
+  }
+  for (const r of goneRecipes) ctx.warn(`  ! recipe ${r.name}: ${r.reason} on buddy.farm`);
+  return { staleMd: staleDataMarkdown(goneLocations, goneRecipes) };
 }

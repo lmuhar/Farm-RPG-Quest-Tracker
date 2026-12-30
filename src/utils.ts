@@ -68,8 +68,7 @@ export function getQuestStatus(
     player.farmingLv >= quest.farmingLv &&
     player.fishingLv >= quest.fishingLv &&
     player.craftingLv >= quest.craftingLv &&
-    player.exploringLv >= quest.exploringLv &&
-    (player.miningLv ?? 0) >= quest.miningLv;
+    player.exploringLv >= quest.exploringLv;
   const meetsNpc = npcLevel >= quest.requiredNpcLevel;
   const meetsTower = towerLevel >= (quest.towerLv ?? 0);
 

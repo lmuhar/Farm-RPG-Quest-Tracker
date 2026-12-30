@@ -69,7 +69,15 @@ if (runQuests) {
     );
   }
 }
-if (runItems) await syncItems(ctx);
+if (runItems) {
+  const { staleMd } = await syncItems(ctx);
+  if (process.env.GITHUB_OUTPUT && staleMd) {
+    const delim = `EOF_${Date.now()}`;
+    writeFileSync(process.env.GITHUB_OUTPUT, `stale_md<<${delim}\n${staleMd}\n${delim}\n`, { flag: 'a' });
+  }
+  // The run's summary shows it even when nothing changed and no PR opens.
+  if (process.env.GITHUB_STEP_SUMMARY && staleMd) writeFileSync(process.env.GITHUB_STEP_SUMMARY, `${staleMd}\n`, { flag: 'a' });
+}
 if (runTower) await syncTower(ctx);
 
 if (!changedFiles.length) console.log('No changes — game data is up to date.');
