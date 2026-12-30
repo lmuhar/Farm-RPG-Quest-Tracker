@@ -34,8 +34,9 @@ export const itemList = z.string().superRefine((value, ctx) => {
   }
 });
 
-// Quest dates: M/D/YYYY from the sync, ISO from some hand-added quests (#402), or "".
-const questDate = z.string().regex(/^(|\d{1,2}\/\d{1,2}\/\d{4}|\d{4}-\d{2}-\d{2})$/, 'bad date');
+// Quest dates are M/D/YYYY with no leading zeros (as the sync writes them and
+// quest cards show them), or "" for quests with no dates.
+const questDate = z.string().regex(/^(|([1-9]|1[0-2])\/([1-9]|[12]\d|3[01])\/\d{4})$/, 'bad date: use M/D/YYYY');
 
 export const questSchema = z.strictObject({
   id: numericId,
@@ -51,7 +52,6 @@ export const questSchema = z.strictObject({
   fishingLv: level,
   craftingLv: level,
   exploringLv: level,
-  miningLv: level,
   towerLv: positiveInt.optional(),
   prereqId: numericId.optional(),
   description: z.string(),

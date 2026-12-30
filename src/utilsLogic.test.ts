@@ -21,7 +21,7 @@ function quest(over: Partial<Quest> = {}): Quest {
   return {
     id: 'q1', name: 'Q', npc: 'Thomas', requiredNpcLevel: 0, itemsRequired: '', rewardItems: '',
     questline: '', startDate: '', endDate: '', farmingLv: 0, fishingLv: 0, craftingLv: 0,
-    exploringLv: 0, miningLv: 0, ...over,
+    exploringLv: 0, ...over,
   };
 }
 
@@ -34,7 +34,7 @@ function player(over: Partial<PlayerProfile> = {}): PlayerProfile {
 
 describe('getQuestStatus', () => {
   it('is available when every requirement is met (boundaries are inclusive)', () => {
-    const q = quest({ farmingLv: 10, fishingLv: 10, craftingLv: 10, exploringLv: 10, miningLv: 10, requiredNpcLevel: 5, towerLv: 3 });
+    const q = quest({ farmingLv: 10, fishingLv: 10, craftingLv: 10, exploringLv: 10, requiredNpcLevel: 5, towerLv: 3 });
     expect(getQuestStatus(q, player(), {}, 3)).toBe('available');
   });
 
@@ -43,7 +43,6 @@ describe('getQuestStatus', () => {
     ['fishing', { fishingLv: 11 }],
     ['crafting', { craftingLv: 11 }],
     ['exploring', { exploringLv: 11 }],
-    ['mining', { miningLv: 11 }],
   ])('is locked when %s level is one too low', (_n, over) => {
     expect(getQuestStatus(quest(over), player(), {}, 0)).toBe('locked');
   });
@@ -59,11 +58,11 @@ describe('getQuestStatus', () => {
     expect(getQuestStatus(quest({ towerLv: undefined }), player(), {}, 0)).toBe('available');
   });
 
-  it('treats a missing miningLv on an older saved profile as 0', () => {
+  it('ignores the player\'s Mining level, which no quest requires', () => {
     const old = player();
     delete (old as Partial<PlayerProfile>).miningLv;
-    expect(getQuestStatus(quest({ miningLv: 0 }), old, {}, 0)).toBe('available');
-    expect(getQuestStatus(quest({ miningLv: 1 }), old, {}, 0)).toBe('locked');
+    expect(getQuestStatus(quest(), old, {}, 0)).toBe('available');
+    expect(getQuestStatus(quest(), player({ miningLv: 0 }), {}, 0)).toBe('available');
   });
 
   it('lets a saved active/completed status override locked requirements', () => {
