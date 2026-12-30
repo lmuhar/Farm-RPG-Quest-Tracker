@@ -20,7 +20,7 @@ npm run build:extension     # tsc -p extension + bundle to extension/dist
 npm start                   # run the built server (dist-server/index.js) on PORT, default 8080
 ```
 
-CI (`.github/workflows/ci.yml`, on PRs to `main`) runs `lint`, `test:coverage`, `build`, `build:server` and `build:extension` on Node 20. `tsc -b` doesn't cover `extension/` at all and only reaches `server/` through its tests, so run `build:extension` or `build:server` too when touching those. Every push to `main` deploys to Fly.io (`deploy.yml`, `Dockerfile`, `fly.toml`).
+CI (`.github/workflows/ci.yml`, on PRs to `main`) runs `lint`, `test:coverage`, `build`, `build:server` and `build:extension` on Node 24. `tsc -b` doesn't cover `extension/` at all and only reaches `server/` through its tests, so run `build:extension` or `build:server` too when touching those. Every push to `main` deploys to Fly.io (`deploy.yml`, `Dockerfile`, `fly.toml`).
 
 Before saying a task is done, run:
 
@@ -76,7 +76,7 @@ Delegate to these instead of doing the work inline:
 - **tester**: after a change to logic in `src/` or `server/`, alongside the reviewer.
 - **dependabot-manager**: whenever asked about Dependabot or dependency PRs. It recommends only; it never merges or closes without Lauren's go-ahead.
 - **ci-triager**: whenever a PR check or deploy fails, or when asked why CI failed. It reports the first real error and a fix; it never edits or re-runs anything.
-- **sync-pr-reviewer**: whenever the weekly `sync/buddyfarm` PR is open. It checks the generated JSON for signs the scraper broke and runs the tests that workflow skips.
+- **sync-pr-reviewer**: whenever the weekly `sync/buddyfarm` PR is open. It checks the generated JSON for signs the scraper broke and checks the tests passed (CI runs on that PR only after Lauren approves the run, since a bot opens it).
 
 If an agent doesn't seem to be picked up, run `/agents` to check it's loaded, or name it explicitly in the prompt.
 

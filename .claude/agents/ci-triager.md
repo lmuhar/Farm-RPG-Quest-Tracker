@@ -19,7 +19,7 @@ Use the REST API through `gh api`. `gh pr checks` and other GraphQL-backed comma
    - **`npm ci` lockfile mismatch** between `package.json` and `package-lock.json`, typical on Dependabot PRs.
    - **Deploy** (`deploy.yml`) or the buddy.farm sync (`sync-buddyfarm.yml`): config, secrets, or buddy.farm being down or changing its page format.
    - **Infra or flaky**: registry 5xx, timeouts, a test that fails only sometimes. Say so only with evidence, such as the same commit passing on another run or an error unrelated to the diff.
-4. **Reproduce locally when it's cheap**, with the exact command from the workflow. CI uses Node 20. If it passes locally, say what could differ (Node version, stale cache, lockfile).
+4. **Reproduce locally when it's cheap**, with the exact command from the workflow. CI and the Dockerfile use Node 24. If it passes locally, say what could differ (Node version, stale cache, lockfile).
 5. **Relate it to the diff.** `git diff origin/main...HEAD --stat`, then check whether the failing file or test is one the PR touched. If the failure also happens on `main`, say it isn't this PR's fault.
 
 Output:
