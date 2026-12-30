@@ -60,7 +60,10 @@ jobs:
         if: steps.diff.outputs.changed == 'true'
         run: |
           report="$RUNNER_TEMP/source-gaps.md"
-          SOURCE_GAPS_REPORT="$report" npx vitest run src/data/itemSourceGaps.test.ts || true
+          if ! SOURCE_GAPS_REPORT="$report" npx vitest run src/data/itemSourceGaps.test.ts && [ ! -s "$report" ]; then
+            # The test crashed before it could write a report
+            printf '## Item source gaps need attention\n\n`src/data/itemSourceGaps.test.ts` failed without a report. See the workflow run log.\n' > "$report"
+          fi
           if [ -s "$report" ]; then
             delim="EOF_$(date +%s)"
             { echo "gaps_md<<$delim"; cat "$report"; echo "$delim"; } >> "$GITHUB_OUTPUT"
@@ -85,4 +88,6 @@ jobs:
             then squash-merge to deploy.
 
             ${{ steps.sync.outputs.new_quests_md }}
+
+            ${{ steps.sync.outputs.stale_md }}
           add-paths: src/data/*.json

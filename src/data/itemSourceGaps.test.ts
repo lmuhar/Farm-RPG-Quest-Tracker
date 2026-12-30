@@ -75,12 +75,4 @@ describe('item source gaps', () => {
     expect(gapReport([], ['Pear'])).not.toContain('no source');
     expect(gapReport(['Red Rocket'], [])).not.toContain('take them off');
   });
-
-  it('finds sources from Tower rewards, ended event quests, seed pages, Community Center and locksmiths', () => {
-    expect(sourceHint('Feed')).toMatch(/^Tower Lv \d+ reward/);
-    expect(sourceHint('Pineapple')).toMatch(/^Event quest reward: .+, ended /);
-    expect(sourceHint('Sugar Cane')).toBe('Grow from Sugar Cane Seeds (1.5h)');
-    expect(sourceHint('Gloorp')).toMatch(/^Community Center: /);
-    expect(sourceHint('Detonator')).toBe("Locksmith: open Cid's Minecart 01");
-  });
 });

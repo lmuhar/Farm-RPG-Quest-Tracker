@@ -163,3 +163,15 @@ describe('sourceHint: pet loot and locksmith', () => {
     expect(sourceHint(item!)).toBe(expected);
   });
 });
+
+// Sources the sync adds from buddy.farm's Tower, Community Center and locksmith
+// lists, ended event quests and seed pages (#399).
+describe('sync-added sources', () => {
+  it('finds sources from Tower rewards, ended event quests, seed pages, Community Center and locksmiths', () => {
+    expect(sourceHint('Feed')).toMatch(/^Tower Lv \d+ reward/);
+    expect(sourceHint('Pineapple')).toMatch(/^Event quest reward: .+, ended /);
+    expect(sourceHint('Sugar Cane')).toBe('Grow from Sugar Cane Seeds (1.5h)');
+    expect(sourceHint('Gloorp')).toMatch(/^Community Center: /);
+    expect(sourceHint('Detonator')).toBe("Locksmith: open Cid's Minecart 01");
+  });
+});

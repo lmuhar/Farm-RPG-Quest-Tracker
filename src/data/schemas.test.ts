@@ -52,6 +52,12 @@ describe('dataProblems', () => {
     ]);
   });
 
+  it('accepts a hand-curated drop location only tagged manual: true', () => {
+    const farm = { name: 'Farm', type: 'farming' };
+    expect(dataProblems('item-locations.json', { 'Gold Peas': [{ ...farm, manual: true }] })).toEqual([]);
+    expect(dataProblems('item-locations.json', { 'Gold Peas': [{ ...farm, manual: false }] })).toHaveLength(1);
+  });
+
   it('accepts only M/D/YYYY quest dates without leading zeros', () => {
     const dateProblems = (startDate: string) => dataProblems('quests.json', [{ ...quest, startDate }]);
     for (const ok of ['', '1/2/2026', '12/31/2026', '10/20/2025']) expect(dateProblems(ok)).toEqual([]);
