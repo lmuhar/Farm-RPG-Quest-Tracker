@@ -22,7 +22,7 @@ const recipeMap = new Map<string, Recipe>([
 ]);
 const stub = (over: Partial<Quest> = {}): Quest => ({
   id: 'stub', name: 'Stub', npc: 'Thomas', requiredNpcLevel: 0, itemsRequired: '', rewardItems: '', questline: 'Line',
-  startDate: '', endDate: '', farmingLv: 0, fishingLv: 0, craftingLv: 0, exploringLv: 0, miningLv: 0, ...over,
+  startDate: '', endDate: '', farmingLv: 0, fishingLv: 0, craftingLv: 0, exploringLv: 0, ...over,
 });
 const ctx = (over: Partial<DashboardCtx> = {}): DashboardCtx => ({
   inventory: {}, cropTimes: [{ item: 'Carrot', growMinutes: 10 }, { item: 'Pea', growMinutes: 5 }],

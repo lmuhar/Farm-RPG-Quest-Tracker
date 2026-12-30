@@ -32,7 +32,7 @@ const maxed: PlayerProfile = { farmingLv: 999, fishingLv: 999, craftingLv: 999, 
 const novice: PlayerProfile = { farmingLv: 1, fishingLv: 1, craftingLv: 1, exploringLv: 1, cookingLv: 1, miningLv: 1, npcLevels: {} };
 const stub = (over: Partial<Quest> = {}): Quest => ({
   id: 'stub', name: 'Stub', npc: 'Thomas', requiredNpcLevel: 0, itemsRequired: '', rewardItems: '', questline: 'Line',
-  startDate: '', endDate: '', farmingLv: 0, fishingLv: 0, craftingLv: 0, exploringLv: 0, miningLv: 0, ...over,
+  startDate: '', endDate: '', farmingLv: 0, fishingLv: 0, craftingLv: 0, exploringLv: 0, ...over,
 });
 const qs = (quest: Quest, status = 'active') => ({ quest, status });
 const PET_ONLY = [...PET_ONLY_ITEMS].find((i) => !isFarmableItem(i, []))!;
