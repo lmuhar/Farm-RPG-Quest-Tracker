@@ -117,3 +117,9 @@ development workflow.
 Pull requests go to `main` and are squash-merged. CI runs lint, tests with
 coverage, and all three builds. New or changed logic needs tests in the same
 pull request, and coverage mustn't drop.
+
+## Licence
+
+Copyright (c) 2026 lmuhar. All rights reserved. The code is public so it can be
+read, but you may not copy, modify or redistribute it without permission. See
+[`LICENSE`](LICENSE).
