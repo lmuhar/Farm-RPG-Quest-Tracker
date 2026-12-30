@@ -4060,24 +4060,6 @@
     ]
   },
   {
-    "id": "etl_486",
-    "name": "Heart Necklace",
-    "ingredients": [
-      {
-        "item": "Steel Wire",
-        "quantity": 1
-      },
-      {
-        "item": "Heart Necklace Left Piece",
-        "quantity": 1
-      },
-      {
-        "item": "Heart Necklace Right Piece",
-        "quantity": 1
-      }
-    ]
-  },
-  {
     "id": "etl_500",
     "name": "Large Net",
     "ingredients": [
@@ -4088,24 +4070,6 @@
       {
         "item": "Fishing Net",
         "quantity": 25
-      }
-    ]
-  },
-  {
-    "id": "etl_623",
-    "name": "Milk Carton",
-    "ingredients": [
-      {
-        "item": "White Parchment",
-        "quantity": 4
-      },
-      {
-        "item": "Milk",
-        "quantity": 1
-      },
-      {
-        "item": "Blue Dye",
-        "quantity": 1
       }
     ]
   },
@@ -4178,94 +4142,6 @@
       {
         "item": "Herbs",
         "quantity": 1
-      }
-    ]
-  },
-  {
-    "id": "etl_870",
-    "name": "QED Cell",
-    "ingredients": [
-      {
-        "item": "Aquamarine",
-        "quantity": 50
-      },
-      {
-        "item": "Fish Bones",
-        "quantity": 8
-      },
-      {
-        "item": "Mushroom Paste",
-        "quantity": 30
-      },
-      {
-        "item": "Candy",
-        "quantity": 10
-      },
-      {
-        "item": "Candy Corn",
-        "quantity": 1
-      }
-    ]
-  },
-  {
-    "id": "etl_616",
-    "name": "Toilet Paper",
-    "ingredients": [
-      {
-        "item": "White Parchment",
-        "quantity": 50
-      }
-    ]
-  },
-  {
-    "id": "etl_488",
-    "name": "Valentines Card",
-    "ingredients": [
-      {
-        "item": "Feathers",
-        "quantity": 3
-      },
-      {
-        "item": "Fish Bones",
-        "quantity": 1
-      },
-      {
-        "item": "Mushroom Paste",
-        "quantity": 1
-      },
-      {
-        "item": "White Parchment",
-        "quantity": 2
-      }
-    ]
-  },
-  {
-    "id": "etl_666",
-    "name": "Witch's Brew",
-    "ingredients": [
-      {
-        "item": "Bone",
-        "quantity": 5
-      },
-      {
-        "item": "Orange Gecko",
-        "quantity": 5
-      },
-      {
-        "item": "Frog",
-        "quantity": 5
-      },
-      {
-        "item": "Essence of Slime",
-        "quantity": 5
-      },
-      {
-        "item": "Cooking Pot",
-        "quantity": 1
-      },
-      {
-        "item": "Bat Wing",
-        "quantity": 5
       }
     ]
   },
@@ -4974,24 +4850,6 @@
     ]
   },
   {
-    "id": "1313",
-    "name": "Pumpkin Spiced Milk",
-    "ingredients": [
-      {
-        "item": "Glass Bottle",
-        "quantity": 1
-      },
-      {
-        "item": "Pumpkin",
-        "quantity": 1
-      },
-      {
-        "item": "Milk",
-        "quantity": 1
-      }
-    ]
-  },
-  {
     "id": "1572",
     "name": "Refined Plum Ore",
     "ingredients": [
@@ -5002,62 +4860,6 @@
       {
         "item": "Emberstone",
         "quantity": 1
-      }
-    ]
-  },
-  {
-    "id": "1320",
-    "name": "Spooky Scarecrow",
-    "ingredients": [
-      {
-        "item": "Nails",
-        "quantity": 4
-      },
-      {
-        "item": "Red Twine",
-        "quantity": 2
-      },
-      {
-        "item": "Wizard Hat",
-        "quantity": 1
-      },
-      {
-        "item": "White Parchment",
-        "quantity": 8
-      },
-      {
-        "item": "Sewing Needle",
-        "quantity": 1
-      },
-      {
-        "item": "Board",
-        "quantity": 2
-      },
-      {
-        "item": "Straw",
-        "quantity": 10
-      },
-      {
-        "item": "Jack-o-lantern",
-        "quantity": 1
-      }
-    ]
-  },
-  {
-    "id": "663",
-    "name": "Witch's Broom",
-    "ingredients": [
-      {
-        "item": "Broom",
-        "quantity": 1
-      },
-      {
-        "item": "Magicite",
-        "quantity": 10
-      },
-      {
-        "item": "Magna Quartz",
-        "quantity": 2
       }
     ]
   },
