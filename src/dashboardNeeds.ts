@@ -96,7 +96,8 @@ export function doNowNeeds(activeQuests: Quest[], nextUpQuests: Quest[], ctx: Da
     if (deficit <= 0) continue;
     const recipe = recipeMap.get(item.toLowerCase());
     if (!recipe) continue;
-    if (recipe.ingredients.every(({ item: ing, quantity: qty }) => (inventory[ing] ?? 0) >= qty * deficit)) {
+    const direct = new Map(recipe.ingredients.map(({ item: ing, quantity: qty }) => [ing, qty * deficit]));
+    if ([...direct].every(([ing, qty]) => (inventory[ing] ?? 0) >= qty)) {
       craftNowItems.push({ item, deficit, totalNeeded });
     }
   }

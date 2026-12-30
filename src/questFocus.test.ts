@@ -334,9 +334,9 @@ describe('focusBottlenecks', () => {
   });
 
   it('skips farmable items and caps the list', () => {
-    const many = Array.from({ length: 12 }, (_, i) => qs(stub({ itemsRequired: `1x Gold Feather; ${i % 2 ? '1x Gold Leaf' : ''}` })));
+    const rare = ['Gold Feather', 'Gold Leaf', 'Model Ship', 'Skull Coin', 'Tea Leaves', 'Horned Beetle', 'Lima Bean', 'Spider', 'Orange Gecko', 'Dragon Skull', 'Bacon'];
     expect(focusBottlenecks([qs(stub({ itemsRequired: `1x ${PET_ONLY}` }))], {}, [{ item: PET_ONLY, growMinutes: 1 }], 0)).toEqual([]);
-    expect(focusBottlenecks(many, {}, [], 0).length).toBeLessThanOrEqual(10);
+    expect(focusBottlenecks([qs(stub({ itemsRequired: rare.map((r) => `1x ${r}`).join('; ') }))], {}, [], 0)).toHaveLength(10);
   });
 });
 
