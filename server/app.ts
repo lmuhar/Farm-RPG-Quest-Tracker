@@ -29,7 +29,7 @@ export function createRateLimiter(now: () => number = () => Date.now()): RateLim
 // Scripts load only from this site. If Supabase realtime's worker mode is ever
 // turned on, add worker-src 'self' blob:.
 export const CONTENT_SECURITY_POLICY =
-  "script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'";
+  "script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
 
 export interface AppOptions {
   supabaseUrl: string;

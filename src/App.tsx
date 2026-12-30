@@ -86,13 +86,18 @@ export default function App() {
   // (previously a separate server-side "session" file could load stale data
   // here and then get saved right back, clobbering progress on device switch).
   // Nothing is applied until the user confirms it in SyncConfirmBanner.
-  const [pendingSync, setPendingSync] = useState<SyncPayload | null>(null);
+  // Kept with the account it was offered to, so it's dropped on sign-out or
+  // when a different account signs in.
+  const [pending, setPending] = useState<{ payload: SyncPayload; userId: string | undefined } | null>(null);
+  const userId = sync.user?.id;
+  const pendingSync = pending && pending.userId === userId ? pending.payload : null;
+  const setPendingSync = (payload: SyncPayload | null) => setPending(payload && { payload, userId });
   useEffect(() => {
     if (!sync.initialLoadDone || hashAppliedRef.current) return;
     hashAppliedRef.current = true;
     const hashData = hashDataRef.current;
-    if (hashData && hasSyncData(hashData)) setPendingSync(hashData);
-  }, [sync.initialLoadDone]);
+    if (hashData && hasSyncData(hashData)) setPending({ payload: hashData, userId });
+  }, [sync.initialLoadDone, userId]);
 
   const applyPendingSync = () => {
     if (pendingSync) importState(syncPatch(pendingSync, useStore.getState()));
