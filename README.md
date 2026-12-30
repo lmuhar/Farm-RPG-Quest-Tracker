@@ -27,21 +27,25 @@ progress is saved to the cloud, so it follows you between devices.
 ### Getting your game data in
 
 The app never logs in to Farm RPG or acts in the game. You bring your data in
-one of these ways (all in **Settings**):
+one of these ways:
 
 - **Chrome extension**: reads the game pages as you browse, adds have/need badges
   to the Inventory, item and Craftworks pages, and keeps your inventory,
   masteries and quest statuses up to date. See
   [`extension/README.md`](extension/README.md) to install it.
 - **Bookmarklets**: one tap on the game's Inventory, Mastery or Borgen shop page
-  sends it to the tracker.
-- **Save / Load**: export your data to a file, or paste it back in.
+  sends it to the tracker. Drag them to your bookmarks bar from **Settings**.
+- **Save / Load** (in **Settings**): export your data to a file, or paste it
+  back in.
 
 ### iOS widget
 
 A [Scriptable](https://scriptable.app) widget shows a summary of your progress
 on your iPhone home screen. Create a widget key in **Settings → iOS widget**,
 then use **Copy widget script** there and paste it into a new Scriptable script.
+Add a Scriptable widget (Medium or Large) to your home screen, long-press it,
+choose **Edit Widget**, pick the script and paste your widget key into
+**Parameter**.
 
 ## Running it locally
 
@@ -59,6 +63,10 @@ Create `.env.local` with your Supabase project's URL and anon key:
 VITE_SUPABASE_URL=https://your-project.supabase.co
 VITE_SUPABASE_ANON_KEY=your-anon-key
 ```
+
+`npm run build:server` and `npm run build:extension` don't read `.env.local`:
+they take `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` from your shell, and
+fall back to the values in `fly.toml`.
 
 Then start the dev server:
 
