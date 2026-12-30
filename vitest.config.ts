@@ -24,7 +24,7 @@ export default defineConfig({
       // 99.56, lines 100, functions 100, branches 97.83) so it can't quietly
       // fall. Raise these as tests are added, in the same PR; never lower them
       // (see CLAUDE.md).
-      thresholds: { statements: 99.55, lines: 99.9, functions: 99.9, branches: 97.5 },
+      thresholds: { statements: 99.6, lines: 99.9, functions: 99.9, branches: 98.3 },
     },
   },
 });
