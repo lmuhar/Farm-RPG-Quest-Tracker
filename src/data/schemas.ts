@@ -51,7 +51,6 @@ export const questSchema = z.strictObject({
   fishingLv: level,
   craftingLv: level,
   exploringLv: level,
-  miningLv: level,
   towerLv: positiveInt.optional(),
   prereqId: numericId.optional(),
   description: z.string(),

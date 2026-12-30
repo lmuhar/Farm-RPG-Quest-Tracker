@@ -27,7 +27,6 @@ export function getQuestBlockers(quest: Quest, { player, questStatuses, towerLev
   skill('Fishing', player.fishingLv, quest.fishingLv);
   skill('Crafting', player.craftingLv, quest.craftingLv);
   skill('Exploring', player.exploringLv, quest.exploringLv);
-  skill('Mining', player.miningLv ?? 0, quest.miningLv);
   if ((player.npcLevels[quest.npc] ?? 0) < quest.requiredNpcLevel) skills.push(`${quest.npc} lv ${quest.requiredNpcLevel}`);
 
   const prereq = getPrereq(quest);

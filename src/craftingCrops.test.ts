@@ -5,7 +5,7 @@ import type { Quest } from './types';
 const quest = (id: string, name: string, itemsRequired: string, questline = 'Line'): Quest => ({
   id, name, itemsRequired, questline,
   npc: '', requiredNpcLevel: 0, rewardItems: '', startDate: '', endDate: '',
-  farmingLv: 0, fishingLv: 0, craftingLv: 0, exploringLv: 0, miningLv: 0,
+  farmingLv: 0, fishingLv: 0, craftingLv: 0, exploringLv: 0,
 } as Quest);
 
 const recipes = new Map([

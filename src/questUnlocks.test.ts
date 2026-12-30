@@ -16,7 +16,7 @@ const novice: PlayerProfile = {
 
 const stub = (over: Partial<Quest> = {}): Quest => ({
   id: 'stub', name: 'Stub', npc: 'Thomas', requiredNpcLevel: 0, itemsRequired: '', rewardItems: '', questline: 'Line',
-  startDate: '', endDate: '', farmingLv: 0, fishingLv: 0, craftingLv: 0, exploringLv: 0, miningLv: 0, ...over,
+  startDate: '', endDate: '', farmingLv: 0, fishingLv: 0, craftingLv: 0, exploringLv: 0, ...over,
 });
 const ctx = (over: Partial<{ player: PlayerProfile; questStatuses: Record<string, QuestStatus>; towerLevel: number }> = {}) =>
   ({ player: maxed, questStatuses: {}, towerLevel: 0, ...over });
@@ -27,15 +27,9 @@ describe('getQuestBlockers', () => {
   });
 
   it('lists every skill the player is short on, and only those', () => {
-    const q = stub({ farmingLv: 10, fishingLv: 5, craftingLv: 1, exploringLv: 20, miningLv: 30 });
+    const q = stub({ farmingLv: 10, fishingLv: 5, craftingLv: 1, exploringLv: 20 });
     const player = { ...novice, farmingLv: 10, fishingLv: 1, craftingLv: 1, exploringLv: 1, miningLv: 1 };
-    expect(getQuestBlockers(q, ctx({ player })).skills).toEqual(['Fishing 5', 'Exploring 20', 'Mining 30']);
-  });
-
-  it('treats a missing mining level as 0', () => {
-    const player = { ...maxed, miningLv: undefined } as unknown as PlayerProfile;
-    expect(getQuestBlockers(stub({ miningLv: 1 }), ctx({ player })).skills).toEqual(['Mining 1']);
-    expect(getQuestBlockers(stub({ miningLv: 0 }), ctx({ player })).skills).toEqual([]);
+    expect(getQuestBlockers(q, ctx({ player })).skills).toEqual(['Fishing 5', 'Exploring 20']);
   });
 
   it('flags an NPC level that is too low, including an NPC the player has no level for', () => {

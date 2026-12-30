@@ -191,7 +191,6 @@ async function syncQuests() {
       fishingLv: q.requiredFishingLevel,
       craftingLv: q.requiredCraftingLevel,
       exploringLv: q.requiredExploringLevel,
-      miningLv: 0, // buddy.farm has no mining-level requirement field
       description: q.cleanDescription ?? '',
     });
   });

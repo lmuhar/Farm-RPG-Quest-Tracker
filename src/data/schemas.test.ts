@@ -5,7 +5,7 @@ const quest = {
   id: '1', name: 'Fake Fishing I', npc: 'Thomas', requiredNpcLevel: 0,
   itemsRequired: '5x Drum; 5x Yellow Perch', rewardItems: 'None', questline: 'Fake Fishing',
   startDate: '', endDate: '9/30/2026', farmingLv: 3, fishingLv: 3, craftingLv: 0, exploringLv: 0,
-  miningLv: 0, description: 'Fish.',
+  description: 'Fish.',
 };
 
 describe('isPlaceholderName', () => {
