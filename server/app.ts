@@ -26,6 +26,11 @@ export function createRateLimiter(now: () => number = () => Date.now()): RateLim
   };
 }
 
+// Scripts load only from this site. If Supabase realtime's worker mode is ever
+// turned on, add worker-src 'self' blob:.
+export const CONTENT_SECURITY_POLICY =
+  "script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
+
 export interface AppOptions {
   supabaseUrl: string;
   supabaseAnonKey: string;
@@ -44,6 +49,11 @@ export function createApp(opts: AppOptions) {
 
   const app = express();
   app.disable('x-powered-by');
+  app.use((_req, res, next) => {
+    res.set('Content-Security-Policy', CONTENT_SECURITY_POLICY);
+    res.set('X-Content-Type-Options', 'nosniff');
+    next();
+  });
   // gzip JS, CSS, HTML and JSON (including /api/widget) for clients that accept it
   app.use(compression());
 

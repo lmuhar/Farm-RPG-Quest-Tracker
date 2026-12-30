@@ -82,6 +82,12 @@ describe('useQuestDescription', () => {
     expect(seen.q2).toEqual(['Second quest']);
   });
 
+  it('serves the description with only simple formatting kept', async () => {
+    await setup(async () => ({ q1: '<b title="x()">Hi</b><script>x()</script><br>' }));
+    await render([{ id: 'q1', enabled: true }]);
+    expect(last('q1')).toBe('<b>Hi</b><br>');
+  });
+
   it('leaves the description out if the chunk fails to load', async () => {
     await setup(() => Promise.reject(new Error('blocked')));
     await render([{ id: 'q1', enabled: true }]);

@@ -16,8 +16,8 @@ import { SyncSection } from './components/SyncSection';
 import { ImportExport } from './components/ImportExport';
 import { SetupWizard } from './components/SetupWizard';
 import { BorgenSyncSection } from './components/BorgenSyncSection';
-import { toStock } from './borgenShop';
-import { parseSyncHash, EMPTY_SYNC_PAYLOAD } from './syncHash';
+import { parseSyncHash, EMPTY_SYNC_PAYLOAD, hasSyncData, syncPatch } from './syncHash';
+import { SyncConfirmBanner } from './components/SyncConfirmBanner';
 import type { SyncPayload } from './syncHash';
 import { StatsTab } from './components/StatsTab';
 import { InventoryPage } from './components/InventoryPage';
@@ -81,29 +81,28 @@ export default function App() {
     hashDataRef.current = initialSync ?? EMPTY_SYNC_PAYLOAD;
   }, [initialSync]);
 
-  // Apply the bookmarklet payload only after the initial cloud load finishes —
+  // Offer the bookmarklet payload only after the initial cloud load finishes —
   // Supabase is the sole source of truth, so this must never race against it
   // (previously a separate server-side "session" file could load stale data
   // here and then get saved right back, clobbering progress on device switch).
+  // Nothing is applied until the user confirms it in SyncConfirmBanner.
+  // Kept with the account it was offered to, so it's dropped on sign-out or
+  // when a different account signs in.
+  const [pending, setPending] = useState<{ payload: SyncPayload; userId: string | undefined } | null>(null);
+  const userId = sync.user?.id;
+  const pendingSync = pending && pending.userId === userId ? pending.payload : null;
+  const setPendingSync = (payload: SyncPayload | null) => setPending(payload && { payload, userId });
   useEffect(() => {
     if (!sync.initialLoadDone || hashAppliedRef.current) return;
     hashAppliedRef.current = true;
     const hashData = hashDataRef.current;
-    if (!hashData) return;
-    // Inventory: replace entirely (absent items mean qty dropped to 0)
-    if (hashData.inventory) importState({ inventory: hashData.inventory });
-    // Masteries: merge — bookmarklet only sees actively-tracked items, don't wipe the rest
-    if (hashData.masteryLevels) {
-      const current = useStore.getState().masteryLevels;
-      importState({ masteryLevels: { ...current, ...hashData.masteryLevels } });
-    }
-    if (hashData.masteryProgress) {
-      const current = useStore.getState().masteryProgress;
-      importState({ masteryProgress: { ...current, ...hashData.masteryProgress } });
-    }
-    // Borgen shop: replace that shop's captured stock
-    if (hashData.borgen) importState({ borgenShops: { [hashData.borgen.shop]: toStock(hashData.borgen) } });
-  }, [sync.initialLoadDone, importState]);
+    if (hashData && hasSyncData(hashData)) setPending({ payload: hashData, userId });
+  }, [sync.initialLoadDone, userId]);
+
+  const applyPendingSync = () => {
+    if (pendingSync) importState(syncPatch(pendingSync, useStore.getState()));
+    setPendingSync(null);
+  };
 
   const questsWithStatus = useMemo(
     () => allQuests.map((q) => ({ quest: q, status: getQuestStatus(q, player, questStatuses, towerLevel) })),
@@ -239,6 +238,10 @@ export default function App() {
           </button>
         </div>
       </header>
+
+      {pendingSync && (
+        <SyncConfirmBanner payload={pendingSync} onApply={applyPendingSync} onDiscard={() => setPendingSync(null)} />
+      )}
 
       {/* Mobile side drawer */}
       {menuOpen && (
