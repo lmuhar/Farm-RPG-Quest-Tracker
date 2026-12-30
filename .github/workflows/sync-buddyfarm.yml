@@ -18,11 +18,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      # The sync script imports src/data/*.ts with Node's type stripping (22.18+)
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
 
+      - run: npm ci
+
+      # Fails the run (no PR) when buddy.farm's data looks broken: see the
+      # header of scripts/sync-buddyfarm.mjs
       - name: Sync from buddy.farm
         id: sync
         run: node scripts/sync-buddyfarm.mjs
@@ -38,13 +43,13 @@ jobs:
             git diff --stat
           fi
 
-      # Build before opening the PR so a broken sync never gets one. CI (ci.yml)
-      # also runs on the PR, but only after someone clicks "Approve and run"
-      # there, because the PR is opened by github-actions[bot].
-      - name: Build
+      # Test and build before opening the PR so a broken sync never gets one.
+      # CI (ci.yml) also runs on the PR, but only after someone clicks
+      # "Approve and run" there, because the PR is opened by github-actions[bot].
+      - name: Test game data and build
         if: steps.diff.outputs.changed == 'true'
         run: |
-          npm ci
+          npx vitest run src/data
           npm run build
           npm run build:server
 

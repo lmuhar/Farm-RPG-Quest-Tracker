@@ -2761,5 +2761,12 @@
       "type": "fishing",
       "rate": 1590
     }
+  ],
+  "Tin Can": [
+    {
+      "name": "Sinking Swamp",
+      "type": "fishing",
+      "rate": 56.2
+    }
   ]
 }
