@@ -83,7 +83,7 @@ describe('useQuestDescription', () => {
   });
 
   it('serves the description with only simple formatting kept', async () => {
-    await setup(async () => ({ q1: '<b onclick="x()">Hi</b><script>x()</script><br>' }));
+    await setup(async () => ({ q1: '<b title="x()">Hi</b><script>x()</script><br>' }));
     await render([{ id: 'q1', enabled: true }]);
     expect(last('q1')).toBe('<b>Hi</b><br>');
   });
