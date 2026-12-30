@@ -110,9 +110,10 @@ const pageEntry = (result, key, page, lists, fields) => {
 // ── Quests ──────────────────────────────────────────────────────────────────
 
 // Quest dates are game-server (US Central) calendar days, e.g. an event ending
-// 2026-10-01T04:59:59Z is stored as 09/30/2026.
+// 2026-10-01T04:59:59Z is stored as 9/30/2026 (M/D/YYYY, the format
+// src/data/schemas.ts enforces).
 const centralDate = new Intl.DateTimeFormat('en-US', {
-  timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit',
+  timeZone: 'America/Chicago', year: 'numeric', month: 'numeric', day: 'numeric',
 });
 const toDate = iso => (iso ? centralDate.format(new Date(iso)) : '');
 const itemList = list => list.map(i => `${i.quantity}x ${i.item.name}`).join('; ') || 'None';
