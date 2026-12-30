@@ -38,7 +38,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assertValidData, isPlaceholderName } from '../src/data/schemas.ts';
 import {
-  ITEM_LIST_FIELDS, QUEST_LIST_FIELDS, assertFewMissing, assertNoShrink, assertPageShape,
+  ITEM_LIST_FIELDS, QUEST_FIELDS, QUEST_LIST_FIELDS, assertFewMissing, assertNoShrink, assertPageShape,
   pageList, parseItemNames, placeholderNames, refreshedItemList,
 } from '../src/data/syncChecks.ts';
 
@@ -101,9 +101,9 @@ async function mapPool(list, fn) {
 }
 
 // The first entry of a page's `data.farmrpg.<key>` list, checked for the fields we read.
-const pageEntry = (result, key, page, fields) => {
+const pageEntry = (result, key, page, lists, fields) => {
   const entry = pageList(result, ['data', 'farmrpg', key], page)[0] ?? null;
-  if (entry) assertPageShape(entry, fields, page);
+  if (entry) assertPageShape(entry, lists, page, fields);
   return entry;
 };
 
@@ -164,7 +164,7 @@ async function syncQuests() {
   const pages = await mapPool(listing, async summary => {
     const path = `q/${slugify(summary.name)}`;
     const page = await fetchPage(path);
-    return page ? pageEntry(page, 'quests', path, QUEST_LIST_FIELDS) : null;
+    return page ? pageEntry(page, 'quests', path, QUEST_LIST_FIELDS, QUEST_FIELDS) : null;
   });
   const noPage = listing.filter((_, i) => !pages[i]).map(q => q.name);
   if (noPage.length) console.warn(`  ! no quest page for: ${noPage.join(', ')}`);
@@ -246,6 +246,10 @@ async function syncQuests() {
       { flag: 'a' },
     );
   }
+  // Tower levels and prerequisites are refreshed on every quest, so a partial
+  // scrape could strip them without changing the number of quests.
+  assertNoShrink('quests.json', quests.filter(q => q.towerLv), updated.filter(q => q.towerLv), 0.05, 'quests with a towerLv');
+  assertNoShrink('quests.json', quests.filter(q => q.prereqId), updated.filter(q => q.prereqId), 0.05, 'quests with a prereqId');
   if (newQuests.length || changed) writeJson('quests.json', updated);
 }
 
@@ -405,12 +409,11 @@ async function syncItems() {
     if (other.length) sources[name] = other;
 
     // buddy.farm's chance is a fraction (0.25 = 25%)
-    if (item.wishingWellOutputItems.length) {
-      wishingWell[name] = item.wishingWellOutputItems
-        .filter(w => !isPlaceholderName(w.inputItem.name))
-        .map(w => ({ item: w.inputItem.name, chance: round1(w.chance * 100) }))
-        .sort((a, b) => b.chance - a.chance || a.item.localeCompare(b.item));
-    }
+    const wishes = item.wishingWellOutputItems
+      .filter(w => !isPlaceholderName(w.inputItem.name))
+      .map(w => ({ item: w.inputItem.name, chance: round1(w.chance * 100) }))
+      .sort((a, b) => b.chance - a.chance || a.item.localeCompare(b.item));
+    if (wishes.length) wishingWell[name] = wishes;
   });
 
   // Item icons: every item buddy.farm mentions on the fetched pages (the item

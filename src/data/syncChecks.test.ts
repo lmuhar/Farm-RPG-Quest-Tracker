@@ -94,6 +94,9 @@ describe('assertNoShrink', () => {
       'a.json would shrink from 100 to 94 entries (more than 5%)',
     );
     expect(() => assertNoShrink('t.json', [1, 2], [1], 0)).toThrow('t.json would shrink from 2 to 1 entries (more than 0%)');
+    expect(() => assertNoShrink('q.json', [1, 2], [], 0.05, 'quests with a towerLv')).toThrow(
+      'q.json would shrink from 2 to 0 quests with a towerLv',
+    );
   });
 });
 
@@ -119,6 +122,13 @@ describe('assertPageShape', () => {
     expect(() => assertPageShape({ a: [] }, ['a'], 'i/drum')).toThrow('buddy.farm schema changed: i/drum has no name');
     expect(() => assertPageShape(null, ['a'], 'i/drum')).toThrow('i/drum has no name');
     expect(() => assertPageShape('Drum', ['a'], 'i/drum')).toThrow('i/drum has no name');
+  });
+
+  it('names the fields that are missing, allowing null', () => {
+    expect(() => assertPageShape({ name: 'Q', pred: null, requiredTowerLevel: 0 }, [], 'q/q', ['pred', 'requiredTowerLevel'])).not.toThrow();
+    expect(() => assertPageShape({ name: 'Q', requiredTowerLevel: 0 }, [], 'q/q', ['pred', 'requiredTowerLevel'])).toThrow(
+      'buddy.farm schema changed: q/q has no pred field',
+    );
   });
 
   it('names the lists that are missing', () => {

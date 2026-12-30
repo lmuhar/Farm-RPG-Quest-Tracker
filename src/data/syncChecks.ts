@@ -44,12 +44,13 @@ export const entryCount = (data: unknown): number =>
 
 // A regenerated file that loses more than `maxLoss` of its entries means a
 // partial scrape, so the run stops before writing it.
-export function assertNoShrink(file: string, before: unknown, after: unknown, maxLoss = 0.05): void {
+// `what` names the entries, e.g. "quests with a towerLv".
+export function assertNoShrink(file: string, before: unknown, after: unknown, maxLoss = 0.05, what = 'entries'): void {
   const was = entryCount(before);
   const now = entryCount(after);
   if (was === 0 || now >= was * (1 - maxLoss)) return;
   throw new Error(
-    `${file} would shrink from ${was} to ${now} entries (more than ${Math.round(maxLoss * 100)}%), ` +
+    `${file} would shrink from ${was} to ${now} ${what} (more than ${Math.round(maxLoss * 100)}%), ` +
       'so buddy.farm probably returned partial data. Nothing was written for it.',
   );
 }
@@ -73,14 +74,21 @@ export const ITEM_LIST_FIELDS = [
 
 // Fields of a quest page that the sync reads.
 export const QUEST_LIST_FIELDS = ['requiredItems', 'rewardItems'] as const;
+// Quest page fields that may be null but must be there: if buddy.farm renamed
+// one, every quest would quietly lose its Tower level or prerequisite.
+export const QUEST_FIELDS = ['requiredTowerLevel', 'pred'] as const;
 
-export function assertPageShape(entry: unknown, fields: readonly string[], page: string): void {
+// Checks a page entry has a name, each of `lists` as an array, and each of
+// `fields` present (null allowed).
+export function assertPageShape(entry: unknown, lists: readonly string[], page: string, fields: readonly string[] = []): void {
   const obj = entry as Record<string, unknown> | null;
   if (!obj || typeof obj !== 'object' || typeof obj.name !== 'string') {
     throw new Error(`buddy.farm schema changed: ${page} has no name`);
   }
-  const bad = fields.filter((f) => !Array.isArray(obj[f]));
+  const bad = lists.filter((f) => !Array.isArray(obj[f]));
   if (bad.length) throw new Error(`buddy.farm schema changed: ${page} has no ${bad.join(', ')} list`);
+  const absent = fields.filter((f) => !(f in obj));
+  if (absent.length) throw new Error(`buddy.farm schema changed: ${page} has no ${absent.join(', ')} field`);
 }
 
 // Item names on buddy.farm pages that are still placeholders.
