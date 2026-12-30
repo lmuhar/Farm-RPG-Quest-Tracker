@@ -36,7 +36,7 @@ import { MasterySyncSection } from './components/MasterySyncSection';
 import { WidgetKeySection } from './components/WidgetKeySection';
 
 type Tab =
-  | 'dashboard' | 'locations' | 'tower' | 'the-tower' | 'inventory'
+  | 'dashboard' | 'locations' | 'quest-focus' | 'tower' | 'inventory'
   | 'npcs' | 'questlines' | 'craftworks'
   | 'milestones' | 'stats' | 'settings';
 
@@ -45,8 +45,8 @@ interface NavItem { id: Tab; label: string; Icon: LucideIcon }
 const NAV_ITEMS: NavItem[] = [
   { id: 'dashboard',  label: 'Dashboard',   Icon: LayoutDashboard },
   { id: 'locations',  label: 'Locations',    Icon: MapPin },
-  { id: 'tower',      label: 'Quest Focus',  Icon: Building2 },
-  { id: 'the-tower',  label: 'The Tower',    Icon: Layers },
+  { id: 'quest-focus', label: 'Quest Focus',  Icon: Building2 },
+  { id: 'tower',      label: 'The Tower',    Icon: Layers },
   { id: 'inventory',  label: 'Inventory',    Icon: Package },
   { id: 'npcs',       label: 'NPCs',         Icon: Users },
   { id: 'questlines', label: 'Quest Lines',  Icon: GitBranch },
@@ -320,8 +320,8 @@ export default function App() {
             {tab === 'locations' && (
               <LocationsTab key={plannerLocation ?? ''} activeQuests={activeQuests} nextUpQuests={nextUpQuests} initialLocation={plannerLocation} />
             )}
-            {tab === 'tower' && <QuestFocusPage />}
-            {tab === 'the-tower' && <TheTowerPage />}
+            {tab === 'quest-focus' && <QuestFocusPage />}
+            {tab === 'tower' && <TheTowerPage />}
             {tab === 'inventory' && <InventoryPage />}
             {tab === 'npcs' && <NpcPage />}
             {tab === 'questlines' && (
