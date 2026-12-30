@@ -18,8 +18,13 @@ describe('staleLocations', () => {
     expect(staleLocations(local, upstream)).toEqual([{ item: 'Drum', location: 'Farm Pond' }]);
   });
 
-  it('skips items with no buddy.farm page or that were not checked', () => {
-    expect(staleLocations(local, new Map([['Gone', null]]))).toEqual([]);
+  it('reports every untagged location of an item with no buddy.farm page', () => {
+    const upstream = new Map([['Gone', null], ['Gold Peas', null]]);
+    expect(staleLocations(local, upstream)).toEqual([{ item: 'Gone', location: 'Lake Tempest', noPage: true }]);
+  });
+
+  it('skips items that were not checked', () => {
+    expect(staleLocations(local, new Map())).toEqual([]);
   });
 
   it('reports every location of an item buddy.farm lists none for, sorted', () => {
@@ -55,11 +60,12 @@ describe('staleDataMarkdown', () => {
 
   it('lists stale locations and recipes in tables, escaping markdown', () => {
     const md = staleDataMarkdown(
-      [{ item: 'Grab Bag [01]', location: 'Forest|Pond' }],
+      [{ item: 'Grab Bag [01]', location: 'Forest|Pond' }, { item: 'Gone', location: 'Lake', noPage: true }],
       [{ name: 'Old Name', reason: 'no page' }, { name: 'Milk Carton', reason: 'not a recipe' }],
     );
-    expect(md).toContain('### Local data buddy.farm no longer has (3)');
+    expect(md).toContain('### Local data buddy.farm no longer has (4)');
     expect(md).toContain('| Grab Bag \\[01\\] | Forest\\|Pond |');
+    expect(md).toContain('| Gone (no buddy.farm page) | Lake |');
     expect(md).toContain('| Old Name | no buddy.farm page (renamed or removed?) |');
     expect(md).toContain('| Milk Carton | no longer craftable or cookable |');
   });

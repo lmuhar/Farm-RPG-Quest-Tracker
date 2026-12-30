@@ -441,14 +441,14 @@ async function syncItems() {
     }
     Object.values(node).forEach(collectImages);
   };
-  collectImages(pages);
+  collectImages([...checkPages.values()]);
   // Icons for the rest of the items the app shows (masteries, drops, pet loot)
   const extra = new Set([
     ...readJson('masteries.json').map(m => m.name),
     ...Object.keys(locations),
     ...readJson('pets.json').flatMap(p => Object.values(p.loot).flat()),
   ]);
-  const missing = [...extra].filter(n => !images[n] && !fetched.has(n));
+  const missing = [...extra].filter(n => !images[n] && !checkPages.has(n));
   if (missing.length) {
     console.log(`  fetching ${missing.length} more item pages for icons…`);
     collectImages(await mapPool(missing, fetchItem));
@@ -469,13 +469,17 @@ async function syncItems() {
 
   // Never deleted, so reported for a person to check (and in the sync PR).
   const goneLocations = staleLocations(locations, upstreamLocations);
-  for (const l of goneLocations) console.warn(`  ! buddy.farm no longer lists ${l.item} at ${l.location}`);
+  for (const l of goneLocations) {
+    console.warn(l.noPage ? `  ! ${l.item} (at ${l.location}) has no buddy.farm page` : `  ! buddy.farm no longer lists ${l.item} at ${l.location}`);
+  }
   for (const r of goneRecipes) console.warn(`  ! recipe ${r.name}: ${r.reason} on buddy.farm`);
   const staleMd = staleDataMarkdown(goneLocations, goneRecipes);
   if (process.env.GITHUB_OUTPUT && staleMd) {
     const delim = `EOF_${Date.now()}`;
     writeFileSync(process.env.GITHUB_OUTPUT, `stale_md<<${delim}\n${staleMd}\n${delim}\n`, { flag: 'a' });
   }
+  // The run's summary shows it even when nothing changed and no PR opens.
+  if (process.env.GITHUB_STEP_SUMMARY && staleMd) writeFileSync(process.env.GITHUB_STEP_SUMMARY, `${staleMd}\n`, { flag: 'a' });
 }
 
 // ── Tower ───────────────────────────────────────────────────────────────────

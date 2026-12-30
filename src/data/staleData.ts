@@ -4,13 +4,13 @@
 // sync script loads this file with Node's type stripping.
 
 export interface LocalLocation { name: string; manual?: boolean }
-export interface StaleLocation { item: string; location: string }
+export interface StaleLocation { item: string; location: string; noPage?: true }
 
 // Drop locations in item-locations.json that buddy.farm doesn't list for the
-// item any more. `upstream` maps each item whose buddy.farm page was fetched to
-// the location names it lists; an item with no page (null or absent) is
-// skipped, since the sync already logs those. Entries tagged `manual: true` are
-// hand-curated and never reported.
+// item any more. `upstream` maps each checked item to the location names its
+// buddy.farm page lists, or to null when the item has no page (renamed or
+// removed), which reports all its locations. Unchecked items are skipped, and
+// entries tagged `manual: true` are hand-curated and never reported.
 export function staleLocations(
   local: Record<string, LocalLocation[]>,
   upstream: Map<string, string[] | null>,
@@ -18,9 +18,10 @@ export function staleLocations(
   const out: StaleLocation[] = [];
   for (const [item, locations] of Object.entries(local)) {
     const listed = upstream.get(item);
-    if (!listed) continue;
+    if (listed === undefined) continue;
     for (const l of locations) {
-      if (!l.manual && !listed.includes(l.name)) out.push({ item, location: l.name });
+      if (l.manual || listed?.includes(l.name)) continue;
+      out.push(listed ? { item, location: l.name } : { item, location: l.name, noPage: true });
     }
   }
   return out.sort((a, b) => a.item.localeCompare(b.item) || a.location.localeCompare(b.location));
@@ -60,7 +61,9 @@ export function staleDataMarkdown(locations: StaleLocation[], recipes: StaleReci
   ];
   if (locations.length) {
     lines.push('', '| Item | Drop location |', '| --- | --- |');
-    for (const l of locations) lines.push(`| ${mdCell(l.item)} | ${mdCell(l.location)} |`);
+    for (const l of locations) {
+      lines.push(`| ${mdCell(l.item)}${l.noPage ? ' (no buddy.farm page)' : ''} | ${mdCell(l.location)} |`);
+    }
   }
   if (recipes.length) {
     lines.push('', '| Recipe | Why |', '| --- | --- |');
