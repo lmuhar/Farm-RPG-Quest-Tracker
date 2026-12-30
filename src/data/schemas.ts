@@ -80,6 +80,8 @@ export const itemLocationsSchema = byItem(
     name,
     type: z.enum(['explore', 'fishing', 'mining', 'farming']),
     rate: z.number().positive().optional(),
+    // Hand-curated: buddy.farm doesn't list it, so the sync's stale report skips it.
+    manual: z.literal(true).optional(),
   }),
 );
 

@@ -70,4 +70,6 @@ jobs:
             then squash-merge to deploy.
 
             ${{ steps.sync.outputs.new_quests_md }}
+
+            ${{ steps.sync.outputs.stale_md }}
           add-paths: src/data/*.json
