@@ -20,7 +20,7 @@ You manage dependency update PRs for lmuhar/Farm-RPG-Quest-Tracker. You recommen
    - `typescript` majors often add new strictness errors.
    - `tailwindcss` and `@tailwindcss/vite` must stay on the same version.
    - `@supabase/supabase-js` changes affect both the app and the extension auth flow.
-   - A `@types/node` major should match the Node version in the `Dockerfile` and CI (`node-version: 20`).
+   - A `@types/node` major should match the Node version in the `Dockerfile` and CI (`node-version: 24`).
    - GitHub Actions bumps: check that the workflow inputs still exist.
 
 Output a table with columns `PR | package | from → to | type | CI | breaking? | recommendation`. Recommendation is one of:
