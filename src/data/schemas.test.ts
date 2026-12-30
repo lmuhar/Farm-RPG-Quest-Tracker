@@ -52,6 +52,12 @@ describe('dataProblems', () => {
     ]);
   });
 
+  it('accepts a hand-curated drop location only tagged manual: true', () => {
+    const farm = { name: 'Farm', type: 'farming' };
+    expect(dataProblems('item-locations.json', { 'Gold Peas': [{ ...farm, manual: true }] })).toEqual([]);
+    expect(dataProblems('item-locations.json', { 'Gold Peas': [{ ...farm, manual: false }] })).toHaveLength(1);
+  });
+
   it('reports a wrong top-level shape at the root', () => {
     expect(dataProblems('recipes.json', {})).toEqual(['(root): Invalid input: expected array, received object']);
   });
