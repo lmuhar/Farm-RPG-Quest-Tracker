@@ -46,12 +46,25 @@ jobs:
       # Test and build before opening the PR so a broken sync never gets one.
       # CI (ci.yml) also runs on the PR, but only after someone clicks
       # "Approve and run" there, because the PR is opened by github-actions[bot].
+      # Item source gaps are left out here so they don't hold back the other
+      # updates: the next step lists them in the PR, and CI on the PR fails.
       - name: Test game data and build
         if: steps.diff.outputs.changed == 'true'
         run: |
-          npx vitest run src/data
+          npx vitest run src/data --exclude src/data/itemSourceGaps.test.ts
           npm run build
           npm run build:server
+
+      - name: Check item source gaps
+        id: gaps
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          report="$RUNNER_TEMP/source-gaps.md"
+          SOURCE_GAPS_REPORT="$report" npx vitest run src/data/itemSourceGaps.test.ts || true
+          if [ -s "$report" ]; then
+            delim="EOF_$(date +%s)"
+            { echo "gaps_md<<$delim"; cat "$report"; echo "$delim"; } >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Open pull request
         if: steps.diff.outputs.changed == 'true'
@@ -62,6 +75,8 @@ jobs:
           commit-message: Sync game data from buddy.farm
           title: ${{ steps.sync.outputs.new_quests && format('Sync {0} new quests from buddy.farm', steps.sync.outputs.new_quests) || 'Sync game data from buddy.farm' }}
           body: |
+            ${{ steps.gaps.outputs.gaps_md }}
+
             Automated weekly sync (`npm run sync:buddyfarm`) of quests, item locations,
             item sources and Wishing Well data from buddy.farm.
 
