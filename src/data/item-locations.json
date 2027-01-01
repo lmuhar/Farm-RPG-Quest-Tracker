@@ -1081,14 +1081,14 @@
     {
       "name": "Large Island",
       "type": "fishing",
-      "rate": 3265.7
+      "rate": 3286.7
     }
   ],
   "Spiral Shell": [
     {
       "name": "Large Island",
       "type": "fishing",
-      "rate": 9.3
+      "rate": 9.2
     }
   ],
   "Octopus": [
@@ -1360,7 +1360,7 @@
     {
       "name": "Large Island",
       "type": "fishing",
-      "rate": 9633
+      "rate": 9472.4
     }
   ],
   "Gold Jelly": [

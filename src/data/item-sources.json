@@ -309,12 +309,12 @@
   ],
   "Apple": [
     {
-      "type": "shop",
-      "label": "Flea Market: 1 gold"
-    },
-    {
       "type": "production",
       "label": "Orchard (daily)"
+    },
+    {
+      "type": "npc",
+      "label": "Gary Bearson V friendship Lv 10 (×25)"
     },
     {
       "type": "npc",
@@ -323,10 +323,6 @@
     {
       "type": "npc",
       "label": "Rosalie friendship Lv 20 (×50)"
-    },
-    {
-      "type": "npc",
-      "label": "Gary Bearson V friendship Lv 10 (×25)"
     },
     {
       "type": "wishing-well",
@@ -596,11 +592,11 @@
     },
     {
       "type": "npc",
-      "label": "Goostav friendship Lv 20 (×250)"
+      "label": "Baba Gec friendship Lv 50 (×25)"
     },
     {
       "type": "npc",
-      "label": "Baba Gec friendship Lv 50 (×25)"
+      "label": "Goostav friendship Lv 20 (×250)"
     },
     {
       "type": "temple",
@@ -640,7 +636,7 @@
     },
     {
       "type": "exchange",
-      "label": "Exchange Center: 500 Bird Egg → 5 (last seen Dec 2026)"
+      "label": "Exchange Center: 500 Bird Egg → 5 (last seen Jan 2027)"
     },
     {
       "type": "exchange",
@@ -665,6 +661,10 @@
     {
       "type": "quiz",
       "label": "T'rah Notary Public Exam quiz (score 90, ×5)"
+    },
+    {
+      "type": "cards",
+      "label": "Card trade"
     },
     {
       "type": "quest",
@@ -857,6 +857,10 @@
   ],
   "Barracuda": [
     {
+      "type": "shop",
+      "label": "Flea Market: 5 gold"
+    },
+    {
       "type": "tower",
       "label": "Tower Lv 55 reward (×150)"
     },
@@ -899,20 +903,22 @@
   ],
   "Bell": [
     {
-      "type": "shop",
-      "label": "Flea Market: 50 gold"
-    },
-    {
       "type": "wishing-well",
       "label": "Wishing Well: throw Grasshopper (50%)"
     },
     {
       "type": "exchange",
-      "label": "Exchange Center: 250 Hammer → 10 (last seen Dec 2026)"
+      "label": "Exchange Center: 250 Hammer → 10 (last seen Jan 2027)"
     },
     {
       "type": "quest",
       "label": "Quest reward: Sound Unstable I (×5)"
+    }
+  ],
+  "Belt of Menace": [
+    {
+      "type": "cards",
+      "label": "Card trade"
     }
   ],
   "Bird Egg": [
@@ -1188,19 +1194,7 @@
   "Bomb": [
     {
       "type": "npc",
-      "label": "Cid friendship Lv 40 (×5)"
-    },
-    {
-      "type": "npc",
-      "label": "Cid friendship Lv 50 (×10)"
-    },
-    {
-      "type": "npc",
       "label": "Bumble friendship Lv 40 (×50)"
-    },
-    {
-      "type": "npc",
-      "label": "Cid friendship Lv 10 (×5)"
     },
     {
       "type": "npc",
@@ -1211,8 +1205,24 @@
       "label": "Cid friendship Lv 30 (×5)"
     },
     {
+      "type": "npc",
+      "label": "Cid friendship Lv 40 (×5)"
+    },
+    {
+      "type": "npc",
+      "label": "Cid friendship Lv 50 (×10)"
+    },
+    {
+      "type": "npc",
+      "label": "Cid friendship Lv 10 (×5)"
+    },
+    {
       "type": "temple",
       "label": "Temple: offer 5,000 Water Lily (×10)"
+    },
+    {
+      "type": "cards",
+      "label": "Card trade"
     },
     {
       "type": "quest",
@@ -1491,6 +1501,10 @@
       "label": "Temple: offer 22,500 Ugly Buddy Sweater (×5)"
     },
     {
+      "type": "cards",
+      "label": "Card trade"
+    },
+    {
       "type": "quest",
       "label": "Quest reward: Reindeer Safety Program IV (×1)"
     },
@@ -1728,11 +1742,11 @@
     },
     {
       "type": "wishing-well",
-      "label": "Wishing Well: throw Treat Bag 03 (33.3%)"
+      "label": "Wishing Well: throw Gouda (33.3%)"
     },
     {
       "type": "wishing-well",
-      "label": "Wishing Well: throw Gouda (33.3%)"
+      "label": "Wishing Well: throw Treat Bag 03 (33.3%)"
     },
     {
       "type": "wishing-well",
@@ -1810,11 +1824,11 @@
     },
     {
       "type": "wishing-well",
-      "label": "Wishing Well: throw Small Flute (20%)"
+      "label": "Wishing Well: throw Teapot (14.3%)"
     },
     {
       "type": "wishing-well",
-      "label": "Wishing Well: throw Teapot (14.3%)"
+      "label": "Wishing Well: throw Small Flute (20%)"
     },
     {
       "type": "quest",
@@ -2052,11 +2066,11 @@
   "Carved Rhino": [
     {
       "type": "wishing-well",
-      "label": "Wishing Well: throw Carved Bear (25%)"
+      "label": "Wishing Well: throw Carved Owl (33.3%)"
     },
     {
       "type": "wishing-well",
-      "label": "Wishing Well: throw Carved Owl (33.3%)"
+      "label": "Wishing Well: throw Carved Bear (25%)"
     },
     {
       "type": "wishing-well",
@@ -2136,11 +2150,11 @@
     },
     {
       "type": "npc",
-      "label": "Thomas friendship Lv 40 (×1)"
+      "label": "Gary Bearson V friendship Lv 20 (×5)"
     },
     {
       "type": "npc",
-      "label": "Gary Bearson V friendship Lv 20 (×5)"
+      "label": "Thomas friendship Lv 40 (×1)"
     },
     {
       "type": "quest",
@@ -2152,6 +2166,10 @@
     }
   ],
   "Caterpillar": [
+    {
+      "type": "shop",
+      "label": "Flea Market: 4 gold"
+    },
     {
       "type": "wishing-well",
       "label": "Wishing Well: throw Fire Ant (25%)"
@@ -2368,11 +2386,11 @@
     },
     {
       "type": "password",
-      "label": "Password \"joke\" (×1)"
+      "label": "Password \"haunted house\" (×10)"
     },
     {
       "type": "password",
-      "label": "Password \"haunted house\" (×10)"
+      "label": "Password \"joke\" (×1)"
     },
     {
       "type": "community-center",
@@ -2480,19 +2498,19 @@
     },
     {
       "type": "password",
-      "label": "Password \"elsa\" (×1)"
-    },
-    {
-      "type": "password",
-      "label": "Password \"sven\" (×1)"
-    },
-    {
-      "type": "password",
       "label": "Password \"olaf\" (×1)"
     },
     {
       "type": "password",
       "label": "Password \"anna\" (×1)"
+    },
+    {
+      "type": "password",
+      "label": "Password \"elsa\" (×1)"
+    },
+    {
+      "type": "password",
+      "label": "Password \"sven\" (×1)"
     },
     {
       "type": "quest",
@@ -2671,10 +2689,6 @@
   ],
   "Cogwheel": [
     {
-      "type": "shop",
-      "label": "Flea Market: 5 gold"
-    },
-    {
       "type": "wishing-well",
       "label": "Wishing Well: throw Ancient Coin (8.3%)"
     },
@@ -2810,11 +2824,11 @@
     },
     {
       "type": "npc",
-      "label": "ROOMBA friendship Lv 40 (×100)"
+      "label": "Jill friendship Lv 50 (×100)"
     },
     {
       "type": "npc",
-      "label": "Jill friendship Lv 50 (×100)"
+      "label": "ROOMBA friendship Lv 40 (×100)"
     },
     {
       "type": "wishing-well",
@@ -2830,11 +2844,15 @@
     },
     {
       "type": "password",
+      "label": "Password \"you\" (×1)"
+    },
+    {
+      "type": "password",
       "label": "Password \"up\" (×1)"
     },
     {
       "type": "password",
-      "label": "Password \"you\" (×1)"
+      "label": "Password \"give\" (×1)"
     },
     {
       "type": "password",
@@ -2843,10 +2861,6 @@
     {
       "type": "password",
       "label": "Password \"never\" (×1)"
-    },
-    {
-      "type": "password",
-      "label": "Password \"give\" (×1)"
     },
     {
       "type": "password",
@@ -3112,11 +3126,11 @@
     },
     {
       "type": "exchange",
-      "label": "Exchange Center: 350 Spider → 3 (last seen Dec 2026)"
+      "label": "Exchange Center: 350 Spider → 3 (last seen Jan 2027)"
     },
     {
       "type": "exchange",
-      "label": "Exchange Center: 25 Cyclops Spider → 3 (last seen Dec 2026)"
+      "label": "Exchange Center: 25 Cyclops Spider → 3 (last seen Jan 2027)"
     },
     {
       "type": "exchange",
@@ -3270,11 +3284,11 @@
     },
     {
       "type": "wishing-well",
-      "label": "Wishing Well: throw Small Flute (20%)"
+      "label": "Wishing Well: throw Wooden Pipe (25%)"
     },
     {
       "type": "wishing-well",
-      "label": "Wishing Well: throw Wooden Pipe (25%)"
+      "label": "Wishing Well: throw Small Flute (20%)"
     },
     {
       "type": "password",
@@ -3477,6 +3491,10 @@
   ],
   "Eggs": [
     {
+      "type": "shop",
+      "label": "Flea Market: 1 gold"
+    },
+    {
       "type": "production",
       "label": "Chicken Coop (daily)"
     },
@@ -3494,11 +3512,11 @@
     },
     {
       "type": "password",
-      "label": "Password \"eieio\" (×3)"
+      "label": "Password \"chicken\" (×3)"
     },
     {
       "type": "password",
-      "label": "Password \"chicken\" (×3)"
+      "label": "Password \"eieio\" (×3)"
     },
     {
       "type": "quest",
@@ -3534,11 +3552,11 @@
   "Emberstone": [
     {
       "type": "npc",
-      "label": "Beatrix friendship Lv 10 (×25)"
+      "label": "Geist friendship Lv 20 (×50)"
     },
     {
       "type": "npc",
-      "label": "Geist friendship Lv 20 (×50)"
+      "label": "Beatrix friendship Lv 10 (×25)"
     },
     {
       "type": "wishing-well",
@@ -3712,10 +3730,6 @@
     }
   ],
   "Eye Patch": [
-    {
-      "type": "shop",
-      "label": "Flea Market: 5 gold"
-    },
     {
       "type": "wishing-well",
       "label": "Wishing Well: throw Ancient Coin (8.3%)"
@@ -3939,10 +3953,6 @@
   ],
   "Festive Eggnog": [
     {
-      "type": "craft",
-      "label": "Cook (Lv 10)"
-    },
-    {
       "type": "temple",
       "label": "Temple: offer 15,000 Ugly Buddy Sweater (×25)"
     },
@@ -3999,26 +4009,30 @@
       "label": "Quest reward: The Light Continues I (×5)"
     },
     {
+      "type": "quest",
+      "label": "Quest reward: Glacier Lake Effect I (×10)"
+    },
+    {
+      "type": "community-center",
+      "label": "Community Center: 7,115,600 Aquamarine goal (×1, Jan 2027)"
+    },
+    {
       "type": "community-center",
       "label": "Community Center: 843,200 Old Boot goal (×1, Jul 2026)"
     },
     {
       "type": "community-center",
       "label": "Community Center: 5,234,800 Bird Egg goal (×1, Jan 2026)"
-    },
-    {
-      "type": "community-center",
-      "label": "Community Center: 3,809,400 Peas goal (×1, Jul 2025)"
     }
   ],
   "Fish Bones": [
     {
       "type": "npc",
-      "label": "Thomas friendship Lv 40 (×250)"
+      "label": "Geist friendship Lv 10 (×10)"
     },
     {
       "type": "npc",
-      "label": "Geist friendship Lv 10 (×10)"
+      "label": "Thomas friendship Lv 40 (×250)"
     },
     {
       "type": "password",
@@ -4251,6 +4265,10 @@
   ],
   "Frog": [
     {
+      "type": "shop",
+      "label": "Flea Market: 10 gold"
+    },
+    {
       "type": "npc",
       "label": "Vincent friendship Lv 20 (×10)"
     },
@@ -4353,6 +4371,10 @@
     {
       "type": "skill",
       "label": "Cooking Lv 40 reward (×25)"
+    },
+    {
+      "type": "cards",
+      "label": "Card trade"
     },
     {
       "type": "quest",
@@ -4649,10 +4671,6 @@
   ],
   "Gold Carrot": [
     {
-      "type": "shop",
-      "label": "Flea Market: 2 gold"
-    },
-    {
       "type": "farming",
       "label": "Grow from Carrot Seeds (0h)"
     },
@@ -4910,11 +4928,11 @@
     },
     {
       "type": "npc",
-      "label": "Gary Bearson V friendship Lv 30 (×10)"
+      "label": "Star Meerif friendship Lv 10 (×3)"
     },
     {
       "type": "npc",
-      "label": "Star Meerif friendship Lv 10 (×3)"
+      "label": "Gary Bearson V friendship Lv 30 (×10)"
     },
     {
       "type": "npc",
@@ -5002,10 +5020,6 @@
     }
   ],
   "Gold Flier": [
-    {
-      "type": "shop",
-      "label": "Flea Market: 10 gold"
-    },
     {
       "type": "npc",
       "label": "Borgen friendship Lv 10 (×5)"
@@ -5140,10 +5154,6 @@
     }
   ],
   "Gold Peas": [
-    {
-      "type": "shop",
-      "label": "Flea Market: 3 gold"
-    },
     {
       "type": "farming",
       "label": "Grow from Pea Seeds (0.1h)"
@@ -5304,11 +5314,11 @@
   "Gold Trout": [
     {
       "type": "npc",
-      "label": "Captain Thomas friendship Lv 10 (×3)"
+      "label": "Gary Bearson V friendship Lv 40 (×10)"
     },
     {
       "type": "npc",
-      "label": "Gary Bearson V friendship Lv 40 (×10)"
+      "label": "Captain Thomas friendship Lv 10 (×3)"
     },
     {
       "type": "wishing-well",
@@ -5394,11 +5404,11 @@
     },
     {
       "type": "wishing-well",
-      "label": "Wishing Well: throw Goldjack (33.3%)"
+      "label": "Wishing Well: throw Gold Trout (33.3%)"
     },
     {
       "type": "wishing-well",
-      "label": "Wishing Well: throw Gold Trout (33.3%)"
+      "label": "Wishing Well: throw Goldjack (33.3%)"
     },
     {
       "type": "temple",
@@ -5533,8 +5543,8 @@
   ],
   "Grab Bag 07": [
     {
-      "type": "npc",
-      "label": "frank friendship Lv 30 (×10)"
+      "type": "shop",
+      "label": "Flea Market: 7 gold"
     },
     {
       "type": "npc",
@@ -5543,6 +5553,10 @@
     {
       "type": "npc",
       "label": "Vincent friendship Lv 40 (×5)"
+    },
+    {
+      "type": "npc",
+      "label": "frank friendship Lv 30 (×10)"
     },
     {
       "type": "wishing-well",
@@ -5672,11 +5686,11 @@
     },
     {
       "type": "npc",
-      "label": "Rosalie friendship Lv 50 (×50)"
+      "label": "Cecil friendship Lv 20 (×50)"
     },
     {
       "type": "npc",
-      "label": "Cecil friendship Lv 20 (×50)"
+      "label": "Rosalie friendship Lv 50 (×50)"
     },
     {
       "type": "temple",
@@ -5684,7 +5698,7 @@
     },
     {
       "type": "exchange",
-      "label": "Exchange Center: 250 Acorn → 125 (last seen Dec 2026)"
+      "label": "Exchange Center: 250 Acorn → 125 (last seen Jan 2027)"
     },
     {
       "type": "password",
@@ -5807,6 +5821,10 @@
   ],
   "Green Dye": [
     {
+      "type": "shop",
+      "label": "Flea Market: 2 gold"
+    },
+    {
       "type": "skill",
       "label": "Crafting Lv 30 reward (×25)"
     },
@@ -5860,11 +5878,11 @@
   "Green Scarf": [
     {
       "type": "password",
-      "label": "Password \"cecil has roomba\" (×1)"
+      "label": "Password \"green initiative\" (×3)"
     },
     {
       "type": "password",
-      "label": "Password \"green initiative\" (×3)"
+      "label": "Password \"cecil has roomba\" (×1)"
     },
     {
       "type": "quest",
@@ -5932,11 +5950,11 @@
     },
     {
       "type": "npc",
-      "label": "Thomas friendship Lv 10 (×25)"
+      "label": "Captain Thomas friendship Lv 20 (×50)"
     },
     {
       "type": "npc",
-      "label": "Captain Thomas friendship Lv 20 (×50)"
+      "label": "Thomas friendship Lv 10 (×25)"
     },
     {
       "type": "temple",
@@ -6029,6 +6047,10 @@
     {
       "type": "skill",
       "label": "Cooking Lv 60 reward (×3)"
+    },
+    {
+      "type": "cards",
+      "label": "Card trade"
     },
     {
       "type": "quest",
@@ -6124,11 +6146,11 @@
   "Herbs": [
     {
       "type": "npc",
-      "label": "ROOMBA friendship Lv 20 (×10)"
+      "label": "Geist friendship Lv 40 (×10)"
     },
     {
       "type": "npc",
-      "label": "Geist friendship Lv 40 (×10)"
+      "label": "ROOMBA friendship Lv 20 (×10)"
     },
     {
       "type": "skill",
@@ -6224,7 +6246,7 @@
   "Honey": [
     {
       "type": "npc",
-      "label": "Ric Ryph friendship Lv 20 (×10)"
+      "label": "Vincent friendship Lv 60 (×100)"
     },
     {
       "type": "npc",
@@ -6232,7 +6254,7 @@
     },
     {
       "type": "npc",
-      "label": "Vincent friendship Lv 60 (×100)"
+      "label": "Ric Ryph friendship Lv 20 (×10)"
     },
     {
       "type": "wishing-well",
@@ -6252,7 +6274,7 @@
     },
     {
       "type": "exchange",
-      "label": "Exchange Center: 100 Bacon → 10 (last seen Dec 2026)"
+      "label": "Exchange Center: 100 Bacon → 10 (last seen Jan 2027)"
     },
     {
       "type": "skill",
@@ -6305,16 +6327,8 @@
   ],
   "Honeycomb": [
     {
-      "type": "quest",
-      "label": "Event quest reward: So Hot Right Now VII (×1, ended Nov 2026)"
-    },
-    {
-      "type": "quest",
-      "label": "Event quest reward: Crush of Waves VII (×1, ended Aug 2026)"
-    },
-    {
-      "type": "quest",
-      "label": "Event quest reward: Grand Grotto IV (×1, ended Aug 2026)"
+      "type": "cards",
+      "label": "Card trade"
     }
   ],
   "Hops": [
@@ -6352,11 +6366,11 @@
   "Horned Beetle": [
     {
       "type": "wishing-well",
-      "label": "Wishing Well: throw Giant Centipede (25%)"
+      "label": "Wishing Well: throw Fire Ant (25%)"
     },
     {
       "type": "wishing-well",
-      "label": "Wishing Well: throw Fire Ant (25%)"
+      "label": "Wishing Well: throw Giant Centipede (25%)"
     },
     {
       "type": "wishing-well",
@@ -6457,6 +6471,16 @@
     {
       "type": "tower",
       "label": "Tower Lv 128 reward (×1,200)"
+    }
+  ],
+  "Ice Skates": [
+    {
+      "type": "quest",
+      "label": "Quest reward: Finer Ice Fishing II (×1)"
+    },
+    {
+      "type": "locksmith",
+      "label": "Locksmith: open Frozen Chest 04"
     }
   ],
   "Iced Tea": [
@@ -6701,6 +6725,10 @@
     {
       "type": "temple",
       "label": "Temple: offer 1,000 Mug of Beer (×10)"
+    },
+    {
+      "type": "cards",
+      "label": "Card trade"
     },
     {
       "type": "quest",
@@ -6951,6 +6979,10 @@
       "label": "T'rah Notary Public Exam quiz (score 80, ×5)"
     },
     {
+      "type": "cards",
+      "label": "Card trade"
+    },
+    {
       "type": "quest",
       "label": "Quest reward: A Way Back XXIII (×20)"
     },
@@ -7018,7 +7050,7 @@
     },
     {
       "type": "exchange",
-      "label": "Exchange Center: 50 Old Boot → 50 (last seen Dec 2026)"
+      "label": "Exchange Center: 50 Old Boot → 50 (last seen Jan 2027)"
     },
     {
       "type": "skill",
@@ -7421,6 +7453,10 @@
       "label": "Temple: offer 50,000 Rice (×1)"
     },
     {
+      "type": "cards",
+      "label": "Card trade"
+    },
+    {
       "type": "quest",
       "label": "Quest reward: Spirit of the Cards I (×2)"
     },
@@ -7737,6 +7773,10 @@
   ],
   "MIAB": [
     {
+      "type": "shop",
+      "label": "Flea Market: 3 gold"
+    },
+    {
       "type": "wishing-well",
       "label": "Wishing Well: throw 4-leaf Clover (33.3%)"
     },
@@ -7861,10 +7901,6 @@
   ],
   "Moonstone": [
     {
-      "type": "shop",
-      "label": "Flea Market: 10 gold"
-    },
-    {
       "type": "npc",
       "label": "Beatrix friendship Lv 10 (×5)"
     },
@@ -7945,6 +7981,10 @@
   ],
   "Mug of Beer": [
     {
+      "type": "shop",
+      "label": "Flea Market: 10 gold"
+    },
+    {
       "type": "npc",
       "label": "George friendship Lv 20 (×1)"
     },
@@ -7954,7 +7994,7 @@
     },
     {
       "type": "exchange",
-      "label": "Exchange Center: 400 Axe → 3 (last seen Dec 2026)"
+      "label": "Exchange Center: 400 Axe → 3 (last seen Jan 2027)"
     },
     {
       "type": "password",
@@ -8508,15 +8548,11 @@
     },
     {
       "type": "npc",
-      "label": "Rosalie friendship Lv 30 (×50)"
-    },
-    {
-      "type": "npc",
       "label": "Buddy friendship Lv 40 (×50)"
     },
     {
       "type": "npc",
-      "label": "Goostav friendship Lv 10 (×250)"
+      "label": "Rosalie friendship Lv 30 (×50)"
     },
     {
       "type": "npc",
@@ -8525,6 +8561,10 @@
     {
       "type": "npc",
       "label": "Bumble friendship Lv 10 (×25)"
+    },
+    {
+      "type": "npc",
+      "label": "Goostav friendship Lv 10 (×250)"
     },
     {
       "type": "wishing-well",
@@ -8588,7 +8628,19 @@
     },
     {
       "type": "quiz",
+      "label": "The 175k Players Quiz  quiz (score 90, ×100)"
+    },
+    {
+      "type": "quiz",
+      "label": "Townsfolk 101 quiz (score 90, ×2)"
+    },
+    {
+      "type": "quiz",
       "label": "Locations 101 quiz (score 100, ×25)"
+    },
+    {
+      "type": "quiz",
+      "label": "Halloween for everyone quiz (score 90, ×100)"
     },
     {
       "type": "quiz",
@@ -8601,18 +8653,6 @@
     {
       "type": "quiz",
       "label": "Back-to-School Movies quiz (score 80, ×10)"
-    },
-    {
-      "type": "quiz",
-      "label": "The 175k Players Quiz  quiz (score 90, ×100)"
-    },
-    {
-      "type": "quiz",
-      "label": "Townsfolk 101 quiz (score 90, ×2)"
-    },
-    {
-      "type": "quiz",
-      "label": "Halloween for everyone quiz (score 90, ×100)"
     },
     {
       "type": "password",
@@ -8640,11 +8680,11 @@
     },
     {
       "type": "password",
-      "label": "Password \"0x5432671\" (×10)"
+      "label": "Password \"lagoon\" (×5)"
     },
     {
       "type": "password",
-      "label": "Password \"lagoon\" (×5)"
+      "label": "Password \"0x5432671\" (×10)"
     },
     {
       "type": "password",
@@ -8931,6 +8971,10 @@
       "label": "Cooking Lv 70 reward (×1)"
     },
     {
+      "type": "cards",
+      "label": "Card trade"
+    },
+    {
       "type": "quest",
       "label": "Quest reward: Far Away XXXIV (×1)"
     },
@@ -8986,10 +9030,6 @@
     }
   ],
   "Pine Tree": [
-    {
-      "type": "shop",
-      "label": "Flea Market: 4 gold"
-    },
     {
       "type": "farming",
       "label": "Grow from Pine Seeds (8h)"
@@ -9635,6 +9675,10 @@
   ],
   "Raptor Claw": [
     {
+      "type": "cards",
+      "label": "Card trade"
+    },
+    {
       "type": "quest",
       "label": "Quest reward: Far Away XIV (×100)"
     },
@@ -9832,7 +9876,7 @@
     },
     {
       "type": "exchange",
-      "label": "Exchange Center: 100 Pocket Watch → 1 (last seen Dec 2026)"
+      "label": "Exchange Center: 100 Pocket Watch → 1 (last seen Jan 2027)"
     },
     {
       "type": "password",
@@ -10126,11 +10170,11 @@
     },
     {
       "type": "wishing-well",
-      "label": "Wishing Well: throw Moonstone (25%)"
+      "label": "Wishing Well: throw Gold Leaf (33.3%)"
     },
     {
       "type": "wishing-well",
-      "label": "Wishing Well: throw Gold Leaf (33.3%)"
+      "label": "Wishing Well: throw Moonstone (25%)"
     },
     {
       "type": "wishing-well",
@@ -10156,15 +10200,15 @@
     },
     {
       "type": "wishing-well",
-      "label": "Wishing Well: throw Runestone 07 (33.3%)"
-    },
-    {
-      "type": "wishing-well",
       "label": "Wishing Well: throw Runestone 09 (33.3%)"
     },
     {
       "type": "wishing-well",
       "label": "Wishing Well: throw Runestone 10 (33.3%)"
+    },
+    {
+      "type": "wishing-well",
+      "label": "Wishing Well: throw Runestone 07 (33.3%)"
     },
     {
       "type": "tower",
@@ -10514,15 +10558,15 @@
   "Salt": [
     {
       "type": "npc",
-      "label": "ROOMBA friendship Lv 30 (×10)"
-    },
-    {
-      "type": "npc",
       "label": "Jill friendship Lv 60 (×25)"
     },
     {
+      "type": "npc",
+      "label": "ROOMBA friendship Lv 30 (×10)"
+    },
+    {
       "type": "exchange",
-      "label": "Exchange Center: 250 Snail → 15 (last seen Dec 2026)"
+      "label": "Exchange Center: 250 Snail → 15 (last seen Jan 2027)"
     },
     {
       "type": "skill",
@@ -10743,12 +10787,16 @@
   ],
   "Shark Tooth": [
     {
+      "type": "shop",
+      "label": "Flea Market: 25 gold"
+    },
+    {
       "type": "wishing-well",
       "label": "Wishing Well: throw Cutlass (33.3%)"
     },
     {
       "type": "exchange",
-      "label": "Exchange Center: 100 Jade → 25 (last seen Dec 2026)"
+      "label": "Exchange Center: 100 Jade → 25 (last seen Jan 2027)"
     },
     {
       "type": "quest",
@@ -10962,11 +11010,11 @@
   "Small Bolt": [
     {
       "type": "npc",
-      "label": "ROOMBA friendship Lv 30 (×10)"
+      "label": "Cecil friendship Lv 40 (×10)"
     },
     {
       "type": "npc",
-      "label": "Cecil friendship Lv 40 (×10)"
+      "label": "ROOMBA friendship Lv 30 (×10)"
     },
     {
       "type": "quest",
@@ -11081,6 +11129,10 @@
   ],
   "Small Key": [
     {
+      "type": "shop",
+      "label": "Flea Market: 3 gold"
+    },
+    {
       "type": "wishing-well",
       "label": "Wishing Well: throw Large Chest 01 (33.3%)"
     },
@@ -11124,6 +11176,10 @@
     }
   ],
   "Small Screw": [
+    {
+      "type": "shop",
+      "label": "Flea Market: 3 gold"
+    },
     {
       "type": "production",
       "label": "Ironworks (rarely)"
@@ -11202,10 +11258,6 @@
     }
   ],
   "Small Spring": [
-    {
-      "type": "shop",
-      "label": "Flea Market: 3 gold"
-    },
     {
       "type": "production",
       "label": "Ironworks (rarely)"
@@ -11373,10 +11425,6 @@
   ],
   "Spectacles": [
     {
-      "type": "shop",
-      "label": "Flea Market: 5 gold"
-    },
-    {
       "type": "wishing-well",
       "label": "Wishing Well: throw Dice (25%)"
     },
@@ -11406,6 +11454,10 @@
     }
   ],
   "Spider": [
+    {
+      "type": "shop",
+      "label": "Flea Market: 6 gold"
+    },
     {
       "type": "wishing-well",
       "label": "Wishing Well: throw Jack-o-lantern (33.3%)"
@@ -11569,6 +11621,10 @@
       "label": "Cooking Lv 60 reward (×3)"
     },
     {
+      "type": "cards",
+      "label": "Card trade"
+    },
+    {
       "type": "quest",
       "label": "Quest reward: Spirit of the Cards IV (×2)"
     },
@@ -11608,15 +11664,15 @@
     },
     {
       "type": "wishing-well",
+      "label": "Wishing Well: throw R.O.A.S. (33.3%)"
+    },
+    {
+      "type": "wishing-well",
       "label": "Wishing Well: throw Large Chest 01 (33.3%)"
     },
     {
       "type": "wishing-well",
       "label": "Wishing Well: throw Large Chest 02 (33.3%)"
-    },
-    {
-      "type": "wishing-well",
-      "label": "Wishing Well: throw R.O.A.S. (33.3%)"
     },
     {
       "type": "wishing-well",
@@ -12251,10 +12307,6 @@
   ],
   "Treasure Key": [
     {
-      "type": "shop",
-      "label": "Flea Market: 50 gold"
-    },
-    {
       "type": "npc",
       "label": "Cecil friendship Lv 50 (×5)"
     },
@@ -12496,6 +12548,10 @@
     }
   ],
   "Water Lily": [
+    {
+      "type": "shop",
+      "label": "Flea Market: 8 gold"
+    },
     {
       "type": "tower",
       "label": "Tower Lv 29 reward (×120)"
@@ -12790,11 +12846,11 @@
   "Wooden Barrel": [
     {
       "type": "npc",
-      "label": "Beatrix friendship Lv 40 (×15)"
+      "label": "Vincent friendship Lv 10 (×25)"
     },
     {
       "type": "npc",
-      "label": "Vincent friendship Lv 10 (×25)"
+      "label": "Beatrix friendship Lv 40 (×15)"
     }
   ],
   "Wooden Bow": [
