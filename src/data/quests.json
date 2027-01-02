@@ -45203,5 +45203,38 @@
     "towerLv": 200,
     "prereqId": "7565363",
     "description": "‘Twas the night before Christmas, and you just finished your evening chores. Out of nowhere, and everywhere all at once, a whim blows in and carries you off to your mailbox. “How very odd,” you think, “but perhaps there’s one more present waiting for me.” Inside the mailbox you find nothing. It’s dark and empty. \r\n<br><br>\r\nAs you turn from the mailbox to point yourself homeward, you see a large and dark figure standing several dozen meters down the road. It’s unexplainably tall and all shroud and shadow in the darkness. You stare for a moment before the realization comes that this shadow is moving in your direction.\r\n<br><br>\r\nIt glides down the road without any hurry, but as smoothly as a drop of water rolling down a window. \r\n<br><br>\r\nMustering all your courage, you squeak out a greeting as the dark shape draws within earshot. The shadow makes you no reply, but instead it continues to move closer until it stops two meters away. Without any formality of an introduction, the dark shroud extends an improbably long and dark hand. It points first at you and then pivots to point to your house. \r\n<br><br>\r\nNot needing any encouragement to go home, you willingly force your legs to commence the journey. The shrouded figure follows silently behind you. \r\n<br><br>\r\nAs you reach the house, you chance another look at the figure. You expect your home’s warm glow to reveal something about the stranger, but the shroud, shadow, and darkness inextricably hold together. There’s nothing else to see. \r\n<br><br> \r\nYou consider inviting the shadow in for a cup of hot cocoa, but before you can coax the words out, the figure raises its arm. Once again the hand points first at you and then away from you. This time its hand stretches toward an empty field. \r\n<br><br>\r\n“There’s nothing out there.” you explain to the figure. Still it points, insistently. Losing patience with the imposing shape, you decide to walk in the indicated direction. Before you can proceed, the shadow raises its other hand and signals you to halt. \r\n<br><br>\r\n“I don’t understand.”\r\n<br><br>\r\nThe shadow continues to point. \r\n<br><br>\r\nYou stare at the empty field, but see nothing in the darkness. \r\n<br><br>\r\nThe shadow continues to point. \r\n<br><br>\r\n“Is there something out there? I can’t see anything.”\r\n<br><br>\r\nFrom the figure’s quiet darkness, a whisper pierces the night. “Not yet…”"
+  },
+  {
+    "id": "7565428",
+    "name": "Finer Ice Fishing I",
+    "npc": "Thomas",
+    "requiredNpcLevel": 0,
+    "itemsRequired": "1x Ice Skates",
+    "rewardItems": "100x Orange Juice; 10x Arnold Palmer; 10x Large Net; 10x Void Bag 01; 1x Hearts; 1x Egg of Oddvocado",
+    "questline": "Finer Ice Fishing",
+    "startDate": "1/1/2027",
+    "endDate": "1/31/2027",
+    "farmingLv": 25,
+    "fishingLv": 25,
+    "craftingLv": 25,
+    "exploringLv": 25,
+    "description": "Thomas has an idea. He thinks he might be able to improve his success with ice fishing by first ice skating around his hole in the ice. If he can find an enticing pattern to skate, it makes sense that it would attract more fish, or at least some specific species. \r\n<br><br>\r\nThe best part of this idea is that Thomas doesn’t have to rely on anything else to be the lure. He will be the lure!\r\n<br><br>\r\nUnfortunately, Thomas doesn’t have any ice skates currently. He lost them last winter skating with Holger. Will you bring Thomas a new pair of ice skates?"
+  },
+  {
+    "id": "7565429",
+    "name": "Finer Ice Fishing II",
+    "npc": "Thomas",
+    "requiredNpcLevel": 0,
+    "itemsRequired": "200x Grubs",
+    "rewardItems": "1x Event Key; 1x Thank You Card; 1x Clubs; 10x Peach Juice; 10x Frozen Large Net; 10x Bug Bag 01; 10x Fish Flakes; 10x Bait Bag 01; 1x Ice Skates",
+    "questline": "Finer Ice Fishing",
+    "startDate": "1/1/2027",
+    "endDate": "1/31/2027",
+    "farmingLv": 25,
+    "fishingLv": 25,
+    "craftingLv": 25,
+    "exploringLv": 25,
+    "prereqId": "7565428",
+    "description": "Thomas is pretty sure it worked! He caught a lot of fish!\r\n<br><br>\r\nUnfortunately, ice skating and ice fishing at the same time is pretty difficult. Thomas is pretty worn out, and now he would like to just do some regular old ice fishing. Will you bring him some bait?"
   }
 ]
